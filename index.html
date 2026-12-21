@@ -139,7 +139,7 @@ nav.tabs button.planpill{border:2px solid var(--accent);font-weight:800}
 .opts button.sel{border-color:var(--accent);color:var(--accent)}
 .printsheet h4{font-family:"Playfair Display",Georgia,serif;margin:16px 0 4px}
 @media print{nav.tabs,.no-print,header.hero,footer,.tricolore,button{display:none!important}body{background:#fff;color:#000;font-size:12pt}.wrap{max-width:none;padding:0}.panel,.callout,table{background:#fff;color:#000;border-color:#999}th{background:#eee;color:#000}td,th{border-color:#bbb}.lede,.pron{color:#333}section.block{margin:0}.printblock{break-inside:avoid}}
-.a2table{table-layout:fixed}.a2table th:nth-child(1){width:30%}.a2table th:nth-child(2){width:32%}.a2table th:nth-child(3){width:27%}.a2table th:nth-child(4){width:11%}
+.a2table{table-layout:fixed}.a2table th:nth-child(1){width:54%}.a2table th:nth-child(2){width:36%}.a2table th:nth-child(3){width:10%}
 .a2table td .iconbtn{min-width:0;width:100%;padding:4px 2px}
 .a2tick{display:inline-flex;gap:8px;align-items:center;font-weight:800;cursor:pointer;min-height:40px}
 .a2tick input[type=checkbox]{width:22px;height:22px;accent-color:var(--good);cursor:pointer}
@@ -174,6 +174,16 @@ nav.tabs button.planpill{border:2px solid var(--accent);font-weight:800}
 .grammar-progressrow .progress{flex:1}
 @media(max-width:720px){.grammar-parts{grid-template-columns:1fr}.grammar-topic{padding:16px}.grammar-topic-head{flex-wrap:wrap}.grammar-toggle{flex:1 1 210px}.grammar-table{font-size:.82rem}.grammar-table th,.grammar-table td{padding:6px 5px}}
 @media(max-width:640px){.a2table th,.a2table td{padding:7px 6px;font-size:.88rem}.a2index th,.a2index td{padding:7px 6px;font-size:.88rem}}
+.pron-inline{color:var(--teal);font-size:.88em;font-style:italic;font-weight:600}
+.pron-inline[data-say]{cursor:pointer;text-decoration:underline dotted color-mix(in srgb,var(--teal) 65%,transparent);text-underline-offset:3px}
+.pron-inline[data-say]:hover{color:var(--accent)}
+h1 .pron-inline{font-size:.42em;white-space:nowrap}h2 .pron-inline{font-size:.5em}
+h3 .pron-inline{font-size:.72em}
+.face .big .pron-inline{font-size:.58em}
+.wod .word .pron-inline{font-size:.45em}
+.qword .pron-inline{font-size:.52em}
+nav.tabs .pron-inline{font-size:.82em}
+@media print{.pron-inline{color:#000}}
 </style>
 </head>
 <body>
@@ -182,7 +192,7 @@ nav.tabs button.planpill{border:2px solid var(--accent);font-weight:800}
 <header class="hero">
   <div class="eyebrow">Brampton · Ontario · Canada</div>
   <h1>Jayaraj <span class="fr">Français</span></h1>
-  <p class="sub">A detailed A1–A2 French course made for Jayaraj — 28 lessons, 468 lesson cards plus 300 themed vocabulary words in 25 themes, plain-English grammar woven in, and an English sound-guide beside every French word. <span class="pron">bon-ZHOOR!</span></p>
+  <p class="sub">A detailed A1–A2 French course made for Jayaraj — 28 lessons, 468 lesson cards plus 300 themed vocabulary words in 25 themes, plain-English grammar woven in, and an English sound-guide beside every French word — bonjour <span class="pron">(bon-ZHOOR!)</span>, tap a dotted-underlined teal guide, or 🔊, to hear it.</p>
 </header>
   <nav class="tabs" id="tabs" aria-label="Sections">
     <button data-view="home" class="on">🏠 Home</button>
@@ -579,14 +589,31 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(m){retu
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function say(text){
   try{
-    var u=new SpeechSynthesisUtterance(text); u.lang="fr-CA"; u.rate=P.slow?0.62:0.92;
-    var vs=speechSynthesis.getVoices();
-    var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf("fr-ca")===0;})[0]||vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf("fr")===0;})[0];
-    if(v) u.voice=v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    if(!window.speechSynthesis) return;
+    var clean=String(text||"").replace(/[*`«»]/g,"").replace(/\([^)]*\)/g,"").replace(/…|\.\.\./g,"").replace(/\s*\/\s*/g,", ").replace(/\s+/g," ").trim();
+    if(!clean) return;
+    var speakNow=function(){
+      var u=new SpeechSynthesisUtterance(clean); u.rate=P.slow?0.62:0.92; u.pitch=1;
+      var vs=speechSynthesis.getVoices()||[];
+      var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().replace("_","-").indexOf("fr-ca")===0;})[0]
+        ||vs.filter(function(x){return x.lang&&x.lang.toLowerCase().replace("_","-").indexOf("fr-fr")===0;})[0]
+        ||vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf("fr")===0;})[0];
+      if(v){ u.voice=v; u.lang=v.lang; } else u.lang="fr-CA";
+      speechSynthesis.cancel();
+      if(speechSynthesis.paused) speechSynthesis.resume();
+      speechSynthesis.speak(u);
+    };
+    if(speechSynthesis.getVoices().length) speakNow();
+    else{
+      var done=false;
+      var onVoices=function(){ if(done) return; done=true; speechSynthesis.removeEventListener("voiceschanged",onVoices); speakNow(); };
+      speechSynthesis.addEventListener("voiceschanged",onVoices);
+      speechSynthesis.getVoices();
+      setTimeout(onVoices,600);
+    }
   }catch(e){}
 }
-if(window.speechSynthesis) speechSynthesis.getVoices();
+if(window.speechSynthesis){ speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged",function(){ speechSynthesis.getVoices(); }); }
 function listenBtn(text,label){ return '<button type="button" class="iconbtn" data-say="'+esc(text)+'" aria-label="Listen: '+esc(text)+'">🔊 '+(label||"Listen")+'</button>'; }
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-say]"); if(b){ e.stopPropagation(); say(b.getAttribute("data-say")); touch(); }
@@ -612,11 +639,11 @@ function cardHTML(c){
   var starred=P.starred.indexOf(c.id)>=0, learned=P.learned.indexOf(c.id)>=0;
   return '<div class="flip" data-flip tabindex="0" role="button" aria-label="Flashcard '+esc(c.fr)+', tap to flip"><div class="flip-inner">'
   +'<div class="face"><span class="tag">FRANÇAIS · '+(c._lesson?'LESSON '+c._lesson:'VOCABULARY')+'</span><span class="emoji">'+esc(c.emoji)+'</span>'
-  +'<span class="big">'+esc(c.fr)+'</span><span class="pron">'+esc(c.pron)+'</span><span class="pill">'+esc(c.cat)+'</span>'
+  +'<span class="big">'+esc(c.fr)+' <span class="pron-inline" data-say="'+esc(c.fr)+'" title="Tap to hear: '+esc(c.fr)+'">('+esc(c.pron)+')</span></span><span class="pill">'+esc(c.cat)+'</span>'
   +'<span class="spacer"></span><span class="ex">Tap card to reveal meaning</span>'
   +'<span class="row">'+listenBtn(c.fr)+'<button type="button" class="iconbtn'+(starred?" starred":"")+'" data-star="'+esc(c.id)+'" aria-label="Star '+esc(c.fr)+'">'+(starred?"★":"☆")+'</button></span></div>'
   +'<div class="face back"><span class="tag">ENGLISH</span><span class="big">'+esc(c.en)+'</span>'
-  +'<span class="ex"><strong>'+esc(c.exFr)+'</strong> <span class="pron">('+esc(c.exPron)+')</span><br>'+esc(c.exEn)+'</span>'
+  +'<span class="ex"><strong>'+esc(c.exFr)+'</strong> <span class="pron-inline" data-say="'+esc(c.exFr)+'" title="Tap to hear: '+esc(c.exFr)+'">('+esc(c.exPron)+')</span><br>'+esc(c.exEn)+'</span>'
   +(c.note?'<span class="ex">💡 '+esc(c.note)+'</span>':'')
   +'<span class="spacer"></span><span class="row">'+listenBtn(c.exFr,"Example")
   +'<button type="button" class="iconbtn" data-learned="'+esc(c.id)+'">'+(learned?"✓ Learned":"Mark learned")+'</button></span></div>'
@@ -837,9 +864,9 @@ function renderHome(){
   var next=LESSONS.filter(function(l){return P.done.indexOf(l.id)<0;})[0]||LESSONS[LESSONS.length-1];
   app.innerHTML=
    '<section class="block"><div class="panel wod"><div><div class="eyebrow">Word of the day · Mot du jour</div>'
-  +'<div class="word">'+esc(wod.emoji)+' '+esc(wod.fr)+'</div><div class="pron">'+esc(wod.pron)+'</div>'
+  +'<div class="word">'+esc(wod.emoji)+' '+esc(wod.fr)+' <span class="pron-inline" data-say="'+esc(wod.fr)+'" title="Tap to hear: '+esc(wod.fr)+'">('+esc(wod.pron)+')</span></div>'
   +'<p><strong>'+esc(wod.en)+'</strong> · '+(wod._lesson?'Lesson '+wod._lesson:'📖 Vocabulary · '+esc(wod._theme))+' · '+esc(wod.cat)+'</p>'
-  +'<p class="ex">'+esc(wod.exFr)+' <span class="pron">('+esc(wod.exPron)+')</span><br>'+esc(wod.exEn)+'</p>'
+  +'<p class="ex">'+esc(wod.exFr)+' <span class="pron-inline" data-say="'+esc(wod.exFr)+'" title="Tap to hear: '+esc(wod.exFr)+'">('+esc(wod.exPron)+')</span><br>'+esc(wod.exEn)+'</p>'
   +'<div class="row">'+listenBtn(wod.fr)+listenBtn(wod.exFr,"Example")+'</div></div>'
   +'<div><h3 style="margin-top:0">Continue where you left off</h3><p><strong>Lesson '+next.num+': '+esc(next.title)+'</strong><br><span class="lede">'+esc(next.goal)+'</span></p>'
   +'<button type="button" class="btn" data-lesson="'+esc(next.id)+'">Open Lesson '+next.num+' →</button>'
@@ -902,7 +929,7 @@ function openLesson(id){
   html+='<h3>Word cards ('+l.cards.length+')</h3><p class="lede">Tap to flip · 🔊 to listen · ☆ to star the tricky ones.</p>'
   +'<div class="cards">'+l.cards.map(cardHTML).join("")+'</div>'
   +'<h3>Real-life dialogue</h3><div class="panel dialogue">'
-  +l.dialogue.map(function(d){ return '<p><span class="who">'+esc(d.speaker)+':</span> <strong>'+esc(d.fr)+'</strong> '+listenBtn(d.fr,"")+'<br><span class="pron">'+esc(d.pron)+'</span><br><span class="lede">'+esc(d.en)+'</span></p>'; }).join("")
+  +l.dialogue.map(function(d){ return '<p><span class="who">'+esc(d.speaker)+':</span> <strong>'+esc(d.fr)+'</strong> <span class="pron-inline" data-say="'+esc(d.fr)+'" title="Tap to hear: '+esc(d.fr)+'">('+esc(d.pron)+')</span> '+listenBtn(d.fr,"")+'<br><span class="lede">'+esc(d.en)+'</span></p>'; }).join("")
   +'</div><div class="grid2" style="margin-top:16px"><div class="panel"><h3 style="margin-top:0">⚠️ Common mistakes</h3><ul class="tight">'
   +l.mistakes.map(function(m){return '<li>'+esc(m)+'</li>';}).join("")+'</ul></div>'
   +'<div class="callout"><h3 style="margin-top:0">🧠 Memory trick</h3><p>'+esc(l.trick)+'</p>'
@@ -943,8 +970,8 @@ function a2Blocks(blocks){
 }
 function a2Table(rows){
   if(!rows||!rows.length) return "";
-  return '<table class="a2table"><thead><tr><th>French</th><th>English</th><th>Pronunciation</th><th><span class="sr-only">Listen</span></th></tr></thead><tbody>'
-  +rows.map(function(v){ return '<tr><td><strong>'+a2Md(v[0])+'</strong></td><td>'+a2Md(v[1])+'</td><td class="pron">'+esc(v[2])+'</td><td>'+listenBtn(a2Plain(v[0]),"")+'</td></tr>'; }).join("")
+  return '<table class="a2table"><thead><tr><th>French (pronunciation)</th><th>English meaning</th><th><span class="sr-only">Listen</span></th></tr></thead><tbody>'
+  +rows.map(function(v){ return '<tr><td><strong>'+a2Md(v[0])+'</strong> <span class="pron-inline" data-say="'+esc(a2Plain(v[0]))+'" title="Tap to hear: '+esc(a2Plain(v[0]))+'">('+esc(v[2])+')</span></td><td>'+a2Md(v[1])+'</td><td>'+listenBtn(a2Plain(v[0]),"")+'</td></tr>'; }).join("")
   +'</tbody></table>';
 }
 function a2Done(id){ return P.a2Done.indexOf(id)>=0; }
@@ -959,7 +986,7 @@ function a2BindTicks(root,after){
 function renderA2(){
   var done=A2.entries.filter(function(e){return a2Done(e.id);}).length;
   app.innerHTML='<section class="block"><h2>📘 A2 Notes <span class="lede" style="font-size:1.05rem">— French Junior Level 2 class notes, merged &amp; audited</span></h2>'
-  +'<p class="lede">'+A2.entries.length+' entries (Classes 1–31, Festival Lessons 13–24, revision &amp; exam) · '+A2_TOPICS+' topics · '+A2_VOCAB.length+' vocabulary rows with English pronunciation. Each entry has an overview, grammar rules and a French | English | Pronunciation table — tap 🔊 to listen, tick entries off as you study. Progress saves on this device.</p>'
+  +'<p class="lede">'+A2.entries.length+' entries (Classes 1–31, Festival Lessons 13–24, revision &amp; exam) · '+A2_TOPICS+' topics · '+A2_VOCAB.length+' vocabulary rows with English pronunciation. Each entry has an overview, grammar rules and a French (pronunciation) | English table — tap 🔊 to listen, tick entries off as you study. Progress saves on this device.</p>'
   +'<div class="progress" role="progressbar" aria-label="A2 entries done" aria-valuemin="0" aria-valuemax="'+A2.entries.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(done/A2.entries.length*100)+'%"></i></div>'
   +'<p class="lede" style="margin-top:8px"><strong id="a2doneCount">'+done+' / '+A2.entries.length+'</strong> entries ticked done</p>'
   +'<div class="panel" style="margin:18px 0"><h3 style="margin-top:0">🗂️ Master index &amp; audit</h3>'
@@ -1046,7 +1073,7 @@ function a2Quiz(pool,label,backFn){
     app.innerHTML='<section class="block"><div class="row"><button type="button" class="btn ghost small" id="a2qback">← Back</button>'
     +'<span class="pill">🎮 '+esc(label)+' · Question '+(qi+1)+' / '+qs.length+' · Score '+score+'</span></div>'
     +'<div class="panel" style="margin-top:16px"><p class="lede" style="text-align:center;margin:0">What does this mean?</p>'
-    +'<div class="qword">'+a2Md(cur.fr)+'</div><p style="text-align:center"><span class="pron">'+esc(cur.pron)+'</span> '+listenBtn(a2Plain(cur.fr))+'</p>'
+    +'<div class="qword">'+a2Md(cur.fr)+' <span class="pron-inline" data-say="'+esc(a2Plain(cur.fr))+'" title="Tap to hear: '+esc(a2Plain(cur.fr))+'">('+esc(cur.pron)+')</span></div><p style="text-align:center">'+listenBtn(a2Plain(cur.fr))+'</p>'
     +'<div class="opts">'+opts.map(function(o){return '<button type="button" data-a2opt="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div>'
     +'<div class="feedback" id="a2fb" aria-live="polite"></div></div></section>';
     document.getElementById("a2qback").onclick=backFn||renderA2;
@@ -1108,18 +1135,23 @@ function grammarBlocks(blocks,inExamples,topicNum){
     }
     if(b.t==="table"){
       var isChecklist=topicNum===41&&b.rows.some(function(r){ return r.some(function(c){ return c.indexOf("☐")>=0; }); });
-      var hasPron=b.head.some(function(h){ return /pronunciation|sounds like/i.test(h); });
+      var pronIndex=-1;
+      b.head.forEach(function(h,hi){ if(pronIndex<0&&/pronunciation|sounds like/i.test(h)) pronIndex=hi; });
+      var hasPron=pronIndex>=0;
+      var pronTarget=hasPron?(/english|meaning/i.test(b.head[pronIndex-1]||"")?0:pronIndex-1):-1;
       var listenCol=inExamples||hasPron;
-      return '<table class="grammar-table"><thead><tr>'+b.head.map(function(h){ return "<th>"+grammarMd(h)+"</th>"; }).join("")
+      return '<table class="grammar-table"><thead><tr>'+b.head.map(function(h,hi){ return hi===pronIndex?"":"<th>"+grammarMd(h)+"</th>"; }).join("")
         +(listenCol?'<th><span class="sr-only">Listen</span></th>':"")+"</tr></thead><tbody>"
         +b.rows.map(function(row,r){
           var fr=grammarExampleFrench(row[0]||"")||grammarPlain(row[0]||"").split("/")[0].trim();
-          return "<tr>"+row.map(function(cell){
+          return "<tr>"+row.map(function(cell,ci){
+            if(hasPron&&ci===pronIndex) return "";
             if(isChecklist&&cell.indexOf("☐")>=0){
               var cid="grammar-check-"+(r+1), done=P.grammarCheck.indexOf(cid)>=0;
               return '<td><button type="button" class="grammar-checktick" data-grammar-check="'+cid+'" aria-pressed="'+done+'" aria-label="'+(done?"Untick":"Tick")+' checklist row: '+esc(grammarPlain(row[0]||""))+'">'+(done?"✅":"⬜")+"</button>"+grammarMd(cell.replace("☐","").trim())+"</td>";
             }
-            return "<td>"+grammarMd(cell)+"</td>";
+            var pronBeside=(hasPron&&ci===pronTarget&&row[pronIndex])?' <span class="pron-inline" data-say="'+esc(grammarPlain(cell))+'" title="Tap to hear: '+esc(grammarPlain(cell))+'">('+esc(grammarPlain(row[pronIndex]))+')</span>':"";
+            return "<td"+(hasPron&&ci<pronIndex?' data-no-pron="1"':"")+">"+grammarMd(cell)+pronBeside+"</td>";
           }).join("")+(listenCol?"<td>"+(fr&&fr.length>=2?grammarListen(fr):"")+"</td>":"")+"</tr>";
         }).join("")+"</tbody></table>";
     }
@@ -1477,9 +1509,9 @@ function startQuiz(mode,pool,bestKey,backFn,count){
     var opts=shuffle([c].concat(shuffle(optPool.filter(function(x){return x.id!==c.id;})).slice(0,3)));
     stage('<div class="panel"><div class="row" style="justify-content:space-between"><span class="pill">Question '+(i+1)+(mode==="speed"?"":" / "+qs.length)+'</span>'
     +'<span class="pill">Score '+score+'</span>'+(mode==="speed"?'<span class="pill" id="clock">⏱ '+timeLeft+'s</span>':'')+'</div>'
-    +'<div class="qword">'+(rev?esc(c.en):esc(c.emoji)+" "+esc(c.fr))+'</div>'
+    +'<div class="qword">'+(rev?esc(c.en):esc(c.emoji)+" "+esc(c.fr)+' <span class="pron-inline" data-say="'+esc(c.fr)+'" title="Tap to hear: '+esc(c.fr)+'">('+esc(c.pron)+')</span>')+'</div>'
     +(rev?'<p style="text-align:center" class="lede">Which French word means this?</p>'
-         :'<p style="text-align:center"><span class="pron">'+esc(c.pron)+'</span> '+listenBtn(c.fr)+'</p>')
+         :'<p style="text-align:center">'+listenBtn(c.fr)+'</p>')
     +'<div class="opts">'+opts.map(function(o){ return '<button type="button" data-opt="'+esc(o.id)+'">'+(rev?esc(o.fr)+' <span class="pron">('+esc(o.pron)+')</span>':esc(o.en))+'</button>'; }).join("")+'</div>'
     +'<div class="feedback" id="fb"></div></div>');
     document.querySelectorAll("[data-opt]").forEach(function(b){ b.onclick=function(){
@@ -2181,7 +2213,7 @@ function day17HTML(){
   ["La secrétaire","À quelle heure ? Le cours commence à neuf heures, dans la salle 204.","ah kel UHR ? luh koor koh-MAHNSS ah nuh-VUHR, dahn lah sahl duh-sahn-KAT-ruh","At what time? The class starts at nine o'clock, in room 204."],
   ["Jayaraj","À quel étage est la salle 204 ?","ah kel ay-TAHZH eh lah sahl duh-sahn-KAT-ruh","On which floor is room 204?"],
   ["La secrétaire","Au deuxième étage. Signez ici, s'il vous plaît. Quelle belle journée pour commencer !","oh duh-zee-EM ay-TAHZH. see-NYAY ee-SEE, seel voo PLEH. kel bel zhoor-NAY poor koh-mahn-SAY","On the second floor. Sign here, please. What a beautiful day to start!"]
- ].map(function(d){ return '<p><span class="who">'+esc(d[0])+':</span> <strong>'+esc(d[1])+'</strong> '+listenBtn(d[1],"")+'<br><span class="pron">'+esc(d[2])+'</span><br><span class="lede">'+esc(d[3])+'</span></p>'; }).join("")
+ ].map(function(d){ return '<p><span class="who">'+esc(d[0])+':</span> <strong>'+esc(d[1])+'</strong> <span class="pron-inline" data-say="'+esc(d[1])+'" title="Tap to hear: '+esc(d[1])+'">('+esc(d[2])+')</span> '+listenBtn(d[1],"")+'<br><span class="lede">'+esc(d[3])+'</span></p>'; }).join("")
  +'</div>'
  +dayCards([
   {id:"d17-quel",fr:"quel",pron:"kel",en:"which / what (masculine singular)",emoji:"❓",cat:"Day 17 · Quel/Quelle",exFr:"Quel livre lis-tu ?",exPron:"kel LEE-vruh lee-TÜ",exEn:"Which book are you reading?"},
@@ -3126,7 +3158,7 @@ function drawRevision(){
   body.innerHTML='<div class="panel"><h3 style="margin-top:0">'+esc(t.title)+' <span class="lede">— '+esc(t.fr)+'</span></h3>'
   +'<ul class="tight">'+t.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul>'
   +'<h3>Examples</h3>'+t.examples.map(function(ex){
-      return '<p><strong>'+esc(ex[0])+'</strong> '+listenBtn(ex[0],"")+'<br><span class="pron">('+esc(ex[1])+')</span> — '+esc(ex[2])+'</p>'; }).join("")
+      return '<p><strong>'+esc(ex[0])+'</strong> <span class="pron-inline" data-say="'+esc(ex[0])+'" title="Tap to hear: '+esc(ex[0])+'">('+esc(ex[1])+')</span> '+listenBtn(ex[0],"")+' — '+esc(ex[2])+'</p>'; }).join("")
   +'<h3>Quick check</h3><div id="revQuiz">'
   +t.quiz.map(function(q,qi){
       return '<div class="wbq"><p><strong>'+(qi+1)+'.</strong> '+esc(q[0])+'</p><div class="opts">'
@@ -3293,7 +3325,7 @@ function renderAbout(){
   +'<div class="row"><button type="button" class="btn" id="aboutLessons">Start with lessons</button>'
   +'<button type="button" class="btn ghost" id="aboutPrint">🖨️ Print-friendly view</button></div></div></div>'
   +'<div class="callout" style="margin-top:16px"><h3 style="margin-top:0">How to read the pronunciation</h3>'
-  +'<p>Every French word carries an English sound-guide in <span class="pron">teal</span>: <strong>zh</strong> is the “s” in vision, <strong>ü</strong> is “ee” with rounded lips, and <strong>ahn/ohn/an</strong> are nasal sounds with air through the nose. Capital letters show the stressed syllable. The Pronunciation Lab adds the matching IPA symbols for when you meet them in dictionaries.</p></div></section>';
+  +'<p>Every French word carries an English sound-guide beside it in <span class="pron">teal</span> — bonjour (bon-ZHOOR) — and tapping a dotted-underlined teal guide (or any 🔊 button) hears it spoken in French: <strong>zh</strong> is the “s” in vision, <strong>ü</strong> is “ee” with rounded lips, and <strong>ahn/ohn/an</strong> are nasal sounds with air through the nose. Capital letters show the stressed syllable. The Pronunciation Lab adds the matching IPA symbols for when you meet them in dictionaries.</p></div></section>';
   document.getElementById("aboutLessons").onclick=function(){ setView("lessons"); };
   document.getElementById("aboutPrint").onclick=function(){ setView("print"); };
 }
@@ -3319,7 +3351,2884 @@ function renderPrint(){
   +'</ul><p class="lede">Sound key: zh = “s” in vision · ü = “ee” with rounded lips · ahn/ohn/an = nasal, air through the nose · capitals = stressed syllable.</p></section>';
 }
 
+/* ===== English pronunciation beside every French word (private-app engine) ===== */
+const UNSTRESSED = new Set([
+  "zhuh",
+  "tü",
+  "voo",
+  "noo",
+  "luh",
+  "lah",
+  "lay",
+  "day",
+  "may",
+  "tay",
+  "say",
+  "muh",
+  "tuh",
+  "suh",
+  "ah",
+  "oh",
+  "oo",
+  "ee",
+  "ay",
+  "eh",
+  "uhn",
+  "ahn",
+  "ohn",
+  "an",
+  "en",
+  "el",
+  "eel",
+  "mwah",
+  "twah",
+  "kwah",
+  "wah",
+  "seh",
+  "veh",
+  "feh",
+  "deh",
+  "duh",
+  "kuh",
+  "nuh",
+  "mohn",
+  "tohn",
+  "sohn",
+  "mah",
+  "tah",
+  "sah",
+  "kel",
+  "lüee",
+  "luhr",
+  "see",
+  "sür",
+  "dü",
+  "bü",
+  "uh",
+  "y",
+  "z",
+  "t",
+  "n",
+  "l",
+  "d",
+  "s",
+  "m",
+  "k",
+  "zh",
+  "sh",
+  "ny"
+]);
+function stressWord(word) {
+  if (!word || word.startsWith("/") || UNSTRESSED.has(word.toLowerCase()))
+    return word;
+  const parts = word.split("-");
+  if (parts.some((p) => /[A-ZÀ-ÞÜ]/.test(p) && p === p.toUpperCase()))
+    return word;
+  if (parts.length === 1) {
+    return word.length > 2 ? word.toUpperCase() : word;
+  }
+  let idx = parts.length - 1;
+  if (/^[a-zü]*uh$/i.test(parts[idx] ?? "") && idx > 0)
+    idx -= 1;
+  return parts.map((p, i) => i === idx ? p.toUpperCase() : p).join("-");
+}
+function stressPron(pron) {
+  const clean = pron.trim().replace(/^\(|\)$/g, "").trim().replace(/[:;,.!?]+$/, "");
+  if (!clean)
+    return clean;
+  return clean.split(" / ").map((alt) => {
+    const noteAt = alt.indexOf(" (");
+    const main = noteAt >= 0 ? alt.slice(0, noteAt) : alt;
+    const note = noteAt >= 0 ? alt.slice(noteAt) : "";
+    const words = main.split(" ");
+    const last = words[words.length - 1] ?? "";
+    if (/^(Susana|Jayaraj|Brampton|Toronto|Marie|Paul|Roy)[,.;!?]?$/.test(last))
+      return alt;
+    words[words.length - 1] = stressWord(last.replace(/[,.;!?]+$/, "")) + (last.match(/[,.;!?]+$/)?.[0] ?? "");
+    return words.join(" ") + note;
+  }).join(" / ");
+}
+const WORD_EXCEPTIONS = {
+  femme: "fam",
+  monsieur: "muh-SYUH",
+  madame: "mah-DAHM",
+  mesdames: "may-DAHM",
+  messieurs: "meh-SYUH",
+  mademoiselle: "mahd-mwah-ZEL",
+  "œil": "UH-ee",
+  yeux: "ZYUH",
+  oignon: "oh-NYOHN",
+  "août": "oot",
+  fils: "feess",
+  ville: "veel",
+  mille: "meel",
+  tranquille: "trahn-KEEL",
+  gentille: "zhahn-TEE-yuh",
+  famille: "fah-MEE-yuh",
+  fille: "fee-yuh",
+  est: "eh",
+  et: "ay",
+  ouest: "west",
+  sud: "süd",
+  net: "net",
+  sept: "set",
+  huit: "üee",
+  vingt: "van",
+  cent: "sahn",
+  dent: "dahn",
+  vent: "vahn",
+  enfant: "ahn-FAHN",
+  argent: "ahr-ZHAHN",
+  souvent: "soo-VAHN",
+  comment: "koh-MAHN",
+  vraiment: "vreh-MAHN",
+  "être": "ET-ruh",
+  avoir: "ah-VWAHR",
+  aller: "ah-LAY",
+  venir: "vuh-NEER",
+  faire: "fair",
+  dire: "deer",
+  pouvoir: "poo-VWAHR",
+  vouloir: "voo-LWAHR",
+  devoir: "duh-VWAHR",
+  savoir: "sah-VWAHR",
+  "connaître": "koh-NET-ruh",
+  prendre: "PRAHN-druh",
+  lire: "leer",
+  "écrire": "ay-KREER",
+  payer: "pay-YAY",
+  essayer: "eh-say-YAY",
+  envoyer: "ahn-vwah-YAY",
+  nettoyer: "neh-twah-YAY",
+  acheter: "ash-TAY",
+  "préférer": "pray-fay-RAY",
+  manger: "mahn-ZHAY",
+  commencer: "koh-mahn-SAY",
+  parler: "pahr-LAY",
+  habiter: "ah-bee-TAY",
+  aimer: "ay-MAY",
+  travailler: "trah-vah-YAY",
+  "étudier": "ay-tü-dee-AY",
+  "écouter": "ay-koo-TAY",
+  regarder: "ruh-gahr-DAY",
+  chercher: "shair-SHAY",
+  trouver: "troo-VAY",
+  penser: "pahn-SAY",
+  arriver: "ah-ree-VAY",
+  rester: "res-TAY",
+  fermer: "fair-MAY",
+  adorer: "ah-doh-RAY",
+  "détester": "day-tes-TAY",
+  jouer: "zhoo-AY",
+  visiter: "vee-zee-TAY",
+  voyager: "vwah-yah-ZHAY",
+  nager: "nah-ZHAY",
+  dessiner: "day-see-NAY",
+  "téléphoner": "tay-lay-foh-NAY",
+  inviter: "an-vee-TAY",
+  "préparer": "pray-pah-RAY",
+  cuisiner: "küee-zee-NAY",
+  chanter: "shahn-TAY",
+  danser: "dahn-SAY",
+  passeport: "pahs-POR",
+  jeunes: "zhuhn",
+  syllabus: "see-lah-BÜS",
+  pays: "pay-EE",
+  "maïs": "mah-EESS",
+  "noël": "noh-EL",
+  "naïf": "nah-EEF",
+  "hôtel": "oh-TEL",
+  six: "seess",
+  dix: "deess",
+  neuf: "nuf",
+  cinq: "sank",
+  deux: "duh",
+  "très": "treh",
+  "après": "ah-PREH",
+  "près": "preh",
+  "prêt": "preh",
+  "forêt": "foh-REH",
+  "intérêt": "an-tay-REH",
+  hiver: "ee-VAIR",
+  cher: "shair",
+  fier: "fee-AIR",
+  hier: "ee-AIR",
+  super: "sü-PAIR",
+  amer: "ah-MAIR",
+  enfer: "ahn-FAIR",
+  "cœur": "kuhr",
+  "sœur": "suhr",
+  "œuf": "uhf",
+  "bœuf": "buhf",
+  "œuvre": "UH-vruh",
+  "nœud": "nuh",
+  "vœu": "vuh",
+  plus: "plüs",
+  tous: "toos",
+  "aoûtent": "oot",
+  "aoûter": "oo-TAY",
+  "aoûté": "oo-TAY",
+  "aoûtien": "oo-tee-AN",
+  "aoûtienne": "oo-tee-EN",
+  "aoûtiennes": "oo-tee-EN",
+  "aoûtiens": "oo-tee-AN",
+  "aoûtin": "oo-TAN",
+  "aoûtine": "oo-TEEN",
+  "aoûtines": "oo-TEEN",
+  "aoûtins": "oo-TAN"
+};
+const V = (text) => ({ text, vowel: true });
+const C = (text) => ({ text, vowel: false });
+function isVowelLetter(ch) {
+  return "aeiouyàâäéèêëïîôöùûüÿœæ".includes(ch);
+}
+function respellWord(rawWord) {
+  const word = rawWord.toLowerCase().replace(/’/g, "'");
+  const exception = WORD_EXCEPTIONS[word];
+  if (exception)
+    return exception;
+  if (!/[a-zàâäéèêëïîôöùûüÿœç]/.test(word))
+    return word;
+  const units = [];
+  const n = word.length;
+  const at = (i) => word[i] ?? "";
+  const rest = (i) => word.slice(i);
+  let i = 0;
+  while (i < n) {
+    const ch = at(i);
+    const r = rest(i);
+    if ((r === "e" || r === "es") && units.some((u) => u.vowel)) {
+      const prev = units[units.length - 1];
+      const prev2 = units[units.length - 2];
+      if (prev && !prev.vowel && prev2 && !prev2.vowel && (prev.text === "r" || prev.text === "l")) {
+        units.push(V("uh"));
+      } else if (prev && prev.text === "s") {
+        const before = units[units.length - 2];
+        if (before?.vowel)
+          prev.text = "z";
+      }
+      break;
+    }
+    if (r === "ent" && units.some((u) => u.vowel) && word.length > 5 && !/(différ|excell|prés|abs|pati|fréqu|urg|évident|intellig|néglig|viol|sil)ent$/.test(word)) {
+      break;
+    }
+    if (r.startsWith("tion")) {
+      units.push(C("sy"), V("ohn"));
+      i += 4;
+      continue;
+    }
+    if (r.startsWith("sion")) {
+      const prev = units[units.length - 1];
+      units.push(C(prev?.vowel ? "zy" : "sy"), V("ohn"));
+      i += 4;
+      continue;
+    }
+    if (r.startsWith("eille")) {
+      units.push(V("eh"), C("y"), V("uh"));
+      i += 5;
+      continue;
+    }
+    if (r.startsWith("aille")) {
+      units.push(V("ah"), C("y"), V("uh"));
+      i += 5;
+      continue;
+    }
+    if (r.startsWith("ouille")) {
+      units.push(V("oo"), C("y"), V("uh"));
+      i += 6;
+      continue;
+    }
+    if (r.startsWith("euille")) {
+      units.push(V("uh"), C("y"), V("uh"));
+      i += 6;
+      continue;
+    }
+    if (r.startsWith("ille")) {
+      units.push(V("ee"), C("y"), V("uh"));
+      i += 4;
+      continue;
+    }
+    if (r.startsWith("ill")) {
+      units.push(V("ee"), C("y"));
+      i += 3;
+      continue;
+    }
+    if (r.startsWith("ail") && i + 3 >= n) {
+      units.push(V("ah"), C("y"), V("uh"));
+      i += 3;
+      continue;
+    }
+    if (r.startsWith("eil") && i + 3 >= n) {
+      units.push(V("eh"), C("y"), V("uh"));
+      i += 3;
+      continue;
+    }
+    if (r.startsWith("euil")) {
+      units.push(V("uh"), C("y"), V("uh"));
+      i += 4;
+      continue;
+    }
+    if (r.startsWith("ienne")) {
+      units.push(V("ee"), C("y"), V("en"));
+      i += 5;
+      continue;
+    }
+    if (r.startsWith("ien")) {
+      units.push(V("ee"), C("y"), V("an"));
+      i += 3;
+      continue;
+    }
+    if (r.startsWith("ière")) {
+      units.push(V("ee"), C("y"), V("air"));
+      i += 4;
+      continue;
+    }
+    if (r.startsWith("ier") && i + 3 >= n) {
+      units.push(V("ee"), C("y"), V("ay"));
+      i += 3;
+      continue;
+    }
+    if (r.startsWith("eau")) {
+      units.push(V("oh"));
+      i += 3;
+      continue;
+    }
+    if (r.startsWith("oin")) {
+      units.push(C("w"), V("an"));
+      i += 3;
+      continue;
+    }
+    if (r.startsWith("oui")) {
+      units.push(C("w"), V("ee"));
+      i += 3;
+      continue;
+    }
+    if (r.startsWith("oi")) {
+      units.push(C("w"), V("ah"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("oy")) {
+      units.push(C("w"), V("ah"), C("y"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("ou")) {
+      units.push(V("oo"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("au")) {
+      units.push(V("oh"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("eu") || r.startsWith("œu")) {
+      units.push(V("uh"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("ui")) {
+      units.push(V("üee"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("ai") || r.startsWith("ei")) {
+      units.push(V("eh"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("ay")) {
+      units.push(V("ay"), C("y"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("ey")) {
+      units.push(V("eh"), C("y"));
+      i += 2;
+      continue;
+    }
+    const nasal = (team, sound) => {
+      if (!r.startsWith(team))
+        return false;
+      const after = at(i + team.length);
+      const after2 = at(i + team.length + 1);
+      if (after && isVowelLetter(after))
+        return false;
+      if (after && after === team[team.length - 1] && (after === "n" || after === "m"))
+        return false;
+      if ((after === "n" || after === "m") && after2 && isVowelLetter(after2))
+        return false;
+      units.push(V(sound));
+      i += team.length;
+      return true;
+    };
+    if (nasal("ain", "an") || nasal("ein", "an") || nasal("in", "an") || nasal("im", "an"))
+      continue;
+    if (nasal("an", "ahn") || nasal("en", "ahn") || nasal("am", "ahn") || nasal("em", "ahn"))
+      continue;
+    if (nasal("on", "ohn") || nasal("om", "ohn"))
+      continue;
+    if (nasal("un", "uhn") || nasal("um", "uhn"))
+      continue;
+    if (r.startsWith("ch")) {
+      units.push(C("sh"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("gn")) {
+      units.push(C("ny"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("ph")) {
+      units.push(C("f"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("qu")) {
+      units.push(C("k"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("gu") && "eiy".includes(at(i + 2))) {
+      units.push(C("g"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("sc") && "eiy".includes(at(i + 2))) {
+      units.push(C("s"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("th")) {
+      units.push(C("t"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("ss")) {
+      units.push(C("s"));
+      i += 2;
+      continue;
+    }
+    if (r.startsWith("mm") || r.startsWith("nn") || r.startsWith("rr") || r.startsWith("tt") || r.startsWith("pp") || r.startsWith("ff") || r.startsWith("ll") || r.startsWith("cc")) {
+      units.push(C(ch === "c" ? "eiy".includes(at(i + 2)) ? "s" : "k" : ch));
+      i += 2;
+      continue;
+    }
+    if (r === "er" && units.some((u) => u.vowel)) {
+      units.push(V("ay"));
+      break;
+    }
+    if (r === "ez") {
+      units.push(V("ay"));
+      break;
+    }
+    if (r === "et" && units.some((u) => u.vowel)) {
+      units.push(V("eh"));
+      break;
+    }
+    if (r === "ais" || r === "ait" || r === "aient") {
+      units.push(V("eh"));
+      break;
+    }
+    if (r === "ès" || r === "êt") {
+      units.push(V("eh"));
+      break;
+    }
+    const isFinal = i === n - 1;
+    switch (ch) {
+      case "a":
+      case "à":
+      case "â":
+      case "ä":
+        units.push(V("ah"));
+        break;
+      case "é":
+        units.push(V("ay"));
+        break;
+      case "è":
+      case "ê":
+      case "ë":
+        units.push(V("eh"));
+        break;
+      case "e": {
+        const next = at(i + 1);
+        const next2 = at(i + 2);
+        if (next === "r" && next2 && !isVowelLetter(next2))
+          units.push(V("air"));
+        else if (next && !isVowelLetter(next) && next2 && !isVowelLetter(next2))
+          units.push(V("eh"));
+        else if (next && !isVowelLetter(next) && (next2 === "e" && i + 3 >= n))
+          units.push(V("eh"));
+        else
+          units.push(V("uh"));
+        break;
+      }
+      case "i":
+      case "î":
+      case "ï":
+        units.push(V("ee"));
+        break;
+      case "o":
+      case "ô":
+      case "ö": {
+        const next = at(i + 1);
+        const next2 = at(i + 2);
+        const closed = next && !isVowelLetter(next) && (next2 && !isVowelLetter(next2) || next === next2);
+        units.push(V(closed ? "o" : "oh"));
+        break;
+      }
+      case "u":
+      case "ù":
+      case "û":
+      case "ü":
+        units.push(V("ü"));
+        break;
+      case "y":
+      case "ÿ":
+        units.push(isVowelLetter(at(i + 1)) ? C("y") : V("ee"));
+        break;
+      case "œ":
+        units.push(V("uh"));
+        break;
+      case "æ":
+        units.push(V("eh"));
+        break;
+      case "ç":
+        units.push(C("s"));
+        break;
+      case "c":
+        units.push(C("eiy".includes(at(i + 1)) ? "s" : "k"));
+        break;
+      case "g":
+        units.push(C("eiy".includes(at(i + 1)) ? "zh" : "g"));
+        break;
+      case "j":
+        units.push(C("zh"));
+        break;
+      case "h":
+        break;
+      case "s": {
+        if (isFinal)
+          break;
+        const prev = units[units.length - 1];
+        units.push(C(prev?.vowel && isVowelLetter(at(i + 1)) ? "z" : "s"));
+        break;
+      }
+      case "x": {
+        if (isFinal)
+          break;
+        units.push(C(isVowelLetter(at(i + 1)) && at(i - 1) === "e" ? "gz" : "ks"));
+        break;
+      }
+      case "z":
+      case "t":
+      case "d":
+      case "p":
+      case "b":
+      case "g":
+        if (!isFinal)
+          units.push(C(ch));
+        break;
+      case "r":
+      case "l":
+      case "f":
+      case "k":
+      case "v":
+      case "m":
+      case "n":
+      case "w":
+        units.push(C(ch === "w" ? "v" : ch));
+        break;
+      case "'":
+      case "-":
+        break;
+      default:
+        break;
+    }
+    i += 1;
+  }
+  const syllables = [];
+  let current = "";
+  for (let u = 0;u < units.length; u += 1) {
+    const unit = units[u];
+    if (!unit.vowel) {
+      current += unit.text;
+      continue;
+    }
+    current += unit.text;
+    let j = u + 1;
+    const cluster = [];
+    while (j < units.length && !units[j].vowel) {
+      cluster.push(units[j]);
+      j += 1;
+    }
+    if (j >= units.length) {
+      current += cluster.map((c) => c.text).join("");
+      syllables.push(current);
+      current = "";
+      break;
+    }
+    if (cluster.length === 0) {
+      syllables.push(current);
+      current = "";
+      continue;
+    }
+    const lastTwo = cluster.slice(-2).map((c) => c.text).join("");
+    const onsetSize = cluster.length >= 2 && /^(tr|vr|bl|cl|pl|gl|gr|kr|fr|dr|br|pr)$/.test(lastTwo) ? 2 : 1;
+    const coda = cluster.slice(0, cluster.length - onsetSize);
+    const onset = cluster.slice(cluster.length - onsetSize);
+    current += coda.map((c) => c.text).join("");
+    syllables.push(current);
+    current = onset.map((c) => c.text).join("");
+    u = j - 1;
+  }
+  if (current) {
+    if (syllables.length > 0)
+      syllables[syllables.length - 1] += current;
+    else
+      syllables.push(current);
+  }
+  return stressPron(syllables.filter(Boolean).join("-") || word);
+}
+const PHRASES = new Map;
+const WORDS = new Map;
+function cleanFr(fr) {
+  return fr.replace(/’/g, "'").replace(/\((?:m\.|f\.|m\.\/f\.|pl\.|sing\.|masc\.|fém\.)[^)]*\)/gi, "").replace(/[«»"“”]/g, "").replace(/…|\.\.\./g, "").replace(/\s+/g, " ").trim().replace(/^[.,;:!?]+|[.,;:!?]+$/g, "").trim();
+}
+function keyOf(fr) {
+  return cleanFr(fr).toLowerCase().replace(/[,;:!?."()[\]]/g, "").replace(/\s+/g, " ").trim();
+}
+const LIAISON_PREV = new Set([
+  "les",
+  "des",
+  "mes",
+  "tes",
+  "ses",
+  "ces",
+  "nous",
+  "vous",
+  "ils",
+  "elles",
+  "deux",
+  "trois",
+  "grand",
+  "petit",
+  "est",
+  "sont",
+  "ont",
+  "en",
+  "un",
+  "aux",
+  "chez",
+  "dans",
+  "très",
+  "plus",
+  "bien",
+  "bon",
+  "mon",
+  "ton",
+  "son"
+]);
+const SKIP_TOKENS = new Set([
+  "brampton",
+  "toronto",
+  "jayaraj",
+  "susana",
+  "roy",
+  "marie",
+  "paul",
+  "week-end",
+  "e-mail",
+  "internet",
+  "weekend",
+  "email",
+  "hockey",
+  "football",
+  "tennis",
+  "taxi",
+  "radio",
+  "photo",
+  "menu",
+  "restaurant",
+  "orange",
+  "place",
+  "question",
+  "attention",
+  "important",
+  "possible",
+  "simple",
+  "double",
+  "final",
+  "normal",
+  "central",
+  "festival",
+  "canada",
+  "france",
+  "paris"
+]);
+function addPhrase(frRaw, pronRaw) {
+  const fr = cleanFr(frRaw);
+  const pron = pronRaw.replace(/\s+/g, " ").trim();
+  if (!fr || !pron || pron.startsWith("/"))
+    return;
+  if (fr.includes(" / ")) {
+    const frParts = fr.split(" / ");
+    const pronParts = pron.split(" / ");
+    frParts.forEach((part, idx) => {
+      if (pronParts.length === frParts.length)
+        addPhrase(part, pronParts[idx] ?? pron);
+    });
+    return;
+  }
+  const key = keyOf(fr);
+  if (key && !PHRASES.has(key))
+    PHRASES.set(key, stressPron(pron));
+  const frTokens = key.split(" ");
+  const pronTokens = pron.replace(/[,.;!?]/g, "").split(" ");
+  if (frTokens.length === pronTokens.length && frTokens.length > 1) {
+    frTokens.forEach((token, idx) => {
+      let p = pronTokens[idx] ?? "";
+      const prev = frTokens[idx - 1] ?? "";
+      if (LIAISON_PREV.has(prev) && /^[ztn](?=[aeiouü])|^[ztn]-/.test(p) && /^[aeiouyhàâéèêëïîôùû]/.test(token)) {
+        p = p.replace(/^[ztn]-?/, "");
+      }
+      if (token.length > 1 && p && !SKIP_TOKENS.has(token) && !WORDS.has(token)) {
+        WORDS.set(token, stressPron(p));
+      }
+    });
+  } else if (frTokens.length === 1) {
+    const token = frTokens[0] ?? "";
+    if (token.length > 1 && !SKIP_TOKENS.has(token) && !WORDS.has(token)) {
+      WORDS.set(token, stressPron(pron));
+    }
+  }
+}
+for (const card of ALL) {
+  addPhrase(card.fr, card.pron);
+  if (card.exFr && card.exFr.split(" ").length <= 7)
+    addPhrase(card.exFr, card.exPron);
+}
+for (const lesson of LESSONS) {
+  for (const line of lesson.dialogue || []) {
+    if (line.fr.split(" ").length <= 8)
+      addPhrase(line.fr, line.pron);
+  }
+  for (const table of lesson.tables || []) {
+    for (const row of table.rows || []) {
+      const pronoun = String(row[0] || ""), form = String(row[1] || ""), pron = String(row[2] || "");
+      if (!pron)
+        continue;
+      addPhrase(`${pronoun.split(" / ")[0]} ${form.replace(/\(.*?\)/g, "").trim()}`, pron);
+      addPhrase(form.replace(/\(.*?\)/g, "").trim(), pron.split(" ").slice(-1)[0] ?? pron);
+    }
+  }
+}
+for (const tab of REVISION) {
+  for (const ex of tab.examples || [])
+    addPhrase(ex[0], ex[1]);
+}
+for (const v of A2_VOCAB)
+  addPhrase(v.fr, v.pron);
+for (const s of DATA.SOUND_KEY || []) {
+  const frs = s.example.split(", ");
+  const prons = s.pron.split(", ");
+  frs.forEach((fr, idx) => addPhrase(fr, prons[idx] ?? s.pron));
+}
+for (const n of DATA.NASALS || []) {
+  const frs = n.example.split(", ");
+  const prons = n.pron.split(", ");
+  frs.forEach((fr, idx) => addPhrase(fr, prons[idx] ?? n.pron));
+}
+for (const l of DATA.LIAISONS || [])
+  addPhrase(l.fr, l.pron);
+for (const p of DATA.MINIMAL_PAIRS || []) {
+  addPhrase(p.a, p.aPron);
+  addPhrase(p.b, p.bPron);
+}
+for (const n of DATA.NUMBERS || [])
+  addPhrase(n.fr, n.pron);
+for (const d of DATA.DAYS_MONTHS || [])
+  addPhrase(d.fr, d.pron);
+for (const a of DATA.ALPHABET || [])
+  addPhrase(a.example, a.exPron);
+for (const a of DATA.ACCENTS || []) {
+  const frs = String(a.example).split(", ");
+  const prons = String(a.pron).split(", ");
+  frs.forEach((fr, idx) => addPhrase(fr, prons[idx] ?? a.pron));
+}
+for (const r of IPA_ROWS || []) {
+  const frs = String(r[2]).split(", ");
+  const prons = String(r[3]).split(", ");
+  frs.forEach((fr, idx) => addPhrase(fr, prons[idx] ?? r[3]));
+}
+const EXTRA = {
+  le: "luh",
+  la: "lah",
+  les: "lay",
+  un: "uhn",
+  une: "ün",
+  des: "day",
+  du: "dü",
+  au: "oh",
+  aux: "oh",
+  "l'": "l",
+  je: "zhuh",
+  tu: "tü",
+  il: "eel",
+  elle: "el",
+  on: "ohn",
+  nous: "noo",
+  vous: "voo",
+  ils: "eel",
+  elles: "el",
+  me: "muh",
+  te: "tuh",
+  se: "suh",
+  lui: "lüee",
+  leur: "luhr",
+  y: "ee",
+  en: "ahn",
+  moi: "mwah",
+  toi: "twah",
+  eux: "uh",
+  mon: "mohn",
+  ma: "mah",
+  mes: "may",
+  ton: "tohn",
+  ta: "tah",
+  tes: "tay",
+  son: "sohn",
+  sa: "sah",
+  ses: "say",
+  notre: "NOT-ruh",
+  nos: "noh",
+  votre: "VOT-ruh",
+  vos: "voh",
+  leurs: "luhr",
+  ce: "suh",
+  cet: "set",
+  cette: "set",
+  ces: "say",
+  celui: "suh-LÜEE",
+  celle: "sel",
+  ceux: "suh",
+  celles: "sel",
+  "ça": "sah",
+  ceci: "suh-SEE",
+  cela: "suh-LAH",
+  qui: "kee",
+  que: "kuh",
+  quoi: "kwah",
+  dont: "dohn",
+  où: "oo",
+  quand: "kahn",
+  comment: "koh-MAHN",
+  pourquoi: "poor-KWAH",
+  combien: "kohm-bee-AN",
+  quel: "kel",
+  quelle: "kel",
+  quels: "kel",
+  quelles: "kel",
+  "est-ce": "ess",
+  "qu'est-ce": "kess",
+  "à": "ah",
+  de: "duh",
+  dans: "dahn",
+  sur: "sür",
+  sous: "soo",
+  chez: "shay",
+  devant: "duh-VAHN",
+  derrière: "dair-YAIR",
+  entre: "AHN-truh",
+  avec: "ah-VEK",
+  sans: "sahn",
+  pour: "poor",
+  par: "pahr",
+  vers: "vair",
+  depuis: "duh-PÜEE",
+  pendant: "pahn-DAHN",
+  avant: "ah-VAHN",
+  après: "ah-PREH",
+  contre: "KOHN-truh",
+  parmi: "pahr-MEE",
+  près: "preh",
+  loin: "lwan",
+  très: "treh",
+  trop: "troh",
+  peu: "puh",
+  beaucoup: "boh-KOO",
+  bien: "bee-AN",
+  mal: "MAHL",
+  mieux: "myuh",
+  meilleur: "meh-YUHR",
+  toujours: "too-ZHOOR",
+  souvent: "soo-VAHN",
+  parfois: "pahr-FWAH",
+  jamais: "zhah-MEH",
+  déjà: "day-ZHAH",
+  encore: "ahn-KOR",
+  aussi: "oh-SEE",
+  enfin: "ahn-FAN",
+  ensuite: "ahn-SÜEET",
+  puis: "püee",
+  alors: "ah-LOR",
+  donc: "dohnk",
+  mais: "meh",
+  ou: "oo",
+  et: "ay",
+  si: "see",
+  comme: "kom",
+  parce: "pahrs",
+  ne: "nuh",
+  pas: "pah",
+  plus: "plüs",
+  rien: "ree-AN",
+  personne: "pair-SON",
+  aucun: "oh-KUHN",
+  aucune: "oh-KÜN",
+  guère: "gair",
+  "aujourd'hui": "oh-zhoor-DÜEE",
+  hier: "ee-AIR",
+  demain: "duh-MAN",
+  maintenant: "man-tuh-NAHN",
+  bientôt: "bee-an-TOH",
+  tôt: "toh",
+  tard: "tahr",
+  là: "lah",
+  ici: "ee-SEE",
+  partout: "pahr-TOO",
+  vite: "veet",
+  lentement: "lahnt-MAHN",
+  doucement: "doos-MAHN",
+  ensemble: "ahn-SAHM-bluh",
+  "très bien": "treh bee-AN",
+  "la révision": "lah ray-vee-ZYOHN",
+  révision: "ray-vee-ZYOHN",
+  pronoms: "proh-NOHN",
+  pronom: "proh-NOHN",
+  sujets: "sü-ZHEH",
+  sujet: "sü-ZHEH",
+  articles: "ahr-TEEK-luh",
+  article: "ahr-TEEK-luh",
+  contractés: "kohn-trahk-TAY",
+  contracté: "kohn-trahk-TAY",
+  verbes: "vairb",
+  verbe: "vairb",
+  adjectifs: "ahd-zhek-TEEF",
+  adjectif: "ahd-zhek-TEEF",
+  interrogations: "an-tay-roh-gah-SYOHN",
+  interrogatifs: "an-tay-roh-gah-TEEF",
+  interrogatif: "an-tay-roh-gah-TEEF",
+  possessifs: "poh-seh-SEEF",
+  possessif: "poh-seh-SEEF",
+  partitifs: "pahr-tee-TEEF",
+  partitif: "pahr-tee-TEEF",
+  négation: "nay-gah-SYOHN",
+  négations: "nay-gah-SYOHN",
+  impératif: "an-pay-rah-TEEF",
+  impératifs: "an-pay-rah-TEEF",
+  conditionnel: "kohn-dee-syoh-NEL",
+  imparfait: "an-pahr-FEH",
+  passé: "pah-SAY",
+  composé: "kohm-poh-ZAY",
+  futur: "fü-TÜR",
+  présent: "pray-ZAHN",
+  prépositions: "pray-poh-zee-SYOHN",
+  préposition: "pray-poh-zee-SYOHN",
+  "l'alphabet": "lahl-fah-BEH",
+  alphabet: "lahl-fah-BEH",
+  accents: "ak-SAHN",
+  accent: "ak-SAHN",
+  sons: "sohn",
+  son2: "sohn",
+  voyelles: "vwah-YEL",
+  voyelle: "vwah-YEL",
+  "semi-voyelles": "suh-mee vwah-YEL",
+  "semi-voyelle": "suh-mee vwah-YEL",
+  consonnes: "kohn-SON",
+  consonne: "kohn-SON",
+  nombres: "NOHM-bruh",
+  nombre: "NOHM-bruh",
+  jours: "zhoor",
+  jour: "zhoor",
+  mois: "mwah",
+  saisons: "seh-ZOHN",
+  saison: "seh-ZOHN",
+  leçon: "luh-SOHN",
+  leçons: "luh-SOHN",
+  cours: "koor",
+  "l'école": "lay-KOL",
+  "école": "ay-KOL",
+  classe: "klahss",
+  famille: "fah-MEE-yuh",
+  maison: "meh-ZOHN",
+  nourriture: "noo-ree-TÜR",
+  repas: "ruh-PAH",
+  vêtements: "vet-MAHN",
+  santé: "sahn-TAY",
+  corps: "kor",
+  ville: "veel",
+  lieux: "lyuh",
+  lieu: "lyuh",
+  nature: "nah-TÜR",
+  fêtes: "fet",
+  fête: "fet",
+  technologie: "tek-noh-loh-ZHEE",
+  médias: "may-dee-AH",
+  sports: "spor",
+  loisirs: "lwah-ZEER",
+  voyages: "vwah-YAHZH",
+  voyage: "vwah-YAHZH",
+  transports: "trahns-POR",
+  transport: "trahns-POR",
+  travail: "trah-VY",
+  argent: "ahr-ZHAHN",
+  salutations: "sah-lü-tah-SYOHN",
+  présenter: "pray-zahn-TAY",
+  poser: "poh-ZAY",
+  questions: "kes-TYOHN",
+  question: "kes-TYOHN",
+  décrire: "day-KREER",
+  comparer: "kohm-pah-RAY",
+  accorder: "ah-kor-DAY",
+  accord: "ah-KOR",
+  entraînement: "ahn-treh-NAHN",
+  cahier: "kah-YAY",
+  marché: "mahr-SHAY",
+  métro: "may-TROH",
+  déjeuner: "day-zhuh-NAY",
+  "petit déjeuner": "puh-tee day-zhuh-NAY",
+  "les salutations": "lay sah-lü-tah-SYOHN",
+  "les pronoms": "lay proh-NOHN",
+  "les verbes": "lay VAIRB",
+  "les articles": "lay zahr-TEEK-luh",
+  "les nombres": "lay NOHM-bruh",
+  "les jours": "lay ZHOOR",
+  "les mois": "lay MWAH",
+  "les partitifs": "lay pahr-tee-TEEF",
+  "les adjectifs": "lay zahd-zhek-TEEF",
+  "les interrogations": "lay zan-tay-roh-gah-SYOHN",
+  "les prépositions": "lay pray-poh-zee-SYOHN",
+  "les accents": "lay zak-SAHN",
+  "les sons": "lay SOHN",
+  "les voyelles": "lay vwah-YEL",
+  "les consonnes": "lay kohn-SON",
+  "le verbe": "luh VAIRB",
+  "le pronom": "luh proh-NOHN",
+  "le partitif": "luh pahr-tee-TEEF",
+  "l'impératif": "lan-pay-rah-TEEF",
+  "la négation": "lah nay-gah-SYOHN",
+  "le passé composé": "luh pah-say kohm-poh-ZAY",
+  "l'imparfait": "lan-pahr-FEH",
+  "le conditionnel": "luh kohn-dee-syoh-NEL",
+  "le futur": "luh fü-TÜR",
+  "au marché": "oh mahr-SHAY",
+  "au restaurant": "oh res-toh-RAHN",
+  "le métro": "luh may-TROH",
+  "chez": "shay",
+  "vue d'ensemble": "vü dahn-SAHM-bluh",
+  "règle voyelle": "reg-luh vwah-YEL",
+  règle: "REG-luh",
+  "l'accord": "lah-KOR",
+  "l'adjectif": "lahd-zhek-TEEF",
+  vocabulaire: "voh-kah-bü-LAIR",
+  grammaire: "grah-MAIR",
+  "les affiches": "lay zah-FEESH",
+  affiches: "ah-FEESH",
+  "les cartes mémoire": "lay kahrt may-MWAHR",
+  mémoire: "may-MWAHR",
+  cartes: "kahrt",
+  carte: "kahrt",
+  passeport: "pahs-POR",
+  "mon passeport": "mohn pahs-POR",
+  "premier pas": "pruh-myay PAH",
+  "deuxième pas": "duh-zyem PAH",
+  "troisième pas": "trwah-zyem PAH",
+  "entre jeunes": "AHN-truh ZHUHN",
+  jeunes: "zhuhn",
+  lycée: "lee-SAY",
+  "à propos": "ah proh-POH",
+  "bonne étude": "bon ay-TÜD",
+  "bonne chance": "bon SHAHNS",
+  "bon courage": "bohn koo-RAHZH",
+  "petit à petit": "puh-tee tah puh-TEE",
+  "l'oiseau": "lwah-ZOH",
+  oiseau: "wah-ZOH",
+  nid: "nee",
+  montréal: "mohn-ray-AHL",
+  québec: "kay-BEK",
+  "le canada": "luh kah-nah-DAH",
+  "la france": "lah FRAHNS",
+  "les états-unis": "lay zay-tah-zü-NEE",
+  "états-unis": "ay-tah-zü-NEE",
+  suis: "süee",
+  es: "eh",
+  sommes: "som",
+  "êtes": "et",
+  sont: "sohn",
+  ai: "ay",
+  as: "ah",
+  avons: "ah-VOHN",
+  avez: "ah-VAY",
+  ont: "ohn",
+  vais: "veh",
+  vas: "vah",
+  va: "vah",
+  allons: "ah-LOHN",
+  allez: "ah-LAY",
+  vont: "vohn",
+  viens: "vee-AN",
+  vient: "vee-AN",
+  venons: "vuh-NOHN",
+  venez: "vuh-NAY",
+  viennent: "vee-EN",
+  fais: "feh",
+  fait: "feh",
+  faisons: "fuh-ZOHN",
+  faites: "fet",
+  font: "fohn",
+  dis: "dee",
+  dit: "dee",
+  disons: "dee-ZOHN",
+  dites: "deet",
+  disent: "deez",
+  peux: "puh",
+  peut: "puh",
+  pouvons: "poo-VOHN",
+  pouvez: "poo-VAY",
+  peuvent: "puhv",
+  veux: "vuh",
+  veut: "vuh",
+  voulons: "voo-LOHN",
+  voulez: "voo-LAY",
+  veulent: "vuhl",
+  voudrais: "voo-DREH",
+  voudrait: "voo-DREH",
+  voudriez: "voo-dree-AY",
+  dois: "dwah",
+  doit: "dwah",
+  devons: "duh-VOHN",
+  devez: "duh-VAY",
+  doivent: "dwahv",
+  sais: "seh",
+  sait: "seh",
+  savons: "sah-VOHN",
+  savez: "sah-VAY",
+  savent: "sahv",
+  connais: "koh-NEH",
+  connaît: "koh-NEH",
+  connaissons: "koh-neh-SOHN",
+  connaissez: "koh-neh-SAY",
+  connaissent: "koh-NESS",
+  prends: "prahn",
+  prend: "prahn",
+  prenons: "pruh-NOHN",
+  prenez: "pruh-NAY",
+  prennent: "pren",
+  apprends: "ah-PRAHN",
+  apprend: "ah-PRAHN",
+  apprenons: "ah-pruh-NOHN",
+  apprenez: "ah-pruh-NAY",
+  apprennent: "ah-PREN",
+  lis: "lee",
+  lit: "lee",
+  lisons: "lee-ZOHN",
+  lisez: "lee-ZAY",
+  lisent: "leez",
+  "écris": "ay-KREE",
+  "écrit": "ay-KREE",
+  "écrivons": "ay-kree-VOHN",
+  "écrivez": "ay-kree-VAY",
+  "écrivent": "ay-KREEV",
+  parle: "pahrl",
+  parles: "pahrl",
+  parlons: "pahr-LOHN",
+  parlez: "pahr-LAY",
+  parlent: "pahrl",
+  mange: "mahnzh",
+  manges: "mahnzh",
+  mangeons: "mahn-ZHOHN",
+  mangez: "mahn-ZHAY",
+  mangent: "mahnzh",
+  commence: "koh-MAHNS",
+  commençons: "koh-mahn-SOHN",
+  commencez: "koh-mahn-SAY",
+  commencent: "koh-MAHNS",
+  paie: "peh",
+  paies: "peh",
+  payons: "pay-YOHN",
+  payez: "pay-YAY",
+  paient: "peh",
+  essaie: "eh-SEH",
+  essayons: "eh-say-YOHN",
+  essayez: "eh-say-YAY",
+  envoie: "ahn-VWAH",
+  envoyons: "ahn-vwah-YOHN",
+  envoyez: "ahn-vwah-YAY",
+  nettoie: "neh-TWAH",
+  nettoyons: "neh-twah-YOHN",
+  nettoyez: "neh-twah-YAY",
+  lève: "lev",
+  lèves: "lev",
+  levons: "luh-VOHN",
+  levez: "luh-VAY",
+  lèvent: "lev",
+  couche: "koosh",
+  couches: "koosh",
+  couchons: "koo-SHOHN",
+  couchez: "koo-SHAY",
+  habille: "ah-BEE-yuh",
+  habilles: "ah-BEE-yuh",
+  habillons: "ah-bee-YOHN",
+  habillez: "ah-bee-YAY",
+  appelle: "ah-PEL",
+  appelles: "ah-PEL",
+  appelons: "ah-pluh-LOHN",
+  appelez: "ah-pluh-LAY",
+  appellent: "ah-PEL",
+  habite: "ah-BEET",
+  habites: "ah-BEET",
+  habitons: "ah-bee-TOHN",
+  habitez: "ah-bee-TAY",
+  habitent: "ah-BEET",
+  aime: "em",
+  aimes: "em",
+  aimons: "ay-MOHN",
+  aimez: "ay-MAY",
+  aiment: "em",
+  travaille: "trah-VY",
+  travailles: "trah-VY",
+  travaillons: "trah-vah-YOHN",
+  travaillez: "trah-vah-YAY",
+  "étudie": "ay-TÜ-dee",
+  "étudies": "ay-TÜ-dee",
+  "étudions": "ay-tü-dee-OHN",
+  "étudiez": "ay-tü-dee-AY",
+  "étudient": "ay-TÜ-dee",
+  "écoute": "ay-KOOT",
+  "écoutes": "ay-KOOT",
+  "écoutons": "ay-koo-TOHN",
+  "écoutez": "ay-koo-TAY",
+  regarde: "ruh-GAHRD",
+  regardes: "ruh-GAHRD",
+  regardons: "ruh-gahr-DOHN",
+  regardez: "ruh-gahr-DAY",
+  chante: "shahnt",
+  chantes: "shahnt",
+  chantons: "shahn-TOHN",
+  chantez: "shahn-TAY",
+  danse: "dahns",
+  danses: "dahns",
+  dansons: "dahn-SOHN",
+  dansez: "dahn-SAY",
+  joue: "zhoo",
+  joues: "zhoo",
+  jouons: "zhoo-OHN",
+  jouez: "zhoo-AY",
+  visitons: "vee-zee-TOHN",
+  voyageons: "vwah-yah-ZHOHN",
+  nageons: "nah-ZHOHN",
+  sois: "swah",
+  soyons: "swah-YOHN",
+  soyez: "swah-YAY",
+  aie: "eh",
+  ayons: "ay-YOHN",
+  ayez: "ay-YAY",
+  sache: "sahsh",
+  sachons: "sah-SHOHN",
+  sachez: "sah-SHAY",
+  veuillez: "vuh-YAY",
+  entrez: "ahn-TRAY",
+  assieds: "ah-SYAY",
+  asseyez: "ah-say-YAY",
+  "prends-le": "prahn-LUH",
+  "mangez-en": "mahn-zhay-ZAHN",
+  "donne-m'en": "don-MAHN",
+  "vas-y": "vah-ZEE",
+  "allons-y": "ah-lohn-ZEE",
+  "mange-la": "mahnzh-LAH",
+  "écoute-moi": "ay-koot-MWAH",
+  "donne-le-moi": "don-luh-MWAH",
+  "levez-vous": "luh-vay-VOO",
+  "assieds-toi": "ah-syay-TWAH",
+  "prends-en": "prahn-ZAHN",
+  zéro: "zay-ROH",
+  deux: "duh",
+  trois: "trwah",
+  quatre: "KAT-ruh",
+  cinq: "sank",
+  six: "seess",
+  sept: "set",
+  huit: "üee",
+  neuf: "nuf",
+  dix: "deess",
+  onze: "ohnz",
+  douze: "dooz",
+  treize: "trez",
+  quatorze: "kah-TORZ",
+  quinze: "kanz",
+  seize: "sez",
+  "dix-sept": "dee-SET",
+  "dix-huit": "dee-ZÜEET",
+  "dix-neuf": "dee-NUF",
+  vingt: "van",
+  trente: "trahnt",
+  quarante: "kah-RAHNT",
+  cinquante: "san-KAHNT",
+  soixante: "swah-SAHNT",
+  "soixante-dix": "swah-sahnt-DEESS",
+  "quatre-vingts": "kat-ruh-VAN",
+  "quatre-vingt": "kat-ruh-VAN",
+  "quatre-vingt-dix": "kat-ruh-van-DEESS",
+  cent: "sahn",
+  cents: "sahn",
+  mille: "meel",
+  premier: "pruh-MYAY",
+  première: "pruh-MYAIR",
+  deuxième: "duh-ZYEM",
+  troisième: "trwah-ZYEM",
+  quatrième: "kah-tree-YEM",
+  cinquième: "san-KYEM",
+  sixième: "see-ZYEM",
+  septième: "set-YEM",
+  huitième: "üee-TYEM",
+  neuvième: "nuh-VYEM",
+  dixième: "dee-ZYEM",
+  onzième: "ohn-ZYEM",
+  vingtième: "van-TYEM",
+  centième: "sahn-TYEM",
+  lundi: "luhn-DEE",
+  mardi: "mahr-DEE",
+  mercredi: "mair-kruh-DEE",
+  jeudi: "zhuh-DEE",
+  vendredi: "vahn-druh-DEE",
+  samedi: "sahm-DEE",
+  dimanche: "dee-MAHNSH",
+  janvier: "zhahn-VYAY",
+  février: "fay-VRYAY",
+  mars: "mahrs",
+  avril: "ah-VREEL",
+  mai: "meh",
+  juin: "zhüan",
+  juillet: "zhüee-YEH",
+  août: "oot",
+  septembre: "sep-TAHM-bruh",
+  octobre: "ok-TOH-bruh",
+  novembre: "noh-VAHM-bruh",
+  décembre: "day-SAHM-bruh",
+  matin: "mah-TAN",
+  soir: "swahr",
+  nuit: "nüee",
+  midi: "mee-DEE",
+  minuit: "mee-NÜEE",
+  heure: "uhr",
+  heures: "uhr",
+  minute: "mee-NÜT",
+  seconde: "suh-GOHND",
+  semaine: "suh-MEN",
+  année: "ah-NAY",
+  an: "ahn",
+  ans: "ahn",
+  printemps: "pran-TAHN",
+  "été": "ay-TAY",
+  automne: "oh-TON",
+  hiver: "ee-VAIR",
+  bonjour: "bon-ZHOOR",
+  bonsoir: "bon-SWAHR",
+  salut: "sah-LÜ",
+  merci: "mair-SEE",
+  "s'il vous plaît": "seel voo PLEH",
+  "s'il te plaît": "seel tuh PLEH",
+  "au revoir": "oh ruh-VWAHR",
+  "à bientôt": "ah bee-an-TOH",
+  "à demain": "ah duh-MAN",
+  "bonne nuit": "bon NÜEE",
+  bienvenue: "bee-an-vuh-NÜ",
+  "ça va": "sah VAH",
+  "comment allez-vous": "koh-mahn tah-lay VOO",
+  "je m'appelle": "zhuh mah-PEL",
+  "je parle": "zhuh PAHRL",
+  "je suis": "zhuh SÜEE",
+  "j'ai": "zhay",
+  "j'aime": "zhem",
+  "j'habite": "zhah-BEET",
+  "j'y vais": "zhee VEH",
+  "il y a": "eel ee AH",
+  "il faut": "eel FOH",
+  "c'est": "seh",
+  "ce sont": "suh SOHN",
+  "il est": "eel EH",
+  "elle est": "el EH",
+  "je voudrais": "zhuh voo-DREH",
+  "je veux": "zhuh VUH",
+  "je peux": "zhuh PUH",
+  "je dois": "zhuh DWAH",
+  "je sais": "zhuh SEH",
+  "je connais": "zhuh koh-NEH",
+  "l'addition": "lah-dee-SYOHN",
+  addition: "ah-dee-SYOHN",
+  "la carte": "lah KAHRT",
+  entrée: "ahn-TRAY",
+  plat: "plah",
+  dessert: "day-SAIR",
+  boisson: "bwah-SOHN",
+  payer: "pay-YAY",
+  "comme entrée": "kom ahn-TRAY",
+  "on déjeune ici": "ohn day-zhuhn ee-SEE",
+  déjeune: "day-ZHUHN",
+  ligne: "lee-nyuh",
+  direction: "dee-rek-SYOHN",
+  correspondance: "koh-res-pohn-DAHNS",
+  sortie: "sor-TEE",
+  pain: "pan",
+  confiture: "kohn-fee-TÜR",
+  café: "kah-FAY",
+  thé: "tay",
+  lait: "leh",
+  fromage: "froh-MAHZH",
+  beurre: "buhr",
+  "œuf": "uhf",
+  "œufs": "uh",
+  jus: "zhü",
+  eau: "oh",
+  vin: "van",
+  bière: "bee-AIR",
+  sucre: "SÜ-kruh",
+  sel: "sel",
+  poivre: "PWAH-vruh",
+  kilo: "kee-LOH",
+  gramme: "grahm",
+  litre: "LEE-truh",
+  prix: "pree",
+  coûte: "koot",
+  combien2: "kohm-bee-AN",
+  gauche: "gohsh",
+  droite: "drwaht",
+  "tout droit": "too DRWAH",
+  "à côté de": "ah koh-tay duh",
+  "en face de": "ahn fahs duh",
+  "au milieu de": "oh mee-lyuh duh",
+  "près de": "preh DUH",
+  "loin de": "lwan DUH",
+  bus: "büs",
+  train: "tran",
+  voiture: "vwah-TÜR",
+  vélo: "vay-LOH",
+  pied: "pee-AY",
+  avion: "ah-VYOHN",
+  bateau: "bah-TOH",
+  gare: "gahr",
+  aéroport: "ah-ay-roh-POR",
+  "aller-retour": "ah-lay ruh-TOOR",
+  billet: "bee-YEH",
+  hôtel: "oh-TEL",
+  chambre: "SHAHM-bruh",
+  cuisine: "küee-ZEEN",
+  salle: "sahl",
+  bain: "ban",
+  jardin: "zhahr-DAN",
+  rue: "rü",
+  magasin: "mah-gah-ZAN",
+  boulangerie: "boo-lahnzh-REE",
+  pharmacie: "fahr-mah-SEE",
+  hôpital: "oh-pee-TAHL",
+  banque: "bahnk",
+  poste: "post",
+  musée: "mü-ZAY",
+  théâtre: "tay-AHT-ruh",
+  cinéma: "see-nay-MAH",
+  parc: "pahrk",
+  plage: "plahzh",
+  montagne: "mohn-TAH-nyuh",
+  soleil: "soh-LEH-yuh",
+  lune: "lün",
+  "étoile": "ay-TWAHL",
+  ciel: "syel",
+  nuage: "nü-AHZH",
+  pluie: "plüee",
+  neige: "nezh",
+  froid: "frwah",
+  chaud: "shoh",
+  météo: "may-tay-OH",
+  saisons2: "seh-ZOHN",
+  français: "frahn-SEH",
+  anglais: "ahn-GLEH",
+  langue: "lahng",
+  langues: "lahng",
+  nationalité: "nah-syoh-nah-lee-TAY",
+  profession: "proh-feh-SYOHN",
+  métier: "may-TYAY",
+  professeur: "proh-feh-SUHR",
+  "élève": "ay-LEV",
+  "étudiant": "ay-tü-dee-AHN",
+  "étudiante": "ay-tü-dee-AHNT",
+  docteur: "dok-TUHR",
+  médecin: "mayd-SAN",
+  infirmière: "an-feer-MYAIR",
+  père: "pair",
+  mère: "mair",
+  frère: "frair",
+  sœur: "suhr",
+  fils: "feess",
+  fille: "fee-yuh",
+  enfant: "ahn-FAHN",
+  enfants: "ahn-FAHN",
+  ami: "ah-MEE",
+  amie: "ah-MEE",
+  amis: "ah-MEE",
+  famille2: "fah-MEE-yuh",
+  grand: "grahn",
+  grande: "grahnd",
+  petit: "puh-TEE",
+  petite: "puh-TEET",
+  jeune: "zhuhn",
+  vieux: "vyuh",
+  vieille: "vyeh-ee",
+  nouveau: "noo-VOH",
+  nouvelle: "noo-VEL",
+  beau: "boh",
+  belle: "bel",
+  joli: "zhoh-LEE",
+  bon: "bohn",
+  bonne: "bon",
+  mauvais: "moh-VEH",
+  facile: "fah-SEEL",
+  difficile: "dee-fee-SEEL",
+  intéressant: "an-tay-ray-SAHN",
+  important2: "an-por-TAHN",
+  différent: "dee-fay-RAHN",
+  même: "mem",
+  autre: "OH-truh",
+  chaque: "shahk",
+  tout: "too",
+  tous: "toos",
+  toute: "toot",
+  toutes: "toot",
+  plusieurs: "plü-ZYUHR",
+  certain: "sair-TAN",
+  dernier: "dair-NYAY",
+  dernière: "dair-NYAIR",
+  prochain: "proh-SHAN",
+  suivant: "süee-VAHN",
+  préféré: "pray-fay-RAY",
+  fatigué: "fah-tee-GAY",
+  content: "kohn-TAHN",
+  contente: "kohn-TAHNT",
+  heureux: "uh-RUH",
+  heureuse: "uh-RUHZ",
+  sportif: "spor-TEEF",
+  sportive: "spor-TEEV",
+  canadien: "kah-nah-dee-AN",
+  canadienne: "kah-nah-dee-EN",
+  blanc: "blahn",
+  blanche: "blahnsh",
+  noir: "nwahr",
+  rouge: "roozh",
+  bleu: "bluh",
+  vert: "vair",
+  jaune: "zhohn",
+  rose: "rohz",
+  gris: "gree",
+  orange2: "oh-RAHNZH",
+  violet: "vee-oh-LEH",
+  marron: "mah-ROHN",
+  lire: "leer",
+  "écrire": "ay-KREER",
+  dire: "deer",
+  faire: "fair",
+  aller: "ah-LAY",
+  venir: "vuh-NEER",
+  prendre: "PRAHN-druh",
+  apprendre: "ah-PRAHN-druh",
+  comprendre: "kohm-PRAHN-druh",
+  pouvoir: "poo-VWAHR",
+  vouloir: "voo-LWAHR",
+  devoir: "duh-VWAHR",
+  savoir: "sah-VWAHR",
+  connaître: "koh-NET-ruh",
+  "être": "ET-ruh",
+  avoir2: "ah-VWAHR",
+  réfléchi: "ray-flay-SHEE",
+  réfléchis: "ray-flay-SHEE",
+  tonique: "toh-NEEK",
+  toniques: "toh-NEEK",
+  démonstratif: "day-mohn-strah-TEEF",
+  relatif: "ruh-lah-TEEF",
+  relatifs: "ruh-lah-TEEF",
+  subjonctif: "süb-zhohnk-TEEF",
+  gérondif: "zhay-rohn-DEEF",
+  participe: "pahr-tee-SEEP",
+  infinitif: "an-fee-nee-TEEF",
+  conjugaison: "kohn-zhü-geh-ZOHN",
+  conjuguer: "kohn-zhü-GAY",
+  orthographe: "or-toh-GRAHF",
+  prononciation: "proh-nohn-syah-SYOHN",
+  liaison: "lyeh-ZOHN",
+  "élision": "ay-lee-ZYOHN",
+  nasal: "nah-ZAHL",
+  nasale: "nah-ZAHL",
+  nasales: "nah-ZAHL",
+  masculin: "mahs-kü-LAN",
+  féminin: "fay-mee-NAN",
+  pluriel: "plü-ree-EL",
+  singulier: "san-gü-LYAY",
+  défini: "day-fee-NEE",
+  définis: "day-fee-NEE",
+  indéfini: "an-day-fee-NEE",
+  indéfinis: "an-day-fee-NEE",
+  quantité: "kahn-tee-TAY",
+  obligation: "oh-blee-gah-SYOHN",
+  obligations: "oh-blee-gah-SYOHN",
+  quantités: "kahn-tee-TAY",
+  comparatif: "kohm-pah-rah-TEEF",
+  superlatif: "sü-pair-lah-TEEF",
+  comparer2: "kohm-pah-RAY",
+  décrire2: "day-KREER",
+  situations: "see-tü-ah-SYOHN",
+  quotidienne: "koh-tee-dee-EN",
+  routine: "roo-TEEN",
+  nourriture2: "noo-ree-TÜR",
+  achats: "ah-SHAH",
+  achat: "ah-SHAH",
+  vêtements2: "vet-MAHN",
+  mode: "mod",
+  santé2: "sahn-TAY",
+  environnement: "ahn-vee-rohn-MAHN",
+  francophonie: "frahn-koh-foh-NEE",
+  france2: "frahns",
+  "vers le niveau supérieur": "vair luh nee-voh sü-pay-ree-UHR",
+  niveau: "nee-VOH",
+  supérieur: "sü-pay-ree-UHR",
+  "se présenter": "suh pray-zahn-TAY",
+  "poser des questions": "poh-zay day kes-TYOHN",
+  "les pronoms compléments": "lay proh-nohn kohm-play-MAHN",
+  compléments: "kohm-play-MAHN",
+  complément: "kohm-play-MAHN",
+  "les verbes en": "lay VAIRB ahn",
+  groupe: "groop",
+  régulier: "ray-gü-LYAY",
+  régulière: "ray-gü-LYAIR",
+  irrégulier: "ee-ray-gü-LYAY",
+  irréguliers: "ee-ray-gü-LYAY",
+  auxiliaire: "ohk-see-LYAIR",
+  auxiliaires: "ohk-see-LYAIR",
+  adverbe: "ahd-VAIRB",
+  adverbes: "ahd-VAIRB",
+  conjonction: "kohn-zhohnk-SYOHN",
+  conjonctions: "kohn-zhohnk-SYOHN",
+  déterminant: "day-tair-mee-NAHN",
+  déterminants: "day-tair-mee-NAHN",
+  nom: "nohn",
+  noms: "nohn",
+  phrase: "frahz",
+  phrases: "frahz",
+  mot: "moh",
+  mots: "moh",
+  lettre: "LET-ruh",
+  lettres: "LET-ruh",
+  sens: "sahns",
+  forme: "form",
+  formes: "form",
+  exemple: "eg-ZAHM-pluh",
+  exemples: "eg-ZAHM-pluh",
+  exercice: "eg-zair-SEESS",
+  exercices: "eg-zair-SEESS",
+  réponse: "ray-POHNS",
+  réponses: "ray-POHNS",
+  examen: "eg-zah-MAN",
+  "épreuve": "ay-PRUV",
+  oral: "oh-RAHL",
+  compréhension: "kohm-pray-ahn-SYOHN",
+  production: "proh-dük-SYOHN",
+  interaction: "an-tair-ahk-SYOHN",
+  médiation: "may-dee-ah-SYOHN",
+  stratégie: "strah-tay-ZHEE",
+  stratégies: "strah-tay-ZHEE",
+  "évaluation": "ay-vah-lü-ah-SYOHN",
+  compétence: "kohm-pay-TAHNS",
+  compétences: "kohm-pay-TAHNS",
+  objectif: "ohb-zhek-TEEF",
+  objectifs: "ohb-zhek-TEEF",
+  thème: "tem",
+  thèmes: "tem",
+  sujet2: "sü-ZHEH",
+  document: "doh-kü-MAHN",
+  documents: "doh-kü-MAHN",
+  texte: "tekst",
+  textes: "tekst",
+  article2: "ahr-TEEK-luh",
+  journal: "zhoor-NAHL",
+  journaux: "zhoor-NOH",
+  "émission": "ay-mee-SYOHN",
+  "émissions": "ay-mee-SYOHN",
+  annonce: "ah-NOHNS",
+  annonces: "ah-NOHNS",
+  publicité: "pü-blee-see-TAY",
+  affiche: "ah-FEESH",
+  panneau: "pah-NOH",
+  panneaux: "pah-NOH",
+  horaire: "oh-RAIR",
+  horaires: "oh-RAIR",
+  programme: "proh-GRAHM",
+  programmes: "proh-GRAHM",
+  calendrier: "kah-lahn-dree-AY",
+  agenda: "ah-zhahn-DAH",
+  "rendez-vous": "rahn-day-VOO",
+  réunion: "ray-ü-NYOHN",
+  conférence: "kohn-fay-RAHNS",
+  présentation: "pray-zahn-tah-SYOHN",
+  discours: "dees-KOOR",
+  débat: "day-BAH",
+  opinion: "oh-pee-NYOHN",
+  opinions: "oh-pee-NYOHN",
+  argument: "ahr-gü-MAHN",
+  arguments: "ahr-gü-MAHN",
+  raison: "reh-ZOHN",
+  raisons: "reh-ZOHN",
+  cause: "kohz",
+  causes: "kohz",
+  conséquence: "kohn-say-KAHNS",
+  conséquences: "kohn-say-KAHNS",
+  but: "bü",
+  buts: "bü",
+  moyen: "mwah-YAN",
+  moyens: "mwah-YAN",
+  manière: "mah-NYAIR",
+  manières: "mah-NYAIR",
+  façon: "fah-SOHN",
+  façons: "fah-SOHN",
+  habitude: "ah-bee-TÜD",
+  habitudes: "ah-bee-TÜD",
+  coutume: "koo-TÜM",
+  coutumes: "koo-TÜM",
+  tradition: "trah-dee-SYOHN",
+  traditions: "trah-dee-SYOHN",
+  culture: "kül-TÜR",
+  cultures: "kül-TÜR",
+  civilisation: "see-vee-lee-zah-SYOHN",
+  histoire: "ees-TWAHR",
+  histoires: "ees-TWAHR",
+  géographie: "zhay-oh-grah-FEE",
+  capitale: "kah-pee-TAHL",
+  capitales: "kah-pee-TAHL",
+  région: "ray-ZHYOHN",
+  régions: "ray-ZHYOHN",
+  département: "day-pahrt-MAHN",
+  départements: "day-pahrt-MAHN",
+  commune: "koh-MÜN",
+  communes: "koh-MÜN",
+  quartier: "kahr-TYAY",
+  quartiers: "kahr-TYAY",
+  arrondissement: "ah-rohn-dees-MAHN",
+  arrondissements: "ah-rohn-dees-MAHN",
+  syllabus: "see-lah-BÜS",
+  restaurant: "res-toh-RAHN",
+  festival: "fes-tee-VAHL",
+  exclamation: "eg-sklah-mah-SYOHN",
+  exclamations: "eg-sklah-mah-SYOHN",
+  "parce que": "pahrs kuh",
+  "est-ce que": "ess-KUH",
+  "qu'est-ce que": "kess-KUH",
+  "qu'est-ce qui": "kess-KEE",
+  "dix-neuf heures trente": "dee-nuf uhr TRAHNT",
+  "être en train de": "ET-ruh ahn tran duh",
+  "complète": "kohn-PLET",
+  complet: "kohn-PLEH",
+  "chère": "shair",
+  "règle voyelle2": "REG-luh vwah-YEL",
+  "je vais": "zhuh VEH",
+  "je vais bien": "zhuh veh bee-AN",
+  "les amis": "lay zah-MEE",
+  "passé composé2": "pah-say kohm-poh-ZAY",
+  "futur simple": "fü-tür SAN-pluh",
+  "futur proche": "fü-tür PROSH",
+  "passé récent": "pah-say ray-SAHN",
+  "conditionnel présent": "kohn-dee-syoh-nel pray-ZAHN",
+  simple: "SAN-pluh",
+  a: "ah",
+  "mon maison": "mohn meh-ZOHN",
+  "mon mère": "mohn MAIR",
+  "le école": "luh ay-KOL",
+  "la hôtel": "lah oh-TEL",
+  "le enfants": "luh ahn-FAHN",
+  "à le marché": "ah luh mahr-SHAY",
+  "à les enfants": "ah lay ahn-FAHN",
+  "un livre": "uhn LEE-vruh",
+  "une maison": "ün meh-ZOHN",
+  "en fait": "ahn FEH",
+  "le héros": "luh ay-ROH",
+  honte: "OHNT",
+  "la honte": "lah OHNT",
+  "le hall": "luh AHL",
+  "les semi-voyelles": "lay suh-mee vwah-YEL",
+  "les saisons": "lay seh-ZOHN",
+  "les mots du temps": "lay moh dü TAHN",
+  "en janvier": "ahn zhahn-VYAY",
+  "en été": "ahn ay-TAY",
+  "en automne": "ahn oh-TON",
+  "en hiver": "ahn ee-VAIR",
+  "au printemps": "oh pran-TAHN",
+  "six jours": "see ZHOOR",
+  "dix minutes": "dee mee-NÜT",
+  "six heures": "see ZUR",
+  "dix ans": "dee ZAHN",
+  "vingt et un": "van-tay-UHN",
+  "vingt et unième": "van-tay-ü-NYEM",
+  "soixante-dixième": "swah-sahnt-dee-ZYEM",
+  "quatre-vingtième": "kat-ruh-van-TYEM",
+  "ième": "ee-EM",
+  "quatre cent seize": "kat-ruh sahn SEZ",
+  "cinq cent cinquante-cinq": "sank sahn san-kahnt-SANK",
+  "vingt-cinq dollars": "van-sank doh-LAHR",
+  "cinq dollars": "sank doh-LAHR",
+  "nous parlons": "noo pahr-LOHN",
+  "la maison": "lah meh-ZOHN",
+  "bonne fête": "bon FET",
+  prennons: "preh-NOHN",
+  "vous parlez": "voo pahr-LAY",
+  non: "NOHN",
+  "je vais mal": "zhuh veh MAHL",
+  qualificatifs: "kah-lee-fee-kah-TEEF",
+  "les adjectifs qualificatifs": "lay zahd-zhek-TEEF kah-lee-fee-kah-TEEF",
+  ons: "ohn",
+  ez: "ay",
+  ent: "silent ahn",
+  conjugaisons: "kohn-zhü-geh-ZOHN",
+  "plus-que-parfait": "plüs-kuh pahr-FEH", emphase: "ahn-FAHZ",
+  "discours rapporté": "dees-KOOR rah-por-TAY", discours: "dees-KOOR",
+  "je me lève": "zhuh muh LEHV", "je me douche": "zhuh muh DOOSH",
+  "je me couche": "zhuh muh KOOSH", "la routine": "lah roo-TEEN",
+  "mot du jour": "moh dü ZHOOR", "le futur proche": "luh fü-tür PROSH",
+  "allé": "ah-LAY", "allée": "ah-LAY", "allés": "ah-LAY",
+};
+for (const [fr, pron] of Object.entries(EXTRA)) {
+  const key = fr.replace(/\d+$/, "");
+  PHRASES.set(key, stressPron(pron));
+  if (!key.includes(" "))
+    WORDS.set(key, stressPron(pron));
+}
+const ELISION_SOUND = {
+  l: "l",
+  d: "d",
+  j: "zh",
+  s: "s",
+  m: "m",
+  t: "t",
+  n: "n",
+  qu: "k",
+  c: "s"
+};
+const PROPER_NAMES = new Set(["susana", "jayaraj", "brampton", "toronto", "ontario", "marie", "paul", "roy"]);
+const ENDINGS = {
+  "-er": "-AY",
+  "-ez": "-AY",
+  "-ent": "-ahn (silent)",
+  "-e": "-uh",
+  "-es": "-eh",
+  "-ais": "-EH",
+  "-ait": "-EH",
+  "-aient": "-EH",
+  "-tion": "-SYOHN",
+  "-sion": "-ZYOHN",
+  "-yer": "-YAY",
+  "-cer": "-SAY",
+  "-ger": "-ZHAY",
+  "-ir": "-EER",
+  "-re": "-ruh",
+  "-oir": "-WAHR",
+  "-oire": "-WAHR",
+  "-euse": "-UHZ",
+  "-eux": "-UH",
+  "-if": "-EEF",
+  "-ive": "-EEV",
+  "-en": "-AN",
+  "-enne": "-EN",
+  "-on": "-OHN",
+  "-onne": "-ON",
+  "-el": "-EL",
+  "-elle": "-EL",
+  "-et": "-EH",
+  "-ète": "-ET",
+  "-al": "-AHL",
+  "-aux": "-OH",
+  "-ière": "-ee-AIR",
+  "-ième": "-ee-EM",
+  "-ille": "-EE-yuh",
+  "-ail": "-AH-yuh",
+  "-eil": "-EH-yuh",
+  "-eau": "-OH",
+  "-au": "-OH",
+  "-ou": "-OO",
+  "-oi": "-WAH",
+  "-ui": "-ÜEE",
+  "-eu": "-UH",
+  "-ai": "-EH",
+  "-ei": "-EH",
+  "-an": "-AHN",
+  "-am": "-AHN",
+  "-em": "-AHN",
+  "-in": "-AN",
+  "-ain": "-AN",
+  "-ein": "-AN",
+  "-un": "-UHN",
+  "-um": "-UHN",
+  "-om": "-OHN",
+  "-ch": "-SH",
+  "-gn": "-NY",
+  "-ph": "-F",
+  "-qu": "-K",
+  "-ais2": "-EH"
+};
+function pronForToken(tokenRaw) {
+  const token = tokenRaw.toLowerCase().replace(/’/g, "'");
+  if (PROPER_NAMES.has(token))
+    return tokenRaw;
+  if (ENDINGS[token])
+    return ENDINGS[token];
+  const known = WORDS.get(token) ?? PHRASES.get(token);
+  if (known)
+    return stressPron(known);
+  if (token.includes("/")) {
+    return token.split("/").map((part) => pronForToken(part)).join(" / ");
+  }
+  if (token.includes("-")) {
+    const joined = token.split("-").map((part) => pronForToken(part).toLowerCase()).join("-");
+    return stressPron(joined);
+  }
+  const elision = token.match(/^([a-z]+)'(.+)$/);
+  if (elision) {
+    const [, head = "", tail = ""] = elision;
+    const headSound = ELISION_SOUND[head];
+    if (headSound) {
+      const tailPron = pronForToken(tail);
+      const merged = tailPron.replace(/^([a-zü]+)/i, (m) => headSound + m.toLowerCase());
+      return stressPron(merged);
+    }
+  }
+  return respellWord(token);
+}
+function pronFor(textRaw) {
+  const text = cleanFr(textRaw);
+  if (!text)
+    return "";
+  if (text.includes("/")) {
+    return text.split(/\s*\/\s*/).map((part) => pronFor(part)).join(" / ");
+  }
+  if (text.includes(" · ")) {
+    return text.split(" · ").map((part) => pronFor(part)).join(" · ");
+  }
+  const key = keyOf(text);
+  const known = PHRASES.get(key);
+  if (known)
+    return stressPron(known);
+  const tokens = key.split(" ").filter(Boolean);
+  if (tokens.length === 1)
+    return pronForToken(tokens[0] ?? text);
+  const out = [];
+  let i = 0;
+  while (i < tokens.length) {
+    let matched = false;
+    for (let len = Math.min(5, tokens.length - i);len >= 2; len -= 1) {
+      const slice = tokens.slice(i, i + len).join(" ");
+      const pron = PHRASES.get(slice);
+      if (pron) {
+        out.push(pron);
+        i += len;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) {
+      out.push(pronForToken(tokens[i] ?? ""));
+      i += 1;
+    }
+  }
+  return stressPron(out.join(" "));
+}
+const HOMOGRAPHS = new Set([
+  "ontario", "obligation", "obligations", "dollar", "dollars", "phrases",
+  "a",
+  "an",
+  "as",
+  "at",
+  "bus",
+  "car",
+  "chat",
+  "coin",
+  "comment",
+  "dent",
+  "dire",
+  "en",
+  "est",
+  "face",
+  "fin",
+  "fort",
+  "four",
+  "fruit",
+  "grand",
+  "grave",
+  "la",
+  "lent",
+  "lie",
+  "main",
+  "mal",
+  "mars",
+  "me",
+  "mon",
+  "on",
+  "or",
+  "pain",
+  "par",
+  "pas",
+  "plus",
+  "pour",
+  "prix",
+  "raison",
+  "rond",
+  "sans",
+  "sel",
+  "sens",
+  "six",
+  "sol",
+  "son",
+  "sur",
+  "table",
+  "tard",
+  "tas",
+  "temps",
+  "ton",
+  "tort",
+  "tour",
+  "train",
+  "trop",
+  "un",
+  "une",
+  "vent",
+  "vers",
+  "place",
+  "orange",
+  "menu",
+  "restaurant",
+  "question",
+  "attention",
+  "important",
+  "possible",
+  "simple",
+  "double",
+  "final",
+  "normal",
+  "central",
+  "festival",
+  "radio",
+  "photo",
+  "taxi",
+  "sport",
+  "minute",
+  "seconde",
+  "moment",
+  "service",
+  "police",
+  "office",
+  "page",
+  "message",
+  "direct",
+  "indirect",
+  "article",
+  "articles",
+  "accents",
+  "liaison",
+  "nom",
+  "phrase",
+  "mot",
+  "lettre",
+  "forme",
+  "exemple",
+  "exercice",
+  "document",
+  "texte",
+  "journal",
+  "programme",
+  "agenda",
+  "culture",
+  "tradition",
+  "opinion",
+  "argument",
+  "cause",
+  "but",
+  "moyen",
+  "mode",
+  "routine",
+  "content",
+  "certain",
+  "premier",
+  "belle",
+  "canada",
+  "france",
+  "paris",
+  "toronto",
+  "brampton",
+  "jayaraj",
+  "susana",
+  "marie",
+  "paul",
+  "roy",
+  "hockey",
+  "football",
+  "tennis",
+  "internet",
+  "email",
+  "week-end",
+  "weekend",
+  "demonstratives",
+  "comparatives",
+  "imperative",
+  "negation",
+  "basics",
+  "grammar",
+  "vocabulary",
+  "pronunciation",
+  "pronouns",
+  "verbs",
+  "adjectives",
+  "interrogations",
+  "partitives",
+  "possessives",
+  "vowel",
+  "consonant",
+  "syllable",
+  "stress",
+  "part",
+  "parts",
+  "day",
+  "one",
+  "word",
+  "words",
+  "form",
+  "forms",
+  "first",
+  "second",
+  "third",
+  "time",
+  "times",
+  "way",
+  "ways",
+  "thing",
+  "things",
+  "man",
+  "woman",
+  "child",
+  "children",
+  "people",
+  "week",
+  "month",
+  "year",
+  "years",
+  "life",
+  "hand",
+  "hands",
+  "eye",
+  "eyes",
+  "head",
+  "house",
+  "room",
+  "door",
+  "window",
+  "book",
+  "books",
+  "school",
+  "family",
+  "friend",
+  "friends",
+  "name",
+  "names",
+  "places",
+  "point",
+  "points",
+  "case",
+  "cases",
+  "fact",
+  "facts",
+  "group",
+  "groups",
+  "problem",
+  "problems",
+  "company",
+  "system",
+  "program",
+  "work",
+  "number",
+  "numbers",
+  "night",
+  "home",
+  "water",
+  "mother",
+  "area",
+  "money",
+  "story",
+  "lot",
+  "right",
+  "study",
+  "job",
+  "business",
+  "issue",
+  "side",
+  "kind",
+  "father",
+  "power",
+  "hour",
+  "game",
+  "line",
+  "end",
+  "member",
+  "law",
+  "city",
+  "community",
+  "team",
+  "idea",
+  "kid",
+  "body",
+  "information",
+  "back",
+  "parent",
+  "others",
+  "level",
+  "health",
+  "person",
+  "art",
+  "war",
+  "history",
+  "party",
+  "result",
+  "change",
+  "changes",
+  "morning",
+  "research",
+  "girl",
+  "boy",
+  "air",
+  "teacher",
+  "force",
+  "education",
+  "english",
+  "french",
+  "test",
+  "tests",
+  "course",
+  "courses",
+  "plan",
+  "plans",
+  "minute2",
+  "minutes",
+  "match",
+  "matches",
+  "note",
+  "notes",
+  "question2",
+  "questions",
+  "nasal",
+  "accent",
+  "change2",
+  "st",
+  "nd",
+  "rd",
+  "th",
+  "hall",
+  "noun",
+  "verb",
+  "alphabet",
+  "long",
+  "situation",
+  "situations",
+  "an",
+  "syllabus",
+  "on",
+  "transport",
+  "nature",
+  "sports",
+  "as",
+  "adjective",
+  "pronoun",
+  "article2",
+  "gender",
+  "number2",
+  "singular",
+  "plural",
+  "masculine",
+  "feminine",
+  "subject",
+  "object",
+  "ending",
+  "endings",
+  "stem",
+  "stems",
+  "infinitive",
+  "conjugation",
+  "dictionary",
+  "example2",
+  "examples",
+  "rule",
+  "rules",
+  "sound",
+  "sounds",
+  "letter",
+  "letters",
+  "vowel2",
+  "consonant2",
+  "syllable2",
+  "stress2"
+]);
+const FRENCH_FUNCTION = new Set([
+  "le",
+  "la",
+  "les",
+  "un",
+  "une",
+  "des",
+  "du",
+  "de",
+  "à",
+  "au",
+  "aux",
+  "en",
+  "chez",
+  "dans",
+  "sur",
+  "sous",
+  "devant",
+  "derrière",
+  "entre",
+  "avec",
+  "sans",
+  "pour",
+  "par",
+  "vers",
+  "depuis",
+  "pendant",
+  "avant",
+  "après",
+  "contre",
+  "parmi",
+  "près",
+  "loin",
+  "très",
+  "peu",
+  "beaucoup",
+  "bien",
+  "mal",
+  "mieux",
+  "mon",
+  "ma",
+  "mes",
+  "ton",
+  "ta",
+  "tes",
+  "son",
+  "sa",
+  "ses",
+  "notre",
+  "nos",
+  "votre",
+  "vos",
+  "leur",
+  "leurs",
+  "ce",
+  "cet",
+  "cette",
+  "ces",
+  "quel",
+  "quelle",
+  "quels",
+  "quelles",
+  "je",
+  "tu",
+  "il",
+  "elle",
+  "on",
+  "nous",
+  "vous",
+  "ils",
+  "elles",
+  "me",
+  "te",
+  "se",
+  "lui",
+  "y",
+  "ne",
+  "pas",
+  "jamais",
+  "rien",
+  "personne",
+  "aucun",
+  "aucune",
+  "chaque",
+  "tout",
+  "tous",
+  "toute",
+  "toutes",
+  "même",
+  "autre",
+  "plusieurs",
+  "premier",
+  "dernier",
+  "prochain",
+  "suivant",
+  "si",
+  "et",
+  "ou",
+  "mais",
+  "donc",
+  "alors",
+  "comme",
+  "quand",
+  "comment",
+  "pourquoi",
+  "combien",
+  "qui",
+  "que",
+  "quoi",
+  "dont",
+  "où",
+  "l",
+  "d",
+  "j",
+  "s",
+  "m",
+  "t",
+  "n",
+  "qu",
+  "c",
+  "l'",
+  "d'",
+  "j'",
+  "s'",
+  "m'",
+  "t'",
+  "n'",
+  "qu'",
+  "c'"
+]);
+const HARD_ENGLISH = new Set([
+  "table",
+  "course",
+  "courses",
+  "accents",
+  "accent",
+  "alphabet",
+  "minutes",
+  "minute",
+  "syllabus",
+  "test",
+  "tests",
+  "plan",
+  "plans",
+  "questions",
+  "question",
+  "match",
+  "matches",
+  "note",
+  "notes",
+  "form",
+  "forms",
+  "word",
+  "words",
+  "day",
+  "first",
+  "time",
+  "times",
+  "on",
+  "as",
+  "a",
+  "transport",
+  "nature",
+  "sports",
+  "article",
+  "liaison",
+  "long",
+  "situation",
+  "situations"
+]);
+const RESPELLING_TOKENS = new Set([
+  "zhuh",
+  "tü",
+  "voo",
+  "noo",
+  "luh",
+  "lah",
+  "lay",
+  "day",
+  "may",
+  "tay",
+  "say",
+  "muh",
+  "tuh",
+  "suh",
+  "ah",
+  "oh",
+  "oo",
+  "ee",
+  "ay",
+  "eh",
+  "uhn",
+  "ahn",
+  "ohn",
+  "an",
+  "en",
+  "el",
+  "eel",
+  "mwah",
+  "twah",
+  "kwah",
+  "wah",
+  "seh",
+  "veh",
+  "feh",
+  "deh",
+  "duh",
+  "uh",
+  "wee",
+  "pahrl",
+  "grahnd",
+  "luhr",
+  "zyuh",
+  "kel",
+  "zhay",
+  "zhee",
+  "vay",
+  "zh",
+  "sh",
+  "ny",
+  "ü",
+  "syohn",
+  "zyohn",
+  "bon-zhoor",
+  "van",
+  "sank",
+  "doh",
+  "lahr",
+  "seess",
+  "deess",
+  "see",
+  "dee",
+  "seez",
+  "deez",
+  "pluh",
+  "lom",
+  "luhr",
+  "pahrl",
+  "grahnd",
+  "zyuh",
+  "kel",
+  "zhay",
+  "zhee",
+  "vay"
+]);
+const ENGLISH_WORDS = new Set([
+  "on",
+  "in",
+  "an",
+  "at",
+  "by",
+  "to",
+  "of",
+  "or",
+  "and",
+  "the",
+  "a",
+  "is",
+  "it",
+  "as",
+  "be",
+  "do",
+  "go",
+  "no",
+  "so",
+  "up",
+  "us",
+  "we",
+  "he",
+  "she",
+  "you",
+  "they",
+  "this",
+  "that",
+  "with",
+  "from",
+  "for",
+  "can",
+  "want",
+  "have",
+  "has",
+  "drops",
+  "drop",
+  "your",
+  "yours",
+  "nasal",
+  "hard",
+  "soft",
+  "silent",
+  "only",
+  "also",
+  "not",
+  "but"
+]);
+function isRespelling(text) {
+  const t = text.trim().toLowerCase();
+  if (!t)
+    return false;
+  const firstPart = t.split(",")[0] ?? t;
+  if (firstPart !== t && isRespelling(firstPart))
+    return true;
+  const tokens = t.replace(/[,.;!?]/g, "").split(/[\s-]+/).filter(Boolean);
+  if (tokens.some((token) => ENGLISH_WORDS.has(token) && !RESPELLING_TOKENS.has(token)))
+    return false;
+  if (/ü|zh|ahn|ohn|uhn|wah|syohn|zyohn|-[A-ZÀ-Þ]{2,}/.test(text))
+    return true;
+  if (tokens.length === 1 && ENGLISH_WORDS.has(tokens[0] ?? ""))
+    return false;
+  return tokens.length > 0 && tokens.every((token) => RESPELLING_TOKENS.has(token) || /^[a-zü]+$/.test(token) && /(ay|eh|oo|ee|eel|uh|ah|oh|ehr|ahr|ohr|uhr|eer|oor|ahl|ehl|ohl|ahn|ohn|uhn|an|en|on|in|un|ank|ohnk|ahnt|ohnt|ehrt|ahrt|ohrt|uhrt|eert|oort|ahls|ehls|ohls|ahns|ohns|uhns|ans|ens|ons|ins|uns)$/.test(token) && token.length <= 7);
+}
+const TOKEN_RE = /[A-Za-zÀ-ÖØ-öø-ÿŒœ]+(?:['’\-][A-Za-zÀ-ÖØ-öø-ÿŒœ]+)*/g;
+function isFrenchToken(token) {
+  if (token.text.length < 2)
+    return ["à", "y", "a", "l", "e"].includes(token.lower);
+  if (/ü/.test(token.text))
+    return false;
+  if (WORDS.has(token.lower) || PHRASES.has(token.lower))
+    return true;
+  if (/[àâäéèêëïîôöùûÿœç]/i.test(token.text))
+    return true;
+  const elision = token.lower.match(/^([a-z]+)'/);
+  if (elision && ["l", "d", "j", "s", "m", "t", "n", "qu", "c"].includes(elision[1] ?? ""))
+    return true;
+  if (["aujourd'hui", "quelqu'un", "jusqu'à", "presqu'île"].includes(token.lower))
+    return true;
+  if (token.lower.includes("-") && token.lower.split("-").some((part) => WORDS.has(part) || FRENCH_FUNCTION.has(part) || /[àâäéèêëïîôöùûÿœç]/.test(part)))
+    return true;
+  return false;
+}
+function isUnambiguousFrench(token) {
+  return isFrenchToken(token) && !HOMOGRAPHS.has(token.lower);
+}
+function annotateInsertions(text) {
+  const insertions = [];
+  if (!text)
+    return insertions;
+  const tokens = [];
+  for (const match of text.matchAll(TOKEN_RE)) {
+    const start = match.index ?? 0;
+    tokens.push({
+      text: match[0],
+      start,
+      end: start + match[0].length,
+      lower: match[0].toLowerCase().replace(/’/g, "'")
+    });
+  }
+  if (tokens.length === 0)
+    return insertions;
+  const pronParenRanges = [];
+  for (const match of text.matchAll(/\(([^()]*)\)/g)) {
+    const start = match.index ?? 0;
+    if (isRespelling(match[1] ?? ""))
+      pronParenRanges.push([start, start + match[0].length]);
+  }
+  const inPronParen = (pos) => pronParenRanges.some(([a, b]) => pos >= a && pos < b);
+  const parenRanges = [];
+  for (const match of text.matchAll(/\(([^()]*)\)/g)) {
+    const start = match.index ?? 0;
+    parenRanges.push([start, start + match[0].length, match[1] ?? ""]);
+  }
+  const inTranslationParen = (pos) => {
+    const range = parenRanges.find(([a, b]) => pos >= a && pos < b);
+    if (!range)
+      return false;
+    const innerTokens = [...range[2].matchAll(TOKEN_RE)].map((m) => ({
+      text: m[0],
+      start: 0,
+      end: m[0].length,
+      lower: m[0].toLowerCase().replace(/’/g, "'")
+    }));
+    return !innerTokens.some((t) => isUnambiguousFrench(t));
+  };
+  const followedByPron = (end) => {
+    const after = text.slice(end);
+    if (/^\s*\(/.test(after)) {
+      const paren = after.match(/^\s*\(([^()]*)\)/);
+      if (paren && isRespelling(paren[1] ?? ""))
+        return true;
+    }
+    const eq = after.match(/^\s*=\s*([A-Za-zÀ-ÖØ-öø-ÿŒœü]+(?:-[A-Za-zÀ-ÖØ-öø-ÿŒœü]+)*)/);
+    if (eq && isRespelling(eq[1] ?? ""))
+      return true;
+    return false;
+  };
+  let i = 0;
+  while (i < tokens.length) {
+    const token = tokens[i];
+    if (inPronParen(token.start) || /ü/.test(token.text) || token.text.length < 2 && !["à", "y", "a", "l", "e"].includes(token.lower)) {
+      i += 1;
+      continue;
+    }
+    let phraseLen = 0;
+    let phrasePron = "";
+    for (let len = Math.min(5, tokens.length - i);len >= 2; len -= 1) {
+      const slice = tokens.slice(i, i + len);
+      const joined = slice.map((t) => t.lower).join(" ");
+      const separatorsOk = slice.every((t, idx) => idx === 0 || text.slice(slice[idx - 1].end, t.start) === " ");
+      if (!separatorsOk)
+        continue;
+      const pron = PHRASES.get(joined);
+      if (pron) {
+        phraseLen = len;
+        phrasePron = pron;
+        break;
+      }
+    }
+    if (phraseLen > 0) {
+      const last = tokens[i + phraseLen - 1];
+      if (!followedByPron(last.end) && !inPronParen(last.start)) {
+        insertions.push({ start: token.start, end: last.end, pron: stressPron(phrasePron) });
+      }
+      i += phraseLen;
+      continue;
+    }
+    if (isFrenchToken(token)) {
+      const prev = tokens[i - 1];
+      const before = text.slice(Math.max(0, token.start - 12), token.start);
+      const after = text.slice(token.end, token.end + 12);
+      const separator = prev ? text.slice(prev.end, token.start) : "";
+      const sepOk = [" ", ", ", " / ", "/", " · ", " (", " … ", "…", " ... ", "', "].includes(separator);
+      const next = tokens[i + 1];
+      const slashContext = before.trimEnd().endsWith("/") && prev !== undefined && (isUnambiguousFrench(prev) || FRENCH_FUNCTION.has(prev.lower) || ["es", "ons", "ez", "ent", "e"].includes(prev.lower)) || after.trimStart().startsWith("/") && next !== undefined && (isUnambiguousFrench(next) || FRENCH_FUNCTION.has(next.lower) || ["es", "ons", "ez", "ent", "e"].includes(next.lower));
+      const nextSeparator = next ? text.slice(token.end, next.start) : "";
+      const contextual = !(HOMOGRAPHS.has(token.lower) && inTranslationParen(token.start)) && (tokens.length === 1 && token.text.length > 1 && (!HOMOGRAPHS.has(token.lower) || FRENCH_FUNCTION.has(token.lower)) || (token.text.length === 1 ? token.lower === "à" || ["y", "l", "e"].includes(token.lower) && slashContext || before.includes("≠") || after.includes("≠") || prev !== undefined && FRENCH_FUNCTION.has(prev.lower) && sepOk : !HOMOGRAPHS.has(token.lower)) || slashContext || before.includes("«") || after.includes("»") || before.includes("≠") || after.includes("≠") || separator === " → " || prev !== undefined && FRENCH_FUNCTION.has(prev.lower) && sepOk || !HARD_ENGLISH.has(token.lower) && prev !== undefined && prev.text.length > 1 && isUnambiguousFrench(prev) && sepOk || next !== undefined && isUnambiguousFrench(next) && [" & ", " and ", " ! "].includes(nextSeparator) || prev !== undefined && (isUnambiguousFrench(prev) || FRENCH_FUNCTION.has(prev.lower)) && [" & ", " and ", ", and "].includes(separator) || prev !== undefined && ["and", "&"].includes(prev.lower) && tokens[i - 2] !== undefined && (isUnambiguousFrench(tokens[i - 2]) || FRENCH_FUNCTION.has(tokens[i - 2].lower)) || FRENCH_FUNCTION.has(token.lower) && next !== undefined && isUnambiguousFrench(next) && nextSeparator === " " || token.lower === "plus" && (after.startsWith(" +") || next?.lower === "que"));
+      if (contextual && !followedByPron(token.end)) {
+        insertions.push({ start: token.start, end: token.end, pron: pronForToken(token.lower) });
+      }
+    }
+    i += 1;
+  }
+  return insertions;
+}
+
+/* ===== Pronunciation beside every French word + tap-to-hear =====
+   Ported from the private app's pronounce module: authored guides from
+   cards/examples/A2 vocab first, then curated grammar words, then
+   French sound rules — bonjour (bon-ZHOOR) everywhere, in every
+   section. The teal guide itself is tap-to-hear (live French voice)
+   wherever it is not already inside a button. */
+var pronProcessed = (typeof WeakSet !== "undefined") ? new WeakSet() : null;
+function pronAlreadyBeside(node) {
+  var el = node.parentElement;
+  if (!el) return true;
+  if (el.closest(".pron,.pron-inline,script,style,textarea,input,select,option,.sr-only,[data-no-pron]")) return true;
+  if (el.tagName === "CODE" && /[\/_]|\.pdf/i.test(node.nodeValue || "")) return true;
+  function siblingIsPron(sib) {
+    var hops = 0;
+    while (sib && hops < 4) {
+      if (sib.nodeType === 3) {
+        if ((sib.nodeValue || "").trim()) return false;
+        sib = sib.nextSibling; hops++; continue;
+      }
+      if (sib.nodeType !== 1) { sib = sib.nextSibling; hops++; continue; }
+      if (sib.classList && (sib.classList.contains("pron") || sib.classList.contains("pron-inline"))) return true;
+      if (sib.tagName === "BR" || sib.tagName === "BUTTON") { sib = sib.nextSibling; hops++; continue; }
+      return false;
+    }
+    return false;
+  }
+  if (siblingIsPron(node.nextSibling)) return true;
+  var cur = el;
+  for (var depth = 0; depth < 4 && cur; depth++) {
+    if (cur.tagName === "TD" || cur.tagName === "TH") {
+      var nc = cur.nextElementSibling;
+      if (nc && nc.classList && nc.classList.contains("pron")) return true;
+    }
+    if (siblingIsPron(cur.nextSibling)) return true;
+    if (/^(P|LI|TD|TH|H1|H2|H3|H4|H5|BUTTON|LABEL)$/.test(cur.tagName)) break;
+    cur = cur.parentElement;
+  }
+  return false;
+}
+function annotatePronunciation(root) {
+  if (!root || root.nodeType !== 1) return;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (node) {
+      if (!node.nodeValue || !/[A-Za-zÀ-ÖØ-öø-ÿŒœ]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+      if (pronProcessed && pronProcessed.has(node)) return NodeFilter.FILTER_REJECT;
+      if (pronAlreadyBeside(node)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var nodes = [], n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(function (node) {
+    if (pronProcessed) pronProcessed.add(node);
+    var text = node.nodeValue;
+    var insertions;
+    try { insertions = annotateInsertions(text); } catch (e) { return; }
+    if (!insertions.length || !node.parentNode) return;
+    var inButton = !!(node.parentElement && node.parentElement.closest("button,a,label,[data-flip]"));
+    var frag = document.createDocumentFragment();
+    var cursor = 0;
+    insertions.forEach(function (ins) {
+      if (ins.start < cursor || !ins.pron) return;
+      var fr = text.slice(ins.start, ins.end);
+      if (ins.pron.toLowerCase() === fr.toLowerCase()) return;
+      var before = document.createTextNode(text.slice(cursor, ins.end));
+      if (pronProcessed) pronProcessed.add(before);
+      frag.appendChild(before);
+      var span = document.createElement("span");
+      span.className = "pron-inline";
+      span.textContent = " (" + ins.pron + ")";
+      var speakable = fr.replace(/[«»"“”]/g, "").trim();
+      if (!inButton && speakable.length >= 2 && speakable.charAt(0) !== "-" && speakable.indexOf("/") < 0) {
+        span.setAttribute("data-say", speakable);
+        span.setAttribute("title", "Tap to hear: " + speakable);
+      }
+      frag.appendChild(span);
+      cursor = ins.end;
+    });
+    if (!cursor) return;
+    var tail = document.createTextNode(text.slice(cursor));
+    if (pronProcessed) pronProcessed.add(tail);
+    frag.appendChild(tail);
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+var pronObserver = null, pronTimer = null, pronPending = [];
+function pronSchedule(root) {
+  if (root && pronPending.indexOf(root) < 0) pronPending.push(root);
+  if (pronTimer) return;
+  pronTimer = setTimeout(function () {
+    pronTimer = null;
+    var roots = pronPending; pronPending = [];
+    if (pronObserver) pronObserver.disconnect();
+    roots.forEach(function (r) {
+      if (r && r.isConnected) annotatePronunciation(r.nodeType === 1 ? r : document.body);
+    });
+    if (pronObserver) pronObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }, 30);
+}
+if (typeof MutationObserver !== "undefined") {
+  pronObserver = new MutationObserver(function (mutations) {
+    mutations.forEach(function (m) {
+      if (m.type === "characterData") {
+        if (m.target.parentElement) pronSchedule(m.target.parentElement);
+        return;
+      }
+      m.addedNodes.forEach(function (added) {
+        if (added.nodeType === 1 && !(added.classList && added.classList.contains("pron-inline"))) pronSchedule(added);
+        else if (added.nodeType === 3 && added.parentElement) pronSchedule(added.parentElement);
+      });
+    });
+  });
+  pronObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+
 renderHome();
+annotatePronunciation(document.body);
 </script>
 </body>
 </html>
