@@ -184,6 +184,78 @@ h3 .pron-inline{font-size:.72em}
 .qword .pron-inline{font-size:.52em}
 nav.tabs .pron-inline{font-size:.82em}
 @media print{.pron-inline{color:#000}}
+
+/* ===== Mobile compatibility (desktop layout unchanged) ===== */
+.bottombar,.moresheet{display:none}
+@media(max-width:820px){
+  html,body{overflow-x:clip}
+  body{font-size:16.5px}
+  .wrap{padding:0 14px calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  header.hero{padding:22px 0 4px}
+  .sub{font-size:1rem}
+  /* Sticky swipe nav: one row, swipe sideways */
+  nav.tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:16px -14px 6px;padding:10px 14px;scroll-padding-inline:14px}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{flex:0 0 auto;min-height:48px;padding:10px 16px;white-space:nowrap}
+  /* Bigger tap targets */
+  button,input,select,textarea,summary{min-height:48px}
+  .btn{min-height:48px;padding:11px 18px}
+  .btn.small{min-height:44px;padding:9px 15px}
+  .iconbtn{min-width:44px;min-height:44px;padding:8px 12px}
+  .chips{gap:8px}
+  .chips button{min-height:44px;padding:9px 15px}
+  .grammar-tick,.grammar-checktick{min-width:44px;min-height:44px}
+  .grammar-studied{min-height:44px}
+  .a2tick{min-height:48px}
+  .pron-inline[data-say]{padding:2px 1px}
+  /* Tables fit the phone: wrap text, never scroll sideways */
+  .tablewrap{overflow:visible!important;max-width:100%}
+  table{table-layout:fixed;width:100%;max-width:100%;font-size:.86rem}
+  th,td{padding:7px 6px;overflow-wrap:anywhere;word-break:break-word}
+  th{font-size:.72rem;letter-spacing:.03em}
+  .plantable{font-size:.84rem}
+  .plantable th,.plantable td{padding:7px 5px}
+  .grammar-table{font-size:.82rem}
+  .a2table th,.a2table td,.a2index th,.a2index td{padding:7px 5px;font-size:.85rem}
+  td .iconbtn{min-width:0;width:100%;padding:6px 2px}
+  /* Stacked layout + forms */
+  .panel{padding:16px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .wod,.grid2,.grid3,.grammar-parts{grid-template-columns:1fr}
+  .lessons,.cards,.modes,.days{grid-template-columns:1fr}
+  .themes{grid-template-columns:1fr 1fr}
+  .numgrid{grid-template-columns:repeat(3,1fr)}
+  .opts{grid-template-columns:1fr}
+  .match{gap:8px}
+  .match button{padding:12px 8px;min-height:52px}
+  .pdfcard{grid-template-columns:1fr}
+  .searchrow{flex-direction:column;align-items:stretch}
+  .searchrow input[type=search]{min-width:0;width:100%}
+  input[type=search],input[type=text],select,textarea{width:100%;min-width:0!important;max-width:100%!important;font-size:16px;padding:12px 16px}
+  .row{gap:8px}
+  .row>.btn{flex:1 1 auto}
+  img,video,iframe,embed,object{max-width:100%}
+  pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+  .grammar-topic{scroll-margin-top:84px;padding:16px}
+  footer{margin-top:36px}
+  /* Bottom tab bar */
+  .bottombar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .bottombar button{background:none;border:0;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;padding:6px 2px;font-size:.72rem;font-weight:800;line-height:1.15}
+  .bottombar button .bic{font-size:1.3rem;line-height:1.1}
+  .bottombar button.on{color:var(--accent)}
+  /* More sheet: full menu */
+  .moresheet{display:block;position:fixed;inset:0;z-index:70}
+  .moresheet[hidden]{display:none}
+  .more-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+  .more-panel{position:absolute;left:0;right:0;bottom:0;max-height:84dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border-top:1px solid var(--border);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .more-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .more-head h2{margin:0;font-size:1.35rem}
+  .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .more-grid button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:14px;min-height:54px;padding:10px 12px;font-weight:800;text-align:left}
+  .more-grid button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .more-settings{margin-top:14px}
+}
+@media print{.bottombar,.moresheet{display:none!important}}
 </style>
 </head>
 <body>
@@ -220,6 +292,25 @@ nav.tabs .pron-inline{font-size:.82em}
   <p>📅 Home · 34-Day Plan · Lessons · Vocabulary · A2 Notes · Grammar A1–A2 · Speaking Jam · La Révision · Review All · Workbook · Pronunciation Lab · Numbers · PDFs · Progress · About.</p>
   <p>Progress (stars, finished lessons, quiz bests, streak) is saved in this browser on this device. Sound key: <strong>zh</strong> = “s” in vision · <strong>ü</strong> = say “ee” with rounded lips · <strong>ahn/ohn/an</strong> = nasal, air through the nose.</p>
 </footer>
+</div>
+<nav class="bottombar" id="bottombar" aria-label="Main">
+  <button type="button" data-mview="home" class="on"><span class="bic" aria-hidden="true">🏠</span>Home</button>
+  <button type="button" data-mview="plan"><span class="bic" aria-hidden="true">📅</span>34-Day</button>
+  <button type="button" data-mview="lessons"><span class="bic" aria-hidden="true">📚</span>Lessons</button>
+  <button type="button" data-mview="vocab"><span class="bic" aria-hidden="true">📖</span>Vocab</button>
+  <button type="button" id="moreBtn" aria-haspopup="dialog" aria-expanded="false"><span class="bic" aria-hidden="true">☰</span>More</button>
+</nav>
+<div class="moresheet" id="moreSheet" hidden>
+  <div class="more-backdrop" id="moreBackdrop"></div>
+  <div class="more-panel" role="dialog" aria-modal="true" aria-label="All sections">
+    <div class="more-head"><h2>All sections</h2><button type="button" class="btn ghost small" id="moreClose">✕ Close</button></div>
+    <div class="more-grid" id="moreGrid"><button type="button" data-mview="home">🏠 Home</button><button type="button" data-mview="plan">📅 34-Day Plan</button><button type="button" data-mview="lessons">📚 Lessons</button><button type="button" data-mview="vocab">📖 Vocabulary</button><button type="button" data-mview="a2">📘 A2 Notes</button><button type="button" data-mview="grammar">📐 Grammar A1–A2</button><button type="button" data-mview="jam">🎙️ Speaking Jam</button><button type="button" data-mview="revision">🔁 La Révision</button><button type="button" data-mview="review">🏁 Review All</button><button type="button" data-mview="workbook">📓 Workbook</button><button type="button" data-mview="lab">🔊 Pronunciation Lab</button><button type="button" data-mview="numbers">🔢 Numbers</button><button type="button" data-mview="pdfs">🖨️ PDFs</button><button type="button" data-mview="progress">📈 Progress</button><button type="button" data-mview="about">ℹ️ About</button></div>
+    <div class="more-grid more-settings">
+      <button type="button" data-setting="themeBtn">☀️ Light</button>
+      <button type="button" data-setting="speedBtn">🐢 Slow voice</button>
+      <button type="button" data-setting="textBtn">🔠 Bigger text</button>
+    </div>
+  </div>
 </div>
 <script>
 "use strict";
@@ -620,8 +711,16 @@ document.addEventListener("click",function(e){
 });
 var app=document.getElementById("app");
 var view="home", currentLesson=null;
-function setView(v){ view=v; if(typeof jamStop==="function") jamStop(); if(typeof slideTimer!=="undefined"&&slideTimer){clearInterval(slideTimer);slideTimer=null;}
+function syncNav(v){
   document.querySelectorAll("#tabs [data-view]").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-view")===v); });
+  document.querySelectorAll("#bottombar [data-mview], #moreGrid [data-mview]").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-mview")===v); });
+  var more=document.getElementById("moreBtn");
+  if(more) more.classList.toggle("on",["home","plan","lessons","vocab"].indexOf(v)<0);
+  var nav=document.getElementById("tabs"), act=nav?nav.querySelector("[data-view].on"):null;
+  if(nav&&act&&nav.scrollWidth>nav.clientWidth) nav.scrollTo({left:Math.max(0,act.offsetLeft-nav.clientWidth/2+act.offsetWidth/2),behavior:"smooth"});
+}
+function setView(v){ view=v; if(typeof jamStop==="function") jamStop(); if(typeof slideTimer!=="undefined"&&slideTimer){clearInterval(slideTimer);slideTimer=null;}
+  syncNav(v);
   ({home:renderHome,plan:renderPlan,lessons:renderLessons,vocab:renderVocab,a2:renderA2,grammar:renderGrammar,practice:renderPractice,review:renderPractice,jam:renderJam,revision:renderRevision,workbook:renderWorkbook,lab:renderLab,numbers:renderNumbers,pdfs:renderPdfs,progress:renderProgress,about:renderAbout,print:renderPrint})[v]();
   window.scrollTo(0,0); }
 document.getElementById("tabs").addEventListener("click",function(e){ var b=e.target.closest("[data-view]"); if(b) setView(b.getAttribute("data-view")); });
@@ -911,7 +1010,7 @@ function renderLessons(){
 function openLesson(id){
   var l=LESSONS.filter(function(x){return x.id===id;})[0]; if(!l) return;
   currentLesson=l; touch();
-  document.querySelectorAll("#tabs [data-view]").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-view")==="lessons"); });
+  syncNav("lessons");
   var done=P.done.indexOf(l.id)>=0;
   var html='<section class="block"><button type="button" class="btn ghost small" id="backLessons">← All lessons</button>'
   +'<div class="eyebrow" style="margin-top:18px">Lesson '+l.num+' · '+esc(l.level)+' · ⏱ '+l.mins+' minutes</div>'
@@ -921,7 +1020,7 @@ function openLesson(id){
   l.grammar.forEach(function(g){ html+='<h3>'+esc(g.title)+'</h3><ul class="tight">'+g.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul>'; });
   (GRAMMAR_PLUS[l.id]||[]).forEach(function(g){ html+='<div class="books"><h3>📚 '+esc(g.title)+'</h3><ul class="tight">'+g.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul></div>'; });
   (l.tables||[]).forEach(function(t){
-    html+='<h3>'+esc(t.title)+' <span class="lede">— '+esc(t.meaning)+'</span></h3><div style="overflow-x:auto"><table><thead><tr><th>Who</th><th>French</th><th>Say it</th><th>English</th><th></th></tr></thead><tbody>'
+    html+='<h3>'+esc(t.title)+' <span class="lede">— '+esc(t.meaning)+'</span></h3><div class="tablewrap"><table><thead><tr><th>Who</th><th>French</th><th>Say it</th><th>English</th><th></th></tr></thead><tbody>'
     +t.rows.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td><strong>'+esc(r[1])+'</strong></td><td class="pron">'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+listenBtn(r[0]+" "+r[1],"")+'</td></tr>'; }).join("")
     +'</tbody></table></div>'+(t.note?'<p class="lede">💡 '+esc(t.note)+'</p>':'');
   });
@@ -1621,7 +1720,7 @@ function startSlideshow(){
 }
 
 function tableHTML(head,rows){
-  return '<div style="overflow-x:auto"><table><thead><tr>'+head.map(function(h){return '<th>'+esc(h)+'</th>';}).join("")+'</tr></thead><tbody>'
+  return '<div class="tablewrap"><table><thead><tr>'+head.map(function(h){return '<th>'+esc(h)+'</th>';}).join("")+'</tr></thead><tbody>'
   +rows.join("")+'</tbody></table></div>';
 }
 
@@ -6227,8 +6326,38 @@ if (typeof MutationObserver !== "undefined") {
   pronObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
 }
 
+
+/* Mobile bottom bar + More sheet */
+(function(){
+  var sheet=document.getElementById("moreSheet"), moreBtn=document.getElementById("moreBtn");
+  if(!sheet||!moreBtn) return;
+  function syncSettings(){
+    sheet.querySelectorAll("[data-setting]").forEach(function(b){
+      var src=document.getElementById(b.getAttribute("data-setting"));
+      if(src) b.textContent=src.textContent;
+    });
+  }
+  function openSheet(){ syncSettings(); sheet.hidden=false; moreBtn.setAttribute("aria-expanded","true");
+    var c=document.getElementById("moreClose"); if(c) c.focus(); }
+  function closeSheet(){ sheet.hidden=true; moreBtn.setAttribute("aria-expanded","false"); }
+  moreBtn.addEventListener("click",function(){ sheet.hidden?openSheet():closeSheet(); });
+  document.getElementById("moreClose").addEventListener("click",function(){ closeSheet(); moreBtn.focus(); });
+  document.getElementById("moreBackdrop").addEventListener("click",closeSheet);
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!sheet.hidden){ closeSheet(); moreBtn.focus(); } });
+  document.getElementById("bottombar").addEventListener("click",function(e){
+    var b=e.target.closest("[data-mview]"); if(b) setView(b.getAttribute("data-mview"));
+  });
+  sheet.addEventListener("click",function(e){
+    var s=e.target.closest("[data-setting]");
+    if(s){ var src=document.getElementById(s.getAttribute("data-setting")); if(src) src.click(); syncSettings(); return; }
+    var b=e.target.closest("[data-mview]");
+    if(b){ closeSheet(); setView(b.getAttribute("data-mview")); }
+  });
+})();
+
 renderHome();
 annotatePronunciation(document.body);
 </script>
+
 </body>
 </html>
