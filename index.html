@@ -124,6 +124,17 @@ ul.checklist{list-style:none;padding-left:0}
 ul.checklist li{padding-left:1.7em;position:relative}
 ul.checklist li::before{content:"☐";position:absolute;left:0;color:var(--accent);font-weight:800}
 .wbq{border-top:1px solid var(--border);padding:14px 0 4px}
+nav.tabs button.planpill{border:2px solid var(--accent);font-weight:800}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px;margin:14px 0 8px}
+.daycard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.daycard.done{border-color:var(--good)}
+.daycard .daynum{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;color:var(--accent);line-height:1}
+.daycard h3{margin:2px 0 0;font-size:1.15rem}
+.daycard .focus{color:var(--dim);margin:0;flex:1}
+.daycard .row{margin-top:8px}
+.plantable{font-size:.96rem}
+.plantable th,.plantable td{padding:8px 10px}
+.weekhead{margin-top:30px}
 .opts button.sel{border-color:var(--accent);color:var(--accent)}
 .printsheet h4{font-family:"Playfair Display",Georgia,serif;margin:16px 0 4px}
 @media print{nav.tabs,.no-print,header.hero,footer,.tricolore,button{display:none!important}body{background:#fff;color:#000;font-size:12pt}.wrap{max-width:none;padding:0}.panel,.callout,table{background:#fff;color:#000;border-color:#999}th{background:#eee;color:#000}td,th{border-color:#bbb}.lede,.pron{color:#333}section.block{margin:0}.printblock{break-inside:avoid}}
@@ -139,6 +150,7 @@ ul.checklist li::before{content:"☐";position:absolute;left:0;color:var(--accen
 </header>
   <nav class="tabs" id="tabs" aria-label="Sections">
     <button data-view="home" class="on">🏠 Home</button>
+    <button data-view="plan" class="planpill">📅 34-Day Plan</button>
     <button data-view="lessons">📚 Lessons</button>
     <button data-view="vocab">📖 Vocabulary</button>
     <button data-view="practice">🎯 Practice</button>
@@ -155,7 +167,7 @@ ul.checklist li::before{content:"☐";position:absolute;left:0;color:var(--accen
 <main id="app" aria-live="polite"></main>
 <footer>
   <p><strong>Jayaraj French</strong> · <em>Apprendre le français, un jour à la fois</em> <span class="pron">(ah-PRAHN-druh luh frahn-SEH, uhn zhoor ah lah fwah)</span> — learning French, one day at a time.</p>
-  <p>28 lessons · 468 lesson cards · 300 themed vocabulary words in 25 themes · Speaking Jam · La Révision · Workbook.</p>
+  <p>📅 34-Day Plan · 28 lessons · 468 lesson cards · 300 themed vocabulary words in 25 themes · Speaking Jam · La Révision · Workbook.</p>
   <p>Progress (stars, finished lessons, quiz bests, streak) is saved in this browser on this device. Sound key: <strong>zh</strong> = “s” in vision · <strong>ü</strong> = say “ee” with rounded lips · <strong>ahn/ohn/an</strong> = nasal, air through the nose.</p>
 </footer>
 </div>
@@ -516,7 +528,7 @@ VOCAB_THEMES.forEach(function(t){ t.cards.forEach(function(c){ c._theme=t.title;
 var KEY="jayaraj-french-progress-v1";
 var P;
 try{ P=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ P={}; }
-P.done=P.done||[]; P.starred=P.starred||[]; P.learned=P.learned||[]; P.best=P.best||{}; P.activity=P.activity||[]; P.theme=P.theme||"dark"; P.slow=!!P.slow; P.jams=P.jams||[]; P.bigText=!!P.bigText;
+P.done=P.done||[]; P.starred=P.starred||[]; P.learned=P.learned||[]; P.best=P.best||{}; P.activity=P.activity||[]; P.theme=P.theme||"dark"; P.slow=!!P.slow; P.jams=P.jams||[]; P.bigText=!!P.bigText; P.planDone=P.planDone||[];
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(P)); }catch(e){} }
 function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function touch(){ var t=today(); if(P.activity.indexOf(t)<0){ P.activity.push(t); save(); } }
@@ -543,7 +555,7 @@ var app=document.getElementById("app");
 var view="home", currentLesson=null;
 function setView(v){ view=v; if(typeof jamStop==="function") jamStop(); if(typeof slideTimer!=="undefined"&&slideTimer){clearInterval(slideTimer);slideTimer=null;}
   document.querySelectorAll("#tabs [data-view]").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-view")===v); });
-  ({home:renderHome,lessons:renderLessons,vocab:renderVocab,practice:renderPractice,jam:renderJam,revision:renderRevision,workbook:renderWorkbook,lab:renderLab,pdfs:renderPdfs,about:renderAbout,print:renderPrint})[v]();
+  ({home:renderHome,plan:renderPlan,lessons:renderLessons,vocab:renderVocab,practice:renderPractice,jam:renderJam,revision:renderRevision,workbook:renderWorkbook,lab:renderLab,pdfs:renderPdfs,about:renderAbout,print:renderPrint})[v]();
   window.scrollTo(0,0); }
 document.getElementById("tabs").addEventListener("click",function(e){ var b=e.target.closest("[data-view]"); if(b) setView(b.getAttribute("data-view")); });
 function applyTheme(){ document.body.classList.toggle("light",P.theme==="light");
@@ -601,6 +613,177 @@ function lessonCard(l){
 }
 function bindLessons(root){ root.querySelectorAll("[data-lesson]").forEach(function(b){ b.onclick=function(){ openLesson(b.getAttribute("data-lesson")); }; }); }
 
+/* ===== 34-Day Plan: every grammar topic, day by day ===== */
+var PLAN_WEEKS=[
+ {week:"📅 Week 1 — Days 1–5",days:[
+  [1,"Greetings","Bonjour (bon-ZHOOR), bonsoir, merci, s'il vous plaît — and the golden rule: tu for friends, vous for respect.","l1"],
+  [2,"Alphabet","The 26 letters, the accents é è ê ç, and letter teams that make one sound: ou, on, an, en, ai.","l2"],
+  [3,"Pronouns","Subject pronouns: je, tu, il, elle, on, nous, vous, ils, elles — who is doing the verb. Full table in the lesson and below.","l4"],
+  [4,"Verbs","Regular -ER verbs in the present: je parle, nous parlons, ils parlent — plus negation ne … pas.","l6"],
+  [5,"Numbers","Numbers, days, months and telling the time: Il est huit heures (eel eh üee TUHR).","l5"]]},
+ {week:"📅 Week 2 — Days 6–10",days:[
+  [6,"Reflexive","Reflexive verbs for your routine: je me lève, tu te lèves, nous nous levons.","l12"],
+  [7,"Être","Être (to be): je suis, tu es, il est, nous sommes, vous êtes, ils sont — and when French uses avoir instead.","l4"],
+  [8,"Intro","Introduce yourself: Je m'appelle…, J'habite à Brampton, Je viens de… — with à / au / en / aux for places.","l3"],
+  [9,"Prendre","Prendre (to take / have): je prends, nous prenons, ils prennent — un café, le bus, une photo, une décision.","l23"],
+  [10,"Apprendre","Apprendre (to learn): j'apprends, nous apprenons — apprendre à + verb, and apprendre par cœur (by heart).","l23"]]},
+ {week:"📅 Week 3 — Days 11–15",days:[
+  [11,"Aller","Aller (to go): je vais, nous allons, ils vont — aller à / au / à la / aux, and je vais + verb for plans.","l10"],
+  [12,"Articles","Articles: le, la, l', les (the) versus un, une, des (a / some) — and masculine / feminine nouns.","l17"],
+  [13,"Lire","Lire (to read): je lis, nous lisons, vous lisez, ils lisent — the s sound wakes up in nous / vous / ils.","l24"],
+  [14,"Dire","Dire (to say / tell): je dis, nous disons, vous dites, ils disent — Comment dit-on… en français ?","l24"],
+  [15,"Articles Contractés","Contracted articles: à + le = au, à + les = aux, de + le = du, de + les = des. No exceptions.","l17"]]},
+ {week:"📅 Days 16–20",days:[
+  [16,"Aller/Venir","Aller à (go to) versus venir de (come from): Je viens de Brampton — plus chez (at someone's place).","l10"],
+  [17,"Quel/Quelle","Quel, quelle, quels, quelles (which / what) agree with the noun: Quel âge as-tu ? Quelle heure est-il ? Full table in the lesson and below.","l8"],
+  [18,"La Révision","Recap: articles, être / avoir / aller / venir, present tense, questions and negation — ten grammar topics with quick checks.","revision"],
+  [19,"Possessifs","Possessives agree with the thing owned: mon / ma / mes, ton / ta / tes, son / sa / ses, notre / nos, votre / vos, leur / leurs.","l9"],
+  [20,"Pouvoir/Vouloir","Pouvoir (can) and vouloir (want) + infinitive: Je peux parler. Je veux apprendre. Je voudrais un café. Full tables in the lesson and below.","l7"]]},
+ {week:"📅 Week 4 — Days 21–28",days:[
+  [21,"Ce/Cette/Ces","Demonstratives (this / these): ce livre, cet hôtel, cette table, ces pommes. Full table with quel / quelle in the lesson and below.","l18"],
+  [22,"Mon/Ma/Mes","My in detail: mon (masculine), ma (feminine), mes (plural) — but mon école, because ma becomes mon before a vowel.","l9"],
+  [23,"Directions","À gauche, à droite, tout droit, en face de, à côté de, près de, loin de — finding your way in French.","l16"],
+  [24,"JAM","3-Minute Speaking Jam: pick a topic, start the timer, and speak out loud for three minutes. Mistakes welcome.","jam"],
+  [25,"-YER/Partitifs","-yer verbs change y to i: je paie / nous payons, j'essaie, j'envoie. Partitives du / de la / des mean some.","l24","l11"],
+  [26,"Au marché","At the market: Je voudrais un kilo de pommes. C'est combien ? Je paie par carte.","l25"],
+  [27,"Le COD","Direct object pronouns (le COD): me, te, le, la, nous, vous, les — placed before the verb: Je le vois.","l19"],
+  [28,"Y & Leçon 11","Y replaces à + place: Tu vas au marché ? — Oui, j'y vais. Then revisit Lesson 11: food, café and shopping.","l19","l11"]]},
+ {week:"📅 Week 5 — Days 29–34",days:[
+  [29,"Transport","En métro, en bus, en voiture — but à pied (on foot). Prendre le bus, aller en train, partir par avion.","l16"],
+  [30,"Impératif","Giving orders and advice: Parle ! Parlons ! Parlez ! Drop the pronoun; the -ER tu form drops its -s. Full rule and table in the lesson and below.","l16"],
+  [31,"Restaurant","Une table pour deux, s'il vous plaît. En entrée, je prends… L'addition, s'il vous plaît.","l26"],
+  [32,"Métro","Le métro and the TTC: la station, la ligne, direction…, changer de ligne, descendre à la prochaine station.","l27"],
+  [33,"Petit déjeuner","Breakfast: Je prends mon petit déjeuner — du pain, de la confiture, un café, un jus d'orange.","l28"],
+  [34,"Partitif","The partitive (some): du pain, de la confiture, de l'eau, des pommes — and pas de café after negation, un kilo de after quantities.","l11","l17"]]}
+];
+function planTargetLabel(t){
+  if(t==="revision") return "Open La Révision →";
+  if(t==="jam") return "Open Speaking Jam →";
+  var l=LESSONS.filter(function(x){return x.id===t;})[0];
+  return "Open Lesson "+(l?l.num:"")+" →";
+}
+function planOpen(t){ if(t==="revision"||t==="jam") setView(t); else openLesson(t); }
+function renderPlan(){
+  var total=34, doneCount=P.planDone.length, pct=Math.round(doneCount/total*100);
+  var nextDay=null;
+  PLAN_WEEKS.forEach(function(w){ w.days.forEach(function(d){ if(!nextDay&&P.planDone.indexOf(d[0])<0) nextDay=d; }); });
+  var html='<section class="block"><h2>📅 34-Day Plan — every grammar topic, day by day</h2>'
+  +'<p class="lede">Week 1 to Week 5, Day 1 to Day 34: greetings to the partitive. Each day shows its grammar focus and opens the matching lesson or section. Tick a day done when you have studied it — your ticks are saved in this browser.</p>'
+  +'<div class="progress" role="progressbar" aria-label="34-Day Plan progress" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'
+  +'<p><strong>'+doneCount+' / '+total+' days done</strong>'+(nextDay?' · Next up: <strong>Day '+nextDay[0]+' — '+esc(nextDay[1])+'</strong>':' · 🎉 All 34 days done — bravo, Jayaraj !')+'</p>';
+  PLAN_WEEKS.forEach(function(w){
+    html+='<h3 class="weekhead">'+esc(w.week)+'</h3><div class="days">';
+    w.days.forEach(function(d){
+      var done=P.planDone.indexOf(d[0])>=0;
+      html+='<div class="daycard'+(done?' done':'')+'"><span class="daynum">Day '+d[0]+'</span>'
+      +'<h3>'+esc(d[1])+'</h3><p class="focus"><strong>Grammar focus:</strong> '+esc(d[2])+'</p>'
+      +'<div class="row"><button type="button" class="btn small" data-planopen="'+esc(d[3])+'">'+esc(planTargetLabel(d[3]))+'</button>'
+      +(d[4]?'<button type="button" class="btn ghost small" data-planopen="'+esc(d[4])+'">Also: '+esc(planTargetLabel(d[4]).replace("Open ","").replace(" →",""))+'</button>':'')
+      +'<button type="button" class="btn ghost small" data-daydone="'+d[0]+'" aria-pressed="'+done+'">'+(done?'✓ Done':'Mark done ✓')+'</button></div></div>';
+    });
+    html+='</div>';
+  });
+  html+='<h3 class="weekhead">Grammar topics in full</h3>'
+  +'<p class="lede">The four topics learners ask for most, with English pronunciation — also added inside their lessons (Days 3, 17, 20, 21 and 30).</p>'
+  +'<div class="grid2">'
+  +'<div class="panel"><h3 style="margin-top:0">Day 3 · Subject pronouns — les pronoms sujets</h3>'
+  +'<p>The subject pronoun says <em>who</em> does the verb, and the verb ending must match it. French almost never drops it: <strong>Je parle</strong> (zhuh PAHRL), never just “parle” for “I speak”.</p>'
+  +'<table class="plantable"><thead><tr><th>French</th><th>Say it</th><th>English</th></tr></thead><tbody>'
+  +'<tr><td><strong>je</strong> (j’ before a vowel)</td><td class="pron">zhuh</td><td>I</td></tr>'
+  +'<tr><td><strong>tu</strong></td><td class="pron">tü</td><td>you (friend, family, child)</td></tr>'
+  +'<tr><td><strong>il / elle</strong></td><td class="pron">eel / el</td><td>he / she (also it)</td></tr>'
+  +'<tr><td><strong>on</strong></td><td class="pron">ohn</td><td>we (everyday spoken French) / one / people</td></tr>'
+  +'<tr><td><strong>nous</strong></td><td class="pron">noo</td><td>we</td></tr>'
+  +'<tr><td><strong>vous</strong></td><td class="pron">voo</td><td>you (formal, or more than one person)</td></tr>'
+  +'<tr><td><strong>ils / elles</strong></td><td class="pron">eel / el</td><td>they (masculine or mixed / feminine)</td></tr>'
+  +'</tbody></table><p class="lede">💡 On parle français (ohn pahrl frahn-SEH) = We speak French, the way people really talk. Ils and elles sound the same — the verb and context tell you which.</p></div>'
+  +'<div class="panel"><h3 style="margin-top:0">Day 20 · Pouvoir &amp; vouloir — can and want</h3>'
+  +'<p>Both are followed directly by an infinitive (the dictionary form): <strong>Je peux parler</strong> (zhuh puh pahr-LAY) = I can speak. <strong>Je veux apprendre</strong> = I want to learn. For polite requests use <strong>je voudrais</strong> (zhuh voo-DREH) = I would like.</p>'
+  +'<table class="plantable"><thead><tr><th>Who</th><th>pouvoir — can</th><th>Say it</th><th>vouloir — want</th><th>Say it</th></tr></thead><tbody>'
+  +'<tr><td>je</td><td><strong>peux</strong></td><td class="pron">puh</td><td><strong>veux</strong></td><td class="pron">vuh</td></tr>'
+  +'<tr><td>tu</td><td><strong>peux</strong></td><td class="pron">puh</td><td><strong>veux</strong></td><td class="pron">vuh</td></tr>'
+  +'<tr><td>il/elle</td><td><strong>peut</strong></td><td class="pron">puh</td><td><strong>veut</strong></td><td class="pron">vuh</td></tr>'
+  +'<tr><td>nous</td><td><strong>pouvons</strong></td><td class="pron">poo-VOHN</td><td><strong>voulons</strong></td><td class="pron">voo-LOHN</td></tr>'
+  +'<tr><td>vous</td><td><strong>pouvez</strong></td><td class="pron">poo-VAY</td><td><strong>voulez</strong></td><td class="pron">voo-LAY</td></tr>'
+  +'<tr><td>ils/elles</td><td><strong>peuvent</strong></td><td class="pron">puhv</td><td><strong>veulent</strong></td><td class="pron">vuhl</td></tr>'
+  +'</tbody></table><p class="lede">💡 Tu peux m’aider ? (tü puh may-DAY) = Can you help me? Vous voulez un café ? = Would you like a coffee?</p></div>'
+  +'<div class="panel"><h3 style="margin-top:0">Days 17 &amp; 21 · Ce / cette / ces and quel / quelle</h3>'
+  +'<p><strong>Ce, cet, cette, ces</strong> mean <em>this / that / these / those</em>. <strong>Quel, quelle, quels, quelles</strong> mean <em>which / what</em>. Both agree with the noun that follows — masculine, feminine, singular, plural.</p>'
+  +'<table class="plantable"><thead><tr><th></th><th>Masculine</th><th>Feminine</th><th>Plural</th></tr></thead><tbody>'
+  +'<tr><td><strong>this / these</strong></td><td><strong>ce</strong> livre <span class="pron">(suh LEE-vruh)</span><br><strong>cet</strong> hôtel <span class="pron">(set oh-TEL)</span> before a vowel</td><td><strong>cette</strong> table <span class="pron">(set TAH-bluh)</span></td><td><strong>ces</strong> pommes <span class="pron">(say POM)</span></td></tr>'
+  +'<tr><td><strong>which / what</strong></td><td><strong>quel</strong> livre ? <span class="pron">(kel LEE-vruh)</span></td><td><strong>quelle</strong> table ? <span class="pron">(kel TAH-bluh)</span></td><td><strong>quels</strong> livres ? / <strong>quelles</strong> tables ? <span class="pron">(kel)</span></td></tr>'
+  +'</tbody></table><p class="lede">💡 Quel âge as-tu ? (kel AHZH ah-TÜ) = How old are you? Quelle heure est-il ? (kel UHR eh-TEEL) = What time is it? Ce, cet, cette and quel / quelle all sound nearly the same — spelling carries the grammar.</p></div>'
+  +'<div class="panel"><h3 style="margin-top:0">Day 30 · Impératif — giving orders &amp; advice</h3>'
+  +'<p><strong>The rule:</strong> take the present tense and drop the pronoun — only three forms exist: <strong>tu</strong> (one friend), <strong>nous</strong> (let’s…), <strong>vous</strong> (formal / group). For -ER verbs, the tu form also drops its final <strong>-s</strong>: tu parles → <strong>Parle !</strong></p>'
+  +'<table class="plantable"><thead><tr><th>Verb</th><th>tu</th><th>nous (let’s)</th><th>vous</th></tr></thead><tbody>'
+  +'<tr><td><strong>parler</strong> (speak)</td><td><strong>Parle !</strong> <span class="pron">pahrl</span></td><td><strong>Parlons !</strong> <span class="pron">pahr-LOHN</span></td><td><strong>Parlez !</strong> <span class="pron">pahr-LAY</span></td></tr>'
+  +'<tr><td><strong>finir</strong> (finish)</td><td><strong>Finis !</strong> <span class="pron">fee-NEE</span></td><td><strong>Finissons !</strong> <span class="pron">fee-nee-SOHN</span></td><td><strong>Finissez !</strong> <span class="pron">fee-nee-SAY</span></td></tr>'
+  +'<tr><td><strong>attendre</strong> (wait)</td><td><strong>Attends !</strong> <span class="pron">ah-TAHN</span></td><td><strong>Attendons !</strong> <span class="pron">ah-tahn-DOHN</span></td><td><strong>Attendez !</strong> <span class="pron">ah-tahn-DAY</span></td></tr>'
+  +'<tr><td><strong>être / avoir</strong></td><td><strong>Sois ! / Aie !</strong> <span class="pron">swah / eh</span></td><td><strong>Soyons ! / Ayons !</strong></td><td><strong>Soyez ! / Ayez !</strong> <span class="pron">swah-YAY / eh-YAY</span></td></tr>'
+  +'<tr><td><strong>aller</strong> (go)</td><td><strong>Va !</strong> <span class="pron">vah</span></td><td><strong>Allons !</strong> <span class="pron">ah-LOHN</span></td><td><strong>Allez !</strong> <span class="pron">ah-LAY</span></td></tr>'
+  +'</tbody></table><p class="lede">💡 Écoutez ! (ay-koo-TAY) = Listen! Regarde ! = Look! Tournez à gauche. = Turn left. Allez tout droit. = Go straight ahead. Add s’il vous plaît to stay polite. (Va keeps its -s before y: Vas-y ! = Go ahead!)</p></div>'
+  +'</div></section>';
+  app.innerHTML=html;
+  app.querySelectorAll("[data-planopen]").forEach(function(b){ b.onclick=function(){ planOpen(b.getAttribute("data-planopen")); }; });
+  app.querySelectorAll("[data-daydone]").forEach(function(b){ b.onclick=function(){
+    var d=parseInt(b.getAttribute("data-daydone"),10), i=P.planDone.indexOf(d);
+    if(i>=0) P.planDone.splice(i,1); else P.planDone.push(d);
+    save(); touch(); renderPlan(); }; });
+}
+/* Strengthened grammar inside the matching lessons */
+(function(){
+  function lesson(id){ return LESSONS.filter(function(x){return x.id===id;})[0]; }
+  var l4=lesson("l4");
+  if(l4) l4.grammar.push({title:"Subject pronouns — je, tu, il, elle, on, nous, vous, ils, elles",points:[
+    "je (zhuh) = I — becomes j' before a vowel: j'habite, j'aime. tu (tü) = you, for friends, family and children.",
+    "il (eel) = he / it (masculine); elle (el) = she / it (feminine). on (ohn) = we in everyday speech, also one / people: On parle français = We speak French.",
+    "nous (noo) = we; vous (voo) = you formal, or you plural. When in doubt with an adult you do not know, choose vous.",
+    "ils (eel) = they (masculine or mixed group); elles (el) = they (all feminine). Ils and elles sound identical — spelling and context carry the difference.",
+    "French almost never drops the subject pronoun, and the verb ending must match it: je parle, nous parlons, ils parlent."]});
+  var l7=lesson("l7");
+  if(l7){
+    l7.grammar.push({title:"Pouvoir & vouloir — full pattern",points:[
+      "Pouvoir (poo-VWAHR) = can / to be able to; vouloir (voo-LWAHR) = to want. Both are followed directly by an infinitive: Je peux parler français. Je veux apprendre.",
+      "Je peux / tu peux / il peut all sound like puh; nous pouvons, vous pouvez, ils peuvent. Je veux / tu veux / il veut sound like vuh; nous voulons, vous voulez, ils veulent.",
+      "Polite requests use je voudrais (zhuh voo-DREH) = I would like: Je voudrais un café, s'il vous plaît.",
+      "Tu peux m'aider ? (tü puh may-DAY) = Can you help me? Vous voulez un café ? = Would you like a coffee?"]});
+    l7.tables=l7.tables||[];
+    l7.tables.push({title:"Pouvoir",meaning:"can / to be able to",rows:[["je","peux","puh","I can"],["tu","peux","puh","you can"],["il/elle","peut","puh","he/she can"],["nous","pouvons","poo-VOHN","we can"],["vous","pouvez","poo-VAY","you can"],["ils/elles","peuvent","puhv","they can"]],note:"Pouvoir + infinitive: Je peux venir demain. = I can come tomorrow."});
+    l7.tables.push({title:"Vouloir",meaning:"to want",rows:[["je","veux","vuh","I want"],["tu","veux","vuh","you want"],["il/elle","veut","vuh","he/she wants"],["nous","voulons","voo-LOHN","we want"],["vous","voulez","voo-LAY","you want"],["ils/elles","veulent","vuhl","they want"]],note:"Polite form: je voudrais = I would like. Je voudrais un café, s'il vous plaît."});
+  }
+  var ceQuelTable={title:"Ce / cette / ces and quel / quelle",meaning:"this / these — which / what",rows:[
+    ["ce livre","ce","suh","this book (masculine singular)"],
+    ["cet hôtel","cet","set","this hotel (masculine, before a vowel)"],
+    ["cette table","cette","set","this table (feminine singular)"],
+    ["ces pommes","ces","say","these apples (plural)"],
+    ["quel livre ?","quel","kel","which book? (masculine singular)"],
+    ["quelle table ?","quelle","kel","which table? (feminine singular)"],
+    ["quels livres ?","quels","kel","which books? (masculine plural)"],
+    ["quelles tables ?","quelles","kel","which tables? (feminine plural)"]],
+    note:"Both families agree with the noun after them. Quel âge as-tu ? = How old are you? Quelle heure est-il ? = What time is it?"};
+  var ceQuelGrammar={title:"Ce / cette / ces and quel / quelle — one agreement pattern",points:[
+    "Demonstratives (this / that / these / those): ce + masculine noun (ce livre), cet + masculine noun starting with a vowel (cet hôtel, cet ami), cette + feminine noun (cette table), ces + any plural (ces pommes, ces livres).",
+    "Quel family (which / what + noun): quel (masculine), quelle (feminine), quels (masculine plural), quelles (feminine plural) — Quel âge as-tu ? Quelle heure est-il ?",
+    "Ce, cet, cette sound almost the same (suh / set), and quel / quelle / quels / quelles are all kel — you hear one sound, but the spelling must agree with the noun."]};
+  ["l8","l18"].forEach(function(id){ var l=lesson(id); if(l){ l.grammar.push(ceQuelGrammar); l.tables=l.tables||[]; l.tables.push(ceQuelTable); } });
+  var l16=lesson("l16");
+  if(l16){
+    l16.grammar.push({title:"Impératif — the rule for orders, advice and directions",points:[
+      "Take the present tense and drop the pronoun. Only three forms: tu (one friend), nous (let's…), vous (formal / group): Parle ! Parlons ! Parlez !",
+      "For -ER verbs the tu form drops its final -s: tu parles → Parle ! tu écoutes → Écoute ! Other verbs keep theirs: Finis ! Attends !",
+      "Irregulars to memorise: être → sois / soyons / soyez; avoir → aie / ayons / ayez; aller → va / allons / allez (but Vas-y ! = Go ahead!); savoir → sache / sachons / sachez.",
+      "Directions live in the imperative: Tournez à gauche (toor-NAY ah GOHSH) = Turn left. Allez tout droit = Go straight ahead. Add s'il vous plaît to stay polite."]});
+    l16.tables=l16.tables||[];
+    l16.tables.push({title:"Impératif — parler, finir, attendre",meaning:"orders, advice, directions",rows:[
+      ["tu","parle ! / finis ! / attends !","pahrl / fee-NEE / ah-TAHN","speak! / finish! / wait! (to a friend)"],
+      ["nous","parlons ! / finissons ! / attendons !","pahr-LOHN / fee-nee-SOHN / ah-tahn-DOHN","let's speak! / let's finish! / let's wait!"],
+      ["vous","parlez ! / finissez ! / attendez !","pahr-LAY / fee-nee-SAY / ah-tahn-DAY","speak! / finish! / wait! (formal / group)"],
+      ["tu","sois ! / aie ! / va !","swah / eh / vah","be! / have! / go! (irregular)"],
+      ["vous","soyez ! / ayez ! / allez !","swah-YAY / eh-YAY / ah-LAY","be! / have! / go! (irregular, formal)"]],
+      note:"No pronoun, and -ER tu forms drop the -s: Parle ! Écoute ! Regarde !"});
+  }
+})();
+
 function renderHome(){
   var dayNum=Math.floor(Date.now()/86400000);
   var wod=ALL[dayNum%ALL.length];
@@ -616,6 +799,9 @@ function renderHome(){
   +'<button type="button" class="btn" data-lesson="'+esc(next.id)+'">Open Lesson '+next.num+' →</button>'
   +'<p class="lede" style="margin-top:14px">Tonight’s 10-minute plan: read the grammar in plain English, flip the word cards, say each one out loud, then one quiz round.</p></div></div></section>'
   + statsHTML()
+  +'<section class="block"><div class="callout"><h3 style="margin-top:0">📅 34-Day Plan — every grammar topic, day by day</h3>'
+  +'<p>Week 1 to Week 5, Day 1 Greetings to Day 34 Partitif — pronouns, prendre, articles contractés, quel/quelle, pouvoir/vouloir, ce/cette/ces, le COD, impératif and more. Each day opens its matching lesson. <strong>'+P.planDone.length+' / 34 days done.</strong></p>'
+  +'<button type="button" class="btn" id="goPlan">Open the 📅 34-Day Plan</button></div></section>'
   +'<section class="block"><h2>Today’s focus words</h2><p class="lede">Tap a card to flip it. Star the hard ones — they come back in Practice.</p>'
   +'<div class="cards">'+focus.map(cardHTML).join("")+'</div></section>'
   +'<section class="block"><h2>Your '+LESSONS.length+' lessons</h2><p class="lede">A1 foundations first, then A2 everyday life in Canada — café, weather, health, travel and emergencies. Lessons 1–16 each carry a 📚 “From your books” deeper-grammar block, and Lessons 17–22 go further: articles &amp; nouns, describing &amp; comparing, object pronouns, imparfait / futur / conditionnel, negations &amp; obligation, and a Class X stretch preview. Lessons 23–28 add prendre/apprendre, lire/dire and -yer verbs, au marché, au restaurant, le métro/TTC and le petit déjeuner.</p>'
@@ -632,6 +818,7 @@ function renderHome(){
   +'<p>The 45-page wall charts and 32 flashcards, with English pronunciation — read or download them for printing.</p>'
   +'<button type="button" class="btn" id="goPdfs">Open PDFs &amp; Printables</button></div></section>';
   bindCards(app); bindLessons(app);
+  document.getElementById("goPlan").onclick=function(){ setView("plan"); };
   document.getElementById("goPdfs").onclick=function(){ setView("pdfs"); };
   document.getElementById("goVocab").onclick=function(){ setView("vocab"); };
   document.getElementById("goJam").onclick=function(){ setView("jam"); };
@@ -1304,6 +1491,7 @@ function renderAbout(){
   +'<div class="grid2"><div class="panel"><h3 style="margin-top:0">What is inside</h3><ul class="tight">'
   +'<li><strong>Lessons 1–22</strong> — greetings to subjonctif preview, with “From your books” grammar blocks in Lessons 1–16.</li>'
   +'<li><strong>Lessons 23–28</strong> — prendre/apprendre, lire/dire and -yer verbs, au marché, au restaurant, le métro/TTC, le petit déjeuner.</li>'
+  +'<li><strong>34-Day Plan</strong> — Week 1 to Week 5, Day 1 to Day 34, every grammar topic with its focus and a link to the matching lesson or section, plus done ticks saved in this browser.</li>'
   +'<li><strong>Vocabulary</strong> — '+VOCAB.length+' words in '+VOCAB_THEMES.length+' themes, each with meaning, pronunciation, example, quiz and match.</li>'
   +'<li><strong>Practice</strong> — quizzes, Review All (10/20/30), speed round, spelling, fill-the-blank, match, slideshow and starred review.</li>'
   +'<li><strong>Speaking Jam, La Révision, Workbook</strong> — three-minute speaking topics, ten grammar recaps and four exercise sets including the Festival Workbook.</li>'
