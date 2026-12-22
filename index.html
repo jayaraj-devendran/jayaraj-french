@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Jayaraj French — a detailed A1–A2 French course for Brampton, Canada. 28 lessons with grammar, 468 lesson cards plus 300 themed vocabulary words in 25 themes, A2 class notes, a complete Grammar A1–A2 guide (40 topics + exam checklist), ⭐ Important Notes (26 topics from Facebook French topics, ordered A1 → A2), 🎓 Varsity Tutors Language Systems notes (80 topics: French 1 Topics 1–40 + French 2 Topics 1–40, each with Lesson and Slides links), speaking jam, grammar revision and workbook with English pronunciation, quizzes, pronunciation lab, wall charts and flashcards PDFs.">
+<meta name="description" content="Jayaraj French — a detailed A1–A2 French course for Brampton, Canada. 28 lessons with grammar, 468 lesson cards plus 300 themed vocabulary words in 25 themes, A2 class notes, a complete Grammar A1–A2 guide (40 topics + exam checklist), ⭐ Important Notes (26 topics from Facebook French topics, ordered A1 → A2), 🎓 Varsity Tutors Language Systems notes (80 topics: French 1 Topics 1–40 + French 2 Topics 1–40, each with Lesson and Slides links), speaking jam, grammar revision and workbook with English pronunciation, quizzes, pronunciation lab, Translate English to French, Read It Loud, wall charts and flashcards PDFs.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='33' height='100' fill='%232c56ad'/%3E%3Crect x='33' width='34' height='100' fill='%23f7f3e8'/%3E%3Crect x='67' width='33' height='100' fill='%23c93a3a'/%3E%3C/svg%3E">
 <title>Jayaraj French — A1–A2 French for Brampton, Canada</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,6 +274,58 @@ body.menu-hidden .show-menu-fab{display:inline-flex}
   .more-head h2{margin-right:auto}
 }
 @media print{.show-menu-fab{display:none!important}}
+
+/* ===== Translate EN→FR + Read It Loud ===== */
+textarea.tr-input{width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:14px 16px;font:inherit;line-height:1.5;resize:vertical;min-height:110px}
+textarea.tr-input:focus{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px;border-color:var(--accent)}
+.tr-dirrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.tr-dir{font-family:"Playfair Display",Georgia,serif;font-size:1.15rem;font-weight:700}
+.tr-dir .arr{color:var(--accent)}
+.tr-result{margin-top:16px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:18px}
+.tr-result[hidden]{display:none}
+.tr-out{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.3;margin:2px 0 6px;overflow-wrap:break-word}
+.tr-pronline{color:var(--teal);font-weight:700;font-size:1.05rem;margin:0 0 4px;overflow-wrap:break-word}
+.tr-method{display:inline-block;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:1px 12px;font-size:.82rem;font-weight:800;margin-bottom:8px}
+.tr-note{color:var(--dim);font-size:.94rem;margin:8px 0 0}
+.wordchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.wordchips button{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:7px 12px;font-weight:800;line-height:1.25;text-align:center}
+.wordchips button small{display:block;color:var(--teal);font-weight:700;font-size:.8rem}
+.wordchips button:hover{border-color:var(--accent)}
+.wordchips button.unknown{color:var(--dim);border-style:dashed}
+.wordchips button.unknown small{color:var(--dim)}
+.tr-examples{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.tr-examples button{background:transparent;color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-weight:700;text-align:left}
+.tr-examples button:hover{color:var(--accent);border-color:var(--accent)}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:10px 14px;line-height:1.4}
+.hist-item:hover{border-color:var(--accent)}
+.hist-item .hsrc{font-weight:800}
+.hist-item .hout{color:var(--dim)}
+.hist-item .hdir{flex-shrink:0;color:var(--accent);font-weight:800;font-size:.85rem}
+.read-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.read-controls .btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.read-settings{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.read-settings label{font-weight:800;display:block;margin-bottom:6px}
+.read-settings select{width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:10px 16px;font:inherit}
+.read-settings input[type=range]{width:100%;accent-color:var(--accent);min-height:40px}
+.langchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.langchips button{flex:1 1 auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 16px;font-weight:800}
+.langchips button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sent-list{display:grid;gap:10px;margin-top:16px}
+.sent{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;text-align:left;color:var(--text);width:100%;line-height:1.5}
+.sent:hover{border-color:var(--accent)}
+.sent.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
+.sent .stext{font-size:1.12rem;font-weight:700;display:block}
+.sent .spron{color:var(--teal);font-weight:600;display:block;margin-top:3px}
+.sent .snum{color:var(--accent);font-weight:800;margin-right:8px}
+.read-status{color:var(--dim);font-weight:700;margin:10px 0 0;min-height:1.5em}
+.sample-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0 4px}
+.sample-grid button{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:left;line-height:1.4}
+.sample-grid button:hover{border-color:var(--accent)}
+.sample-grid b{font-family:"Playfair Display",Georgia,serif;font-size:1.08rem;display:block}
+.sample-grid span{color:var(--dim);font-size:.92rem}
+@media(max-width:720px){.read-settings{grid-template-columns:1fr}.tr-out{font-size:1.45rem}.read-controls .btn{flex:1 1 auto}}
+@media print{.tr-examples,.hist-list,.read-controls,.read-settings,.langchips,.sample-grid,.wordchips{display:none!important}}
 </style>
 </head>
 <body>
@@ -290,6 +342,8 @@ body.menu-hidden .show-menu-fab{display:inline-flex}
     <button data-view="plan" class="planpill">📅 34-Day Plan</button>
     <button data-view="lessons">📚 Lessons</button>
     <button data-view="vocab">📖 Vocabulary</button>
+    <button data-view="translate">🌐 Translate EN→FR</button>
+    <button data-view="read">🔊 Read It Loud</button>
     <button data-view="a2">📘 A2 Notes</button>
     <button data-view="grammar">📐 Grammar A1–A2</button>
     <button data-view="important">⭐ Important Notes</button>
@@ -311,7 +365,7 @@ body.menu-hidden .show-menu-fab{display:inline-flex}
 <main id="app" aria-live="polite"></main>
 <footer>
   <p><strong>Jayaraj French</strong> · <em>Apprendre le français, un jour à la fois</em> <span class="pron">(ah-PRAHN-druh luh frahn-SEH, uhn zhoor ah lah fwah)</span> — learning French, one day at a time.</p>
-  <p>📅 Home · 34-Day Plan · Lessons · Vocabulary · A2 Notes · Grammar A1–A2 · ⭐ Important Notes · 🎓 Varsity Tutors · Speaking Jam · La Révision · Review All · Workbook · Pronunciation Lab · Numbers · PDFs · Progress · About.</p>
+  <p>📅 Home · 34-Day Plan · Lessons · Vocabulary · 🌐 Translate EN→FR · 🔊 Read It Loud · A2 Notes · Grammar A1–A2 · ⭐ Important Notes · 🎓 Varsity Tutors · Speaking Jam · La Révision · Review All · Workbook · Pronunciation Lab · Numbers · PDFs · Progress · About.</p>
   <p>Progress (stars, finished lessons, quiz bests, streak) is saved in this browser on this device. Sound key: <strong>zh</strong> = “s” in vision · <strong>ü</strong> = say “ee” with rounded lips · <strong>ahn/ohn/an</strong> = nasal, air through the nose.</p>
 </footer>
 </div>
@@ -326,7 +380,7 @@ body.menu-hidden .show-menu-fab{display:inline-flex}
   <div class="more-backdrop" id="moreBackdrop"></div>
   <div class="more-panel" role="dialog" aria-modal="true" aria-label="All sections">
     <div class="more-head"><h2>All sections</h2><button type="button" class="btn ghost small" id="hideMenuBtnMore" data-no-pron="1" aria-pressed="false" aria-label="Hide menu">🙈 Hide menu</button><button type="button" class="btn ghost small" id="moreClose">✕ Close</button></div>
-    <div class="more-grid" id="moreGrid"><button type="button" data-mview="home">🏠 Home</button><button type="button" data-mview="plan">📅 34-Day Plan</button><button type="button" data-mview="lessons">📚 Lessons</button><button type="button" data-mview="vocab">📖 Vocabulary</button><button type="button" data-mview="a2">📘 A2 Notes</button><button type="button" data-mview="grammar">📐 Grammar A1–A2</button><button type="button" data-mview="important">⭐ Important Notes</button><button type="button" data-mview="varsity">🎓 Varsity Tutors</button><button type="button" data-mview="jam">🎙️ Speaking Jam</button><button type="button" data-mview="revision">🔁 La Révision</button><button type="button" data-mview="review">🏁 Review All</button><button type="button" data-mview="workbook">📓 Workbook</button><button type="button" data-mview="lab">🔊 Pronunciation Lab</button><button type="button" data-mview="numbers">🔢 Numbers</button><button type="button" data-mview="pdfs">🖨️ PDFs</button><button type="button" data-mview="progress">📈 Progress</button><button type="button" data-mview="about">ℹ️ About</button></div>
+    <div class="more-grid" id="moreGrid"><button type="button" data-mview="home">🏠 Home</button><button type="button" data-mview="plan">📅 34-Day Plan</button><button type="button" data-mview="lessons">📚 Lessons</button><button type="button" data-mview="vocab">📖 Vocabulary</button><button type="button" data-mview="translate">🌐 Translate EN→FR</button><button type="button" data-mview="read">🔊 Read It Loud</button><button type="button" data-mview="a2">📘 A2 Notes</button><button type="button" data-mview="grammar">📐 Grammar A1–A2</button><button type="button" data-mview="important">⭐ Important Notes</button><button type="button" data-mview="varsity">🎓 Varsity Tutors</button><button type="button" data-mview="jam">🎙️ Speaking Jam</button><button type="button" data-mview="revision">🔁 La Révision</button><button type="button" data-mview="review">🏁 Review All</button><button type="button" data-mview="workbook">📓 Workbook</button><button type="button" data-mview="lab">🔊 Pronunciation Lab</button><button type="button" data-mview="numbers">🔢 Numbers</button><button type="button" data-mview="pdfs">🖨️ PDFs</button><button type="button" data-mview="progress">📈 Progress</button><button type="button" data-mview="about">ℹ️ About</button></div>
     <div class="more-grid more-settings">
       <button type="button" data-setting="themeBtn">☀️ Light</button>
       <button type="button" data-setting="speedBtn">🐢 Slow voice</button>
@@ -742,9 +796,9 @@ function syncNav(v){
   var nav=document.getElementById("tabs"), act=nav?nav.querySelector("[data-view].on"):null;
   if(nav&&act&&nav.scrollWidth>nav.clientWidth) nav.scrollTo({left:Math.max(0,act.offsetLeft-nav.clientWidth/2+act.offsetWidth/2),behavior:"smooth"});
 }
-function setView(v){ view=v; if(typeof jamStop==="function") jamStop(); if(typeof slideTimer!=="undefined"&&slideTimer){clearInterval(slideTimer);slideTimer=null;}
+function setView(v){ view=v; if(typeof jamStop==="function") jamStop(); if(typeof readStop==="function"&&v!=="read") readStop(); if(typeof slideTimer!=="undefined"&&slideTimer){clearInterval(slideTimer);slideTimer=null;}
   syncNav(v);
-  ({home:renderHome,plan:renderPlan,lessons:renderLessons,vocab:renderVocab,a2:renderA2,grammar:renderGrammar,important:renderImportant,varsity:renderVarsity,practice:renderPractice,review:renderPractice,jam:renderJam,revision:renderRevision,workbook:renderWorkbook,lab:renderLab,numbers:renderNumbers,pdfs:renderPdfs,progress:renderProgress,about:renderAbout,print:renderPrint})[v]();
+  ({home:renderHome,plan:renderPlan,lessons:renderLessons,vocab:renderVocab,translate:renderTranslate,read:renderRead,a2:renderA2,grammar:renderGrammar,important:renderImportant,varsity:renderVarsity,practice:renderPractice,review:renderPractice,jam:renderJam,revision:renderRevision,workbook:renderWorkbook,lab:renderLab,numbers:renderNumbers,pdfs:renderPdfs,progress:renderProgress,about:renderAbout,print:renderPrint})[v]();
   window.scrollTo(0,0); }
 document.getElementById("tabs").addEventListener("click",function(e){ var b=e.target.closest("[data-view]"); if(b) setView(b.getAttribute("data-view")); });
 function applyTheme(){ document.body.classList.toggle("light",P.theme==="light");
@@ -1004,6 +1058,10 @@ function renderHome(){
   +'<section class="block"><div class="callout"><h3 style="margin-top:0">📖 Vocabulary — '+VOCAB.length+' words in '+VOCAB_THEMES.length+' themes</h3>'
   +'<p>School, family, food, travel, health, work, festivals and more — every word with its English meaning, English pronunciation and an example sentence, plus a quiz and match game for each theme.</p>'
   +'<button type="button" class="btn" id="goVocab">Open 📖 Vocabulary</button></div></section>'
+  +'<section class="block"><div class="grid2">'
+  +'<div class="callout"><h3 style="margin-top:0">🌐 Translate English → French</h3><p>Type English, get French with English pronunciation, chips for every word, Listen and Copy — plus ⇄ Swap for French → English.</p><button type="button" class="btn" id="goTranslate">Open 🌐 Translate EN→FR</button></div>'
+  +'<div class="callout"><h3 style="margin-top:0">🔊 Read It Loud</h3><p>Paste French or English and hear it read sentence by sentence, with the current sentence highlighted and pronunciation underneath.</p><button type="button" class="btn" id="goRead">Open 🔊 Read It Loud</button></div>'
+  +'</div></section>'
   +'<section class="block"><div class="callout"><h3 style="margin-top:0">📐 Grammar A1–A2 — every grammar topic from all your notes</h3>'
   +'<p>40 topics in level order, from alphabet, articles and the present tense to passé composé vs imparfait and reported speech, plus the final exam checklist — each with step-by-step rules, tables, examples with pronunciation and listen buttons, common mistakes, and mini practice with hidden answers.</p>'
   +'<button type="button" class="btn" id="goGrammar">Open 📐 Grammar A1–A2</button></div></section>'
@@ -1025,6 +1083,8 @@ function renderHome(){
   document.getElementById("goPlan").onclick=function(){ setView("plan"); };
   document.getElementById("goPdfs").onclick=function(){ setView("pdfs"); };
   document.getElementById("goVocab").onclick=function(){ setView("vocab"); };
+  document.getElementById("goTranslate").onclick=function(){ setView("translate"); };
+  document.getElementById("goRead").onclick=function(){ setView("read"); };
   document.getElementById("goGrammar").onclick=function(){ setView("grammar"); };
   document.getElementById("goImportant").onclick=function(){ setView("important"); };
   document.getElementById("goVarsity").onclick=function(){ setView("varsity"); };
@@ -6904,6 +6964,907 @@ if (typeof MutationObserver !== "undefined") {
   fab.addEventListener("click",function(){ setMenuHidden(false); });
   applyMenuHidden(storedHidden());
 })();
+
+
+/* ===== 🌐 Translate EN→FR + 🔊 Read It Loud =====
+   Built-in A1–A2 translator: exact phrasebook (authored + every lesson/vocabulary
+   card and example sentence) → grammar patterns → word-by-word with [unknown]
+   words in brackets. If the browser offers an on-device Translator, it is tried
+   first and the built-in result stays as the instant fallback. */
+var TR_HISTORY_KEY="jf-translate-history-v1";
+var READ_SETTINGS_KEY="jf-read-settings-v1";
+var trDir="en-fr", trSeq=0, trDict=null, trBrowserCache={};
+var TR_PHRASES={
+"hello":"Bonjour","hi":"Salut","good morning":"Bonjour","good afternoon":"Bonjour",
+"good evening":"Bonsoir","good night":"Bonne nuit","goodbye":"Au revoir","bye":"Au revoir",
+"see you soon":"À bientôt","see you tomorrow":"À demain","see you later":"À plus tard",
+"how are you":"Comment allez-vous ?","how are you doing":"Comment ça va ?",
+"i am fine":"Je vais bien","i am very well":"Je vais très bien","very well":"Très bien",
+"thank you":"Merci","thank you very much":"Merci beaucoup","thanks":"Merci",
+"you are welcome":"De rien","please":"S'il vous plaît","excuse me":"Excusez-moi",
+"sorry":"Pardon","i am sorry":"Je suis désolé","yes":"Oui","no":"Non","maybe":"Peut-être",
+"of course":"Bien sûr","no problem":"Pas de problème","with pleasure":"Avec plaisir",
+"what is your name":"Comment vous appelez-vous ?","where are you from":"D'où venez-vous ?",
+"where do you live":"Où habitez-vous ?","i live in canada":"J'habite au Canada",
+"i live in brampton":"J'habite à Brampton","i am learning french":"J'apprends le français",
+"i speak english":"Je parle anglais","i do not speak french well":"Je ne parle pas bien français",
+"do you speak english":"Parlez-vous anglais ?","i do not understand":"Je ne comprends pas",
+"i understand":"Je comprends","can you repeat":"Pouvez-vous répéter ?",
+"slowly please":"Lentement, s'il vous plaît","speak slowly please":"Parlez lentement, s'il vous plaît",
+"speak slowly":"Parlez lentement","what does that mean":"Qu'est-ce que ça veut dire ?",
+"i do not know":"Je ne sais pas","i know":"Je sais","what time is it":"Quelle heure est-il ?",
+"what day is it":"Quel jour sommes-nous ?","how much is it":"Combien ça coûte ?",
+"how much does it cost":"Combien ça coûte ?","where is the bathroom":"Où sont les toilettes ?",
+"where are the toilets":"Où sont les toilettes ?","i would like a coffee":"Je voudrais un café",
+"a coffee please":"Un café, s'il vous plaît","the bill please":"L'addition, s'il vous plaît",
+"cheers":"Santé !","enjoy your meal":"Bon appétit !","i am hungry":"J'ai faim",
+"i am thirsty":"J'ai soif","i am tired":"Je suis fatigué","i am cold":"J'ai froid",
+"i am hot":"J'ai chaud","it is cold":"Il fait froid","it is hot":"Il fait chaud",
+"it is sunny":"Il fait soleil","it is raining":"Il pleut","it is snowing":"Il neige",
+"the weather is nice":"Il fait beau","happy birthday":"Joyeux anniversaire !",
+"congratulations":"Félicitations !","good luck":"Bonne chance !","welcome":"Bienvenue",
+"welcome to canada":"Bienvenue au Canada","have a good day":"Bonne journée !",
+"have a nice weekend":"Bon week-end !","have a good weekend":"Bon week-end !",
+"i love you":"Je t'aime","i miss you":"Tu me manques","let us go":"Allons-y !",
+"come here":"Viens ici","wait a moment":"Un moment, s'il vous plaît","one moment":"Un instant",
+"right now":"Tout de suite","every day":"Chaque jour","i need help":"J'ai besoin d'aide",
+"help me":"Aidez-moi","call the police":"Appelez la police","i am lost":"Je suis perdu",
+"can you help me":"Pouvez-vous m'aider ?","i have a question":"J'ai une question",
+"i have an appointment":"J'ai un rendez-vous","at what time":"À quelle heure ?",
+"take care":"Prenez soin de vous","nice to meet you":"Enchanté",
+"pleased to meet you":"Enchanté","long time no see":"Ça fait longtemps !",
+"what are you doing":"Qu'est-ce que vous faites ?","i am working":"Je travaille",
+"i am studying":"J'étudie","i am at home":"Je suis à la maison","i am at work":"Je suis au travail",
+"i am going home":"Je rentre à la maison","i want to learn french":"Je veux apprendre le français",
+"french is beautiful":"Le français est beau","i practice every day":"Je pratique chaque jour",
+"can i pay by card":"Je peux payer par carte ?",
+"do you accept credit cards":"Vous acceptez les cartes de crédit ?",
+"i would like to book a table":"Je voudrais réserver une table",
+"for two people":"Pour deux personnes","a table for two":"Une table pour deux",
+"is it far":"C'est loin ?","is it near":"C'est près ?","turn left":"Tournez à gauche",
+"turn right":"Tournez à droite","go straight":"Continuez tout droit",
+"i am ready":"Je suis prêt","are you ready":"Vous êtes prêt ?","let us start":"Commençons",
+"let us practice":"On pratique","one more time":"Encore une fois",
+"repeat after me":"Répétez après moi","listen carefully":"Écoutez bien","very good":"Très bien",
+"excellent":"Excellent","well done":"Bravo","try again":"Essayez encore",
+"i forgot":"J'ai oublié","i remember":"Je me souviens","i think so":"Je pense que oui",
+"i do not think so":"Je ne pense pas","in my opinion":"À mon avis","for example":"Par exemple",
+"first":"D'abord","then":"Ensuite","finally":"Enfin","that is right":"C'est ça",
+"that is wrong":"C'est faux","it is important":"C'est important","it is easy":"C'est facile",
+"it is difficult":"C'est difficile","it is possible":"C'est possible",
+"it is not possible":"Ce n'est pas possible","there is a problem":"Il y a un problème",
+"no worries":"Pas de souci","do not worry":"Ne vous inquiétez pas",
+"be careful":"Faites attention","watch out":"Attention !","hurry up":"Dépêchez-vous !",
+"come on":"Allez !","really":"Vraiment ?","what a shame":"C'est dommage",
+"that is great":"C'est super !","that is perfect":"C'est parfait","i agree":"Je suis d'accord",
+"i disagree":"Je ne suis pas d'accord","me too":"Moi aussi","me neither":"Moi non plus",
+"not yet":"Pas encore","already":"Déjà","always":"Toujours","never":"Jamais",
+"sometimes":"Parfois","often":"Souvent","usually":"D'habitude","every morning":"Chaque matin",
+"every evening":"Chaque soir","last week":"La semaine dernière","next week":"La semaine prochaine",
+"last year":"L'année dernière","next year":"L'année prochaine","this morning":"Ce matin",
+"this evening":"Ce soir","tonight":"Ce soir","at home":"À la maison","at school":"À l'école",
+"at work":"Au travail","in canada":"Au Canada","in brampton":"À Brampton","in toronto":"À Toronto",
+"in france":"En France","in india":"En Inde","in ontario":"En Ontario",
+"how much":"Combien","where is":"Où est","where are":"Où sont","there is":"Il y a",
+"there are":"Il y a","next to":"À côté de","in front of":"Devant","a lot of":"Beaucoup de",
+"a lot":"Beaucoup","of course not":"Bien sûr que non","i am a student":"Je suis étudiant",
+"i am a teacher":"Je suis professeur","good idea":"Bonne idée","bad idea":"Mauvaise idée",
+"what is this":"Qu'est-ce que c'est ?","who is it":"Qui est-ce ?","why not":"Pourquoi pas ?",
+"i am happy":"Je suis content","i am sad":"Je suis triste","i am sick":"Je suis malade",
+"i am busy":"Je suis occupé","i am free":"Je suis libre","i am late":"Je suis en retard",
+"i am early":"Je suis en avance","i am afraid":"J'ai peur","i am right":"J'ai raison",
+"i am wrong":"J'ai tort","i am married":"Je suis marié","i am single":"Je suis célibataire",
+"she is happy":"Elle est contente","he is happy":"Il est content",
+"she speaks french very well":"Elle parle très bien français",
+"i speak french a little":"Je parle un peu français","a little":"Un peu",
+"i like french":"J'aime le français","i love french":"J'adore le français",
+"i like coffee":"J'aime le café","i like tea":"J'aime le thé",
+"where is the station":"Où est la gare ?","where is the airport":"Où est l'aéroport ?",
+"where is the hotel":"Où est l'hôtel ?","where is the hospital":"Où est l'hôpital ?",
+"how much is the ticket":"Combien coûte le billet ?",
+"tomorrow i am going to toronto":"Demain, je vais à Toronto",
+"i am going to toronto":"Je vais à Toronto","i am going to work":"Je vais au travail",
+"i am going to school":"Je vais à l'école","i go to work":"Je vais au travail",
+"i go to school":"Je vais à l'école","i go home":"Je rentre à la maison",
+"what is your job":"Quel est votre travail ?","i work in toronto":"Je travaille à Toronto",
+"i study french":"J'étudie le français","i learn french":"J'apprends le français",
+"can i have the bill":"Je peux avoir l'addition ?","i would like water":"Je voudrais de l'eau",
+"water please":"De l'eau, s'il vous plaît","no sugar":"Sans sucre","with milk":"Avec du lait",
+"i am vegetarian":"Je suis végétarien","the food is delicious":"La nourriture est délicieuse",
+"it is delicious":"C'est délicieux","i am full":"Je suis rassasié",
+"what time does it open":"À quelle heure ça ouvre ?","what time does it close":"À quelle heure ça ferme ?",
+"is it open":"C'est ouvert ?","is it closed":"C'est fermé ?",
+"i have two children":"J'ai deux enfants","i have a car":"J'ai une voiture",
+"i have a dog":"J'ai un chien","i have a cat":"J'ai un chat",
+"my family lives in canada":"Ma famille habite au Canada",
+"winter is cold in canada":"L'hiver est froid au Canada",
+"i like winter":"J'aime l'hiver","i like summer":"J'aime l'été",
+"today is a good day":"Aujourd'hui, c'est une bonne journée",
+"i feel good":"Je me sens bien","i feel tired":"Je me sens fatigué",
+"see you next week":"À la semaine prochaine","see you on monday":"À lundi",
+"have a safe trip":"Bon voyage !","bon voyage":"Bon voyage !","good trip":"Bon voyage !"
+};
+/* en:fr pairs; nouns carry :m / :f for article agreement */
+var TR_NOUNS="coffee:café:m,tea:thé:m,water:eau:f,milk:lait:m,bread:pain:m,cheese:fromage:m,butter:beurre:m,sugar:sucre:m,salt:sel:m,rice:riz:m,soup:soupe:f,salad:salade:f,cake:gâteau:m,fruit:fruit:m,apple:pomme:f,banana:banane:f,orange:orange:f,chicken:poulet:m,fish:poisson:m,egg:œuf:m,meat:viande:f,vegetable:légume:m,breakfast:petit déjeuner:m,lunch:déjeuner:m,dinner:dîner:m,food:nourriture:f,restaurant:restaurant:m,menu:menu:m,bill:addition:f,table:table:f,chair:chaise:f,house:maison:f,apartment:appartement:m,room:chambre:f,kitchen:cuisine:f,bathroom:salle de bain:f,door:porte:f,window:fenêtre:f,key:clé:f,city:ville:f,country:pays:m,street:rue:f,store:magasin:m,shop:magasin:m,market:marché:m,school:école:f,university:université:f,hospital:hôpital:m,station:gare:f,airport:aéroport:m,hotel:hôtel:m,park:parc:m,library:bibliothèque:f,bank:banque:f,office:bureau:m,work:travail:m,job:travail:m,car:voiture:f,bus:bus:m,train:train:m,plane:avion:m,bike:vélo:m,bicycle:vélo:m,phone:téléphone:m,computer:ordinateur:m,book:livre:m,letter:lettre:f,email:courriel:m,message:message:m,money:argent:m,price:prix:m,ticket:billet:m,passport:passeport:m,bag:sac:m,map:carte:f,photo:photo:f,music:musique:f,film:film:m,movie:film:m,song:chanson:f,language:langue:f,word:mot:m,question:question:f,answer:réponse:f,name:nom:m,man:homme:m,woman:femme:f,child:enfant:m,friend:ami:m,family:famille:f,mother:mère:f,father:père:m,sister:sœur:f,brother:frère:m,husband:mari:m,wife:femme:f,son:fils:m,daughter:fille:f,teacher:professeur:m,student:étudiant:m,doctor:médecin:m,person:personne:f,people:gens:m,day:jour:m,week:semaine:f,month:mois:m,year:année:f,time:temps:m,hour:heure:f,minute:minute:f,morning:matin:m,afternoon:après-midi:m,evening:soir:m,night:nuit:f,weather:temps:m,rain:pluie:f,snow:neige:f,sun:soleil:m,wind:vent:m,winter:hiver:m,summer:été:m,spring:printemps:m,autumn:automne:m,fall:automne:m,dog:chien:m,cat:chat:m,tree:arbre:m,flower:fleur:f,lake:lac:m,river:rivière:f,mountain:montagne:f,sea:mer:f,beach:plage:f,garden:jardin:m,clothes:vêtements:m,shirt:chemise:f,dress:robe:f,shoes:chaussures:f,hat:chapeau:m,coat:manteau:m,glasses:lunettes:f,watch:montre:f,clock:horloge:f,pen:stylo:m,paper:papier:m,lesson:leçon:f,class:cours:m,exam:examen:m,homework:devoirs:m,idea:idée:f,problem:problème:m,help:aide:f,way:chemin:m,place:endroit:m,thing:chose:f,life:vie:f,world:monde:m,hand:main:f,head:tête:f,eye:œil:m,heart:cœur:m,body:corps:m";
+var TR_WORDS={i:"je",you:"vous",he:"il",she:"elle",we:"nous",they:"ils",it:"il",me:"moi",him:"lui",her:"elle",us:"nous",them:"eux",
+the:"le",a:"un",an:"un",and:"et",or:"ou",but:"mais",with:"avec",without:"sans",for:"pour",to:"à",from:"de",in:"dans",on:"sur",at:"à",of:"de",under:"sous",behind:"derrière",before:"avant",after:"après",during:"pendant",between:"entre",near:"près de",far:"loin",because:"parce que",so:"alors",very:"très",also:"aussi",too:"aussi",always:"toujours",often:"souvent",sometimes:"parfois",never:"jamais",already:"déjà",still:"encore",again:"encore",now:"maintenant",today:"aujourd'hui",tomorrow:"demain",yesterday:"hier",here:"ici",there:"là",where:"où",when:"quand",why:"pourquoi",how:"comment",what:"quoi",who:"qui",which:"quel",many:"beaucoup de",much:"beaucoup",more:"plus",less:"moins",yes:"oui",no:"non",please:"s'il vous plaît",sorry:"pardon",hello:"bonjour",hi:"salut",goodbye:"au revoir",thanks:"merci",
+my:"mon",your:"votre",his:"son",our:"notre",their:"leur",this:"ce",that:"ce",these:"ces",those:"ces",all:"tout",every:"chaque",each:"chaque",some:"des",any:"des",only:"seulement",just:"juste",really:"vraiment",well:"bien",badly:"mal",together:"ensemble",alone:"seul",soon:"bientôt",quickly:"vite",slowly:"lentement",maybe:"peut-être",probably:"probablement",is:"est",are:"sont",am:"suis",was:"était",were:"étaient",have:"avoir",has:"a",do:"faire",does:"fait",can:"peut",will:"va",not:"pas",monday:"lundi",tuesday:"mardi",wednesday:"mercredi",thursday:"jeudi",friday:"vendredi",saturday:"samedi",sunday:"dimanche",january:"janvier",february:"février",march:"mars",april:"avril",may:"mai",june:"juin",july:"juillet",august:"août",september:"septembre",october:"octobre",november:"novembre",december:"décembre",french:"français",english:"anglais",canada:"Canada",canadian:"canadien",toronto:"Toronto",brampton:"Brampton",ontario:"Ontario",india:"Inde",france:"France",paris:"Paris",quebec:"Québec",home:"maison",left:"gauche",right:"droite",straight:"tout droit",up:"en haut",down:"en bas",inside:"dedans",outside:"dehors",back:"retour",dollar:"dollar",dollars:"dollars",euro:"euro",euros:"euros",cent:"cent",cents:"cents","o'clock":"heures",oclock:"heures",half:"demie",quarter:"quart",first:"premier",second:"deuxième",third:"troisième",last:"dernier",next:"prochain",other:"autre",same:"même",new:"nouveau",old:"vieux"};
+var TR_ADJ={happy:["content","contente"],sad:["triste","triste"],tired:["fatigué","fatiguée"],sick:["malade","malade"],ready:["prêt","prête"],busy:["occupé","occupée"],free:["libre","libre"],good:["bon","bonne"],bad:["mauvais","mauvaise"],big:["grand","grande"],small:["petit","petite"],young:["jeune","jeune"],beautiful:["beau","belle"],pretty:["joli","jolie"],hot:["chaud","chaude"],cold:["froid","froide"],warm:["chaud","chaude"],easy:["facile","facile"],difficult:["difficile","difficile"],hard:["difficile","difficile"],important:["important","importante"],interesting:["intéressant","intéressante"],delicious:["délicieux","délicieuse"],late:["en retard","en retard"],early:["en avance","en avance"],open:["ouvert","ouverte"],closed:["fermé","fermée"],clean:["propre","propre"],dirty:["sale","sale"],fast:["rapide","rapide"],slow:["lent","lente"],expensive:["cher","chère"],cheap:["bon marché","bon marché"],near:["près","près"],far:["loin","loin"],red:["rouge","rouge"],blue:["bleu","bleue"],green:["vert","verte"],yellow:["jaune","jaune"],black:["noir","noire"],white:["blanc","blanche"],pink:["rose","rose"],brown:["marron","marron"],grey:["gris","grise"],gray:["gris","grise"],orange:["orange","orange"],purple:["violet","violette"],long:["long","longue"],short:["court","courte"],tall:["grand","grande"],strong:["fort","forte"],weak:["faible","faible"],rich:["riche","riche"],poor:["pauvre","pauvre"],kind:["gentil","gentille"],nice:["gentil","gentille"],funny:["drôle","drôle"],serious:["sérieux","sérieuse"],quiet:["calme","calme"],loud:["bruyant","bruyante"],full:["plein","pleine"],empty:["vide","vide"],safe:["sûr","sûre"],dangerous:["dangereux","dangereuse"],famous:["célèbre","célèbre"],different:["différent","différente"],possible:["possible","possible"],sure:["sûr","sûre"],certain:["certain","certaine"],hungry:["affamé","affamée"],thirsty:["assoiffé","assoiffée"],married:["marié","mariée"],single:["célibataire","célibataire"],vegetarian:["végétarien","végétarienne"],canadian:["canadien","canadienne"],french:["français","française"],english:["anglais","anglaise"],great:["super","super"],perfect:["parfait","parfaite"],excellent:["excellent","excellente"],wonderful:["merveilleux","merveilleuse"],terrible:["terrible","terrible"],awful:["affreux","affreuse"],careful:["prudent","prudente"],happy2:["heureux","heureuse"]};
+var TR_PREPOSED={big:1,small:1,good:1,bad:1,young:1,beautiful:1,pretty:1,long:1,short:1,tall:1,new:1,old:1,other:1,same:1,first:1,last:1,next:1};
+/* verbs: en base -> [fr infinitive, je,tu,il,nous,vous,ils] ; null forms = regular from infinitive */
+var TR_VERBS={
+speak:["parler"],talk:["parler"],eat:["manger","mange","manges","mange","mangeons","mangez","mangent"],
+drink:["boire","bois","bois","boit","buvons","buvez","boivent"],go:["aller","vais","vas","va","allons","allez","vont"],
+come:["venir","viens","viens","vient","venons","venez","viennent"],want:["vouloir","veux","veux","veut","voulons","voulez","veulent"],
+know:["savoir","sais","sais","sait","savons","savez","savent"],like:["aimer"],love:["aimer"],
+live:["habiter"],work:["travailler"],study:["étudier"],learn:["apprendre","apprends","apprends","apprend","apprenons","apprenez","apprennent"],
+understand:["comprendre","comprends","comprends","comprend","comprenons","comprenez","comprennent"],
+read:["lire","lis","lis","lit","lisons","lisez","lisent"],write:["écrire","écris","écris","écrit","écrivons","écrivez","écrivent"],
+listen:["écouter"],watch:["regarder"],look:["regarder"],buy:["acheter","achète","achètes","achète","achetons","achetez","achètent"],
+sell:["vendre"],pay:["payer","paie","paies","paie","payons","payez","paient"],
+take:["prendre","prends","prends","prend","prenons","prenez","prennent"],
+give:["donner"],see:["voir","vois","vois","voit","voyons","voyez","voient"],
+say:["dire","dis","dis","dit","disons","dites","disent"],do:["faire","fais","fais","fait","faisons","faites","font"],
+make:["faire","fais","fais","fait","faisons","faites","font"],
+have:["avoir","ai","as","a","avons","avez","ont"],be:["être","suis","es","est","sommes","êtes","sont"],
+sleep:["dormir","dors","dors","dort","dormons","dormez","dorment"],play:["jouer"],sing:["chanter"],
+dance:["danser"],cook:["cuisiner"],drive:["conduire","conduis","conduis","conduit","conduisons","conduisez","conduisent"],
+walk:["marcher"],run:["courir","cours","cours","court","courons","courez","courent"],
+swim:["nager","nage","nages","nage","nageons","nagez","nagent"],travel:["voyager","voyage","voyages","voyage","voyageons","voyagez","voyagent"],
+visit:["visiter"],help:["aider"],ask:["demander"],answer:["répondre"],open:["ouvrir","ouvre","ouvres","ouvre","ouvrons","ouvrez","ouvrent"],
+close:["fermer"],start:["commencer","commence","commences","commence","commençons","commencez","commencent"],
+finish:["finir"],wait:["attendre"],arrive:["arriver"],leave:["partir","pars","pars","part","partons","partez","partent"],
+stay:["rester"],call:["appeler","appelle","appelles","appelle","appelons","appelez","appellent"],
+send:["envoyer","envoie","envoies","envoie","envoyons","envoyez","envoient"],
+receive:["recevoir","reçois","reçois","reçoit","recevons","recevez","reçoivent"],
+meet:["rencontrer"],teach:["enseigner"],think:["penser"],believe:["croire","crois","crois","croit","croyons","croyez","croient"],
+hope:["espérer","espère","espères","espère","espérons","espérez","espèrent"],try:["essayer","essaie","essaies","essaie","essayons","essayez","essaient"],
+use:["utiliser"],find:["trouver"],feel:["sentir","sens","sens","sent","sentons","sentez","sentent"],
+become:["devenir","deviens","deviens","devient","devenons","devenez","deviennent"],
+bring:["apporter"],carry:["porter"],wear:["porter"],put:["mettre","mets","mets","met","mettons","mettez","mettent"],
+rain:["pleuvoir","pleut","pleut","pleut","pleut","pleut","pleuvent"],snow:["neiger"],
+cost:["coûter"],prefer:["préférer","préfère","préfères","préfère","préférons","préférez","préfèrent"],
+choose:["choisir"],lose:["perdre"],win:["gagner"],forget:["oublier"],remember:["se souvenir"],
+hate:["détester"],practice:["pratiquer"],practise:["pratiquer"],repeat:["répéter","répète","répètes","répète","répétons","répétez","répètent"],
+book:["réserver"],order:["commander"],need:["avoir besoin"],can:["pouvoir","peux","peux","peut","pouvons","pouvez","peuvent"],
+must:["devoir","dois","dois","doit","devons","devez","doivent"],should:["devoir","dois","dois","doit","devons","devez","doivent"],
+wake:["se réveiller"],get:["obtenir","obtiens","obtiens","obtient","obtenons","obtenez","obtiennent"],
+sit:["s'asseoir"],stand:["se lever"],smile:["sourire","souris","souris","sourit","sourions","souriez","sourient"],
+laugh:["rire","ris","ris","rit","rions","riez","rient"],cry:["pleurer"],smile2:["sourire"],
+search:["chercher"],clean:["nettoyer","nettoie","nettoies","nettoie","nettoyons","nettoyez","nettoient"],
+wash:["laver"],grow:["grandir"],succeed:["réussir"],pass:["passer"],enter:["entrer"],
+return:["rentrer"],go2:["aller"],die:["mourir","meurs","meurs","meurt","mourons","mourez","meurent"],
+fall:["tomber"],climb:["monter"],descend:["descendre"],go_down:["descendre"],go_up:["monter"],
+show:["montrer"],explain:["expliquer"],describe:["décrire","décris","décris","décrit","décrivons","décrivez","décrivent"],
+prepare:["préparer"],invite:["inviter"],accept:["accepter"],refuse:["refuser"],decide:["décider"],
+continue:["continuer"],stop:["arrêter"],change:["changer","change","changes","change","changeons","changez","changent"],
+move:["déménager","déménage","déménages","déménage","déménageons","déménagez","déménagent"],
+borrow:["emprunter"],lend:["prêter"],keep:["garder"],hold:["tenir","tiens","tiens","tient","tenons","tenez","tiennent"],
+break:["casser"],fix:["réparer"],build:["construire","construis","construis","construit","construisons","construisez","construisent"],
+draw:["dessiner"],paint:["peindre","peins","peins","peint","peignons","peignez","peignent"],
+count:["compter"],spell:["épeler","épelle","épelles","épelle","épelons","épelez","épellent"],
+pronounce:["prononcer","prononce","prononces","prononce","prononçons","prononcez","prononcent"],
+translate:["traduire","traduis","traduis","traduit","traduisons","traduisez","traduisent"],
+check:["vérifier"],sign:["signer"],print:["imprimer"],download:["télécharger","télécharge","télécharges","télécharge","téléchargeons","téléchargez","téléchargent"]
+};
+var TR_PAST={went:"allé",came:"venu",ate:"mangé",drank:"bu",saw:"vu",bought:"acheté",visited:"visité",worked:"travaillé",studied:"étudié",slept:"dormi",did:"fait",said:"dit",read:"lu",wrote:"écrit",spoke:"parlé",learned:"appris",learnt:"appris",took:"pris",gave:"donné",met:"rencontré",traveled:"voyagé",travelled:"voyagé",watched:"regardé",listened:"écouté",played:"joué",cooked:"cuisiné",walked:"marché",arrived:"arrivé",left:"parti",stayed:"resté",helped:"aidé",called:"appelé",sent:"envoyé",received:"reçu",finished:"fini",started:"commencé",was:"était",were:"étaient",had:"eu",liked:"aimé",loved:"aimé",lived:"habité",paid:"payé",sold:"vendu",drove:"conduit",ran:"couru",swam:"nagé",sang:"chanté",danced:"dansé",waited:"attendu",opened:"ouvert",closed:"fermé",forgot:"oublié",understood:"compris",knew:"su",thought:"pensé",found:"trouvé",brought:"apporté",wore:"porté",put:"mis",sat:"assis",stood:"levé",fell:"tombé",won:"gagné",lost:"perdu",chose:"choisi",taught:"enseigné",became:"devenu",returned:"rentré",entered:"entré",moved:"déménagé",practiced:"pratiqué",practised:"pratiqué",repeated:"répété",booked:"réservé",ordered:"commandé",tried:"essayé",used:"utilisé",cleaned:"nettoyé",washed:"lavé",grew:"grandi",showed:"montré",explained:"expliqué",prepared:"préparé",invited:"invité",decided:"décidé",continued:"continué",stopped:"arrêté",changed:"changé",borrowed:"emprunté",kept:"gardé",broke:"cassé",fixed:"réparé",drew:"dessiné",counted:"compté",checked:"vérifié",signed:"signé",printed:"imprimé"};
+var TR_ETRE_PAST={allé:1,venu:1,arrivé:1,parti:1,resté:1,entré:1,rentré:1,tombé:1,devenu:1,né:1,mort:1,levé:1,assis:1};
+var TR_NUMBERS={zero:"zéro",one:"un",two:"deux",three:"trois",four:"quatre",five:"cinq",six:"six",seven:"sept",eight:"huit",nine:"neuf",ten:"dix",eleven:"onze",twelve:"douze",thirteen:"treize",fourteen:"quatorze",fifteen:"quinze",sixteen:"seize",seventeen:"dix-sept",eighteen:"dix-huit",nineteen:"dix-neuf",twenty:"vingt",thirty:"trente",forty:"quarante",fifty:"cinquante",sixty:"soixante",seventy:"soixante-dix",eighty:"quatre-vingts",ninety:"quatre-vingt-dix",hundred:"cent",thousand:"mille"};
+var TR_NUM_FR={}; Object.keys(TR_NUMBERS).forEach(function(k){ TR_NUM_FR[TR_NUMBERS[k]]=k; });
+function trNumFr(n){ n=parseInt(n,10); if(isNaN(n)) return String(n);
+  var u=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"];
+  if(n<20) return u[n]; if(n===100) return "cent"; if(n===1000) return "mille";
+  if(n<70){ var t=["","","vingt","trente","quarante","cinquante","soixante"][Math.floor(n/10)], r=n%10;
+    return r===0?t:(r===1?t+" et un":t+"-"+u[r]); }
+  if(n<80){ var r2=n-60; return r2===11?"soixante et onze":"soixante-"+u[r2]; }
+  if(n<100){ var r3=n-80; return r3===0?"quatre-vingts":"quatre-vingt-"+u[r3]; }
+  if(n<1000){ var h=Math.floor(n/100), rest=n%100; return (h>1?u[h]+" ":"")+"cent"+(rest?" "+trNumFr(rest):(h>1?"s":"")); }
+  if(n<10000){ var th=Math.floor(n/1000), rest2=n%1000;
+    return (th>1?u[th]+" ":"")+"mille"+(rest2?" "+trNumFr(rest2):""); }
+  return String(n); }
+
+function trNorm(s){ return String(s||"").toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim().replace(/^[.!?,\s]+|[.!?,\s]+$/g,""); }
+function trFold(s){ return trNorm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/æ/g,"ae"); }
+function trExpandEn(s){ return trNorm(s)
+  .replace(/\bi'm\b/g,"i am").replace(/\byou're\b/g,"you are").replace(/\bhe's\b/g,"he is")
+  .replace(/\bshe's\b/g,"she is").replace(/\bwe're\b/g,"we are").replace(/\bthey're\b/g,"they are")
+  .replace(/\bit's\b/g,"it is").replace(/\bthat's\b/g,"that is").replace(/\bwhat's\b/g,"what is")
+  .replace(/\bwhere's\b/g,"where is").replace(/\bhow's\b/g,"how is").replace(/\bdon't\b/g,"do not")
+  .replace(/\bdoesn't\b/g,"does not").replace(/\bcan't\b/g,"cannot").replace(/\bwon't\b/g,"will not")
+  .replace(/\bisn't\b/g,"is not").replace(/\baren't\b/g,"are not").replace(/\bi've\b/g,"i have")
+  .replace(/\bi'll\b/g,"i will").replace(/\blet's\b/g,"let us").replace(/\bgonna\b/g,"going to")
+  .replace(/\bwanna\b/g,"want to").replace(/\bgotta\b/g,"have to"); }
+function trCap(s){ s=String(s||""); return s?s.charAt(0).toUpperCase()+s.slice(1):s; }
+function trCleanCardFr(fr){ return String(fr||"").split("/")[0].replace(/\([^)]*\)/g,"").replace(/…|\.\.\./g,"").replace(/\s+/g," ").trim(); }
+function trConj(enVerb,person){ var v=TR_VERBS[enVerb]; if(!v) return null;
+  var idx={je:1,tu:2,il:3,nous:4,vous:5,ils:6}[person]; if(v[idx]) return v[idx];
+  var inf=v[0].replace(/^se /,"").replace(/^s'/,""), stem=inf.slice(0,-2);
+  if(/er$/.test(inf)) return stem+{je:"e",tu:"es",il:"e",nous:"ons",vous:"ez",ils:"ent"}[person];
+  if(/ir$/.test(inf)) return stem+{je:"is",tu:"is",il:"it",nous:"issons",vous:"issez",ils:"issent"}[person];
+  if(/re$/.test(inf)) return stem+{je:"s",tu:"s",il:"",nous:"ons",vous:"ez",ils:"ent"}[person];
+  return inf; }
+function trInf(enVerb){ var v=TR_VERBS[enVerb]; return v?v[0]:null; }
+function trVerbBase(w){ if(TR_VERBS[w]) return w;
+  var cands=[];
+  if(/ies$/.test(w)) cands.push(w.slice(0,-3)+"y");
+  if(/es$/.test(w)) cands.push(w.slice(0,-2));
+  if(/s$/.test(w)) cands.push(w.slice(0,-1));
+  if(/ing$/.test(w)){ cands.push(w.slice(0,-3),w.slice(0,-3)+"e",w.slice(0,-4)); }
+  if(/ed$/.test(w)){ cands.push(w.slice(0,-2),w.slice(0,-1),w.slice(0,-3)); }
+  for(var i=0;i<cands.length;i++) if(TR_VERBS[cands[i]]) return cands[i];
+  return null; }
+function trBuildDict(){ if(trDict) return trDict;
+  var D={phraseEN:{},phraseFR:{},wordEN:{},wordFR:{},noun:{},revForm:{},revInf:{}};
+  function setEN(k,v,force){ k=trNorm(k); if(k&&(force||!D.phraseEN[k])) D.phraseEN[k]=v; }
+  function setFR(k,v,force){ k=trFold(k); if(k&&(force||!D.phraseFR[k])) D.phraseFR[k]=v; }
+  Object.keys(TR_PHRASES).forEach(function(en){ setEN(en,TR_PHRASES[en].replace(/\s*[.!?]$/,""),true);
+    var enNice=trCap(en).replace(/\b(brampton|toronto|canada|france|india|ontario|paris|quebec|french|english)\b/g,
+      function(w){ return w.charAt(0).toUpperCase()+w.slice(1); }).replace(/\bi\b/g,"I");
+    setFR(TR_PHRASES[en],enNice); });
+  TR_NOUNS.split(",").forEach(function(p){ var a=p.split(":"); if(a.length<3) return;
+    D.noun[a[0]]={fr:a[1],g:a[2]}; D.wordEN[a[0]]=a[1];
+    if(!D.wordFR[trFold(a[1])]) D.wordFR[trFold(a[1])]=a[0]; });
+  Object.keys(TR_WORDS).forEach(function(en){ D.wordEN[en]=TR_WORDS[en];
+    var f=trFold(TR_WORDS[en]); if(!D.wordFR[f]) D.wordFR[f]=en; });
+  Object.keys(TR_ADJ).forEach(function(en){ D.wordEN[en]=TR_ADJ[en][0];
+    [TR_ADJ[en][0],TR_ADJ[en][1]].forEach(function(fr){ var f=trFold(fr); if(!D.wordFR[f]) D.wordFR[f]=en; }); });
+  Object.keys(TR_NUMBERS).forEach(function(en){ D.wordEN[en]=TR_NUMBERS[en];
+    var f=trFold(TR_NUMBERS[en]); if(!D.wordFR[f]) D.wordFR[f]=en; });
+  Object.keys(TR_VERBS).forEach(function(en){ var inf=TR_VERBS[en][0];
+    if(!D.wordEN[en]) D.wordEN[en]=inf;
+    if(!D.revInf[trFold(inf)]) D.revInf[trFold(inf)]=en;
+    ["je","tu","il","nous","vous","ils"].forEach(function(p){ var form=trConj(en,p);
+      if(form&&!D.revForm[trFold(form)]) D.revForm[trFold(form)]=en; }); });
+  [["to france","en France"],["to canada","au Canada"],["to toronto","à Toronto"],["to brampton","à Brampton"],["to india","en Inde"],["to ontario","en Ontario"],["to paris","à Paris"],["to quebec","au Québec"],["to school","à l'école"],["to work","au travail"],["to bed","au lit"],["in quebec","au Québec"],["in paris","à Paris"]].forEach(function(p){ setEN(p[0],p[1],true); });
+  /* every lesson + vocabulary card and example sentence joins the phrasebook */
+  (typeof ALL!=="undefined"?ALL:[]).forEach(function(c){
+    var fr=trCleanCardFr(c.fr);
+    String(c.en||"").split("/").forEach(function(enPart){
+      var en=trNorm(enPart.replace(/\([^)]*\)/g,""));
+      if(!en||!fr) return;
+      setEN(en,fr.replace(/\s*[.!?]$/,""));
+      setFR(fr,trCap(enPart.trim().replace(/\([^)]*\)/g,"").trim()));
+      var bare=en.replace(/^to /,"");
+      if(/^[a-z][a-z'-]*$/.test(bare)&&!/ /.test(fr)&&!D.wordEN[bare]) D.wordEN[bare]=fr;
+      var m=fr.match(/^(le|la|les|un|une|l')\s*(.+)$/i);
+      if(m&&/^[a-z][a-z'-]*$/.test(en)&&!D.noun[en]){
+        var g=(m[1].toLowerCase()==="la"||m[1].toLowerCase()==="une")?"f":"m";
+        D.noun[en]={fr:m[2],g:g}; if(!D.wordEN[en]) D.wordEN[en]=m[2];
+      }
+    });
+    if(c.exEn&&c.exFr){ setEN(c.exEn,trCleanCardFr(c.exFr).replace(/\s*[.!?]$/,""));
+      setFR(c.exFr,trCap(String(c.exEn).replace(/\s*[.!?]$/,""))); }
+  });
+  Object.keys(D.wordEN).forEach(function(en){ var f=trFold(D.wordEN[en]);
+    if(f&&f.indexOf(" ")<0&&!D.wordFR[f]) D.wordFR[f]=en; });
+  trDict=D; return D; }
+function trArticle(enNoun,kind){ var D=trBuildDict(), n=D.noun[enNoun];
+  if(!n) return kind==="def"?"le":"un";
+  if(kind==="def"){ return /^[aeiouyhàâéèêëîïôöùûü]/i.test(n.fr)?"l'":(n.g==="f"?"la":"le"); }
+  return n.g==="f"?"une":"un"; }
+function trNounPhrase(words){ /* words: english tokens -> french noun phrase or null */
+  var D=trBuildDict(); if(!words.length) return null;
+  var joined=words.join(" ");
+  if(D.phraseEN[joined]&&words.length>1) return D.phraseEN[joined].toLowerCase();
+  var art=null, rest=words.slice();
+  if(/^(the|a|an|some|my|your|his|her|our|their|this|that|these|those)$/.test(rest[0])){ art=rest.shift(); }
+  if(!rest.length) return null;
+  var adj=null;
+  if(rest.length>1&&TR_ADJ[rest[0]]){ adj=rest.shift(); }
+  var nounEn=rest.join(" "), n=D.noun[nounEn], plural=false;
+  if(!n&&rest.length===1&&/s$/.test(rest[0])){ var sing=rest[0].replace(/ies$/,"y").replace(/es$/,"").replace(/s$/,"");
+    if(D.noun[sing]){ n=D.noun[sing]; nounEn=sing; plural=true; } }
+  if(!n){ if(/^(every|each|very|much|many|more|less|all|some|any|no|not|now|today|tomorrow|yesterday|here|there|well|also|too|just|only|really|and|or|but|with|for|from)$/.test(nounEn)) return null;
+    var w=D.wordEN[nounEn]; if(!w||/ /.test(w)) return null; n={fr:w,g:"m"}; }
+  var fr=n.fr; if(plural&&!/s$/.test(fr)) fr+=/eau$/.test(fr)?"x":(/al$/.test(fr)?"aux":"s");
+  var adjFr=adj?TR_ADJ[adj][n.g==="f"?1:0]:"";
+  if(adjFr&&plural&&!/s$/.test(adjFr)&&adjFr.indexOf(" ")<0) adjFr+="s";
+  var core=(adj&&TR_PREPOSED[adj])?adjFr+" "+fr:(adj?fr+" "+adjFr:fr);
+  if(!art) return core;
+  if(art==="the") return plural?"les "+core:(trArticle(nounEn,"def")==="l'"?"l'"+core:trArticle(nounEn,"def")+" "+core);
+  if(art==="a"||art==="an") return trArticle(nounEn,"indef")+" "+core;
+  if(art==="some") return plural?"des "+core:((/^[aeiouyhàâéèêëîïôöùûü]/i.test(fr)?"de l'":(n.g==="f"?"de la ":"du "))+core);
+  var poss={my:n.g==="f"?"ma":"mon",your:n.g==="f"?"votre":"votre",his:n.g==="f"?"sa":"son",her:n.g==="f"?"sa":"son",our:"notre",their:"leur",this:n.g==="f"?"cette":"ce",that:n.g==="f"?"cette":"ce",these:"ces",those:"ces"}[art];
+  if(plural&&(art==="my"||art==="his"||art==="her")) poss="mes";
+  if(plural&&art==="our") poss="nos"; if(plural&&art==="their") poss="leurs";
+  if(plural&&art==="your") poss="vos";
+  return poss+" "+core; }
+function trChunkEn(text){ /* greedy phrase chunks -> word-by-word, [unknown] kept */
+  var D=trBuildDict(), words=text.split(/\s+/).filter(Boolean), out=[], i=0;
+  while(i<words.length){
+    var hit=null, hitLen=0;
+    for(var len=Math.min(5,words.length-i);len>=2;len--){
+      var chunk=words.slice(i,i+len).join(" ");
+      if(D.phraseEN[chunk]){ var pv=D.phraseEN[chunk]; hit=pv.charAt(0).toLowerCase()+pv.slice(1); hitLen=len; break; }
+      var np=trNounPhrase(words.slice(i,i+len));
+      if(np){ hit=np; hitLen=len; break; }
+    }
+    if(hit){ out.push(hit); i+=hitLen; continue; }
+    var w=words[i];
+    if(w==="at"&&words[i+1]&&(/^\d+$/.test(words[i+1])||TR_NUMBERS[words[i+1]])){
+      out.push("à "+(/^\d+$/.test(words[i+1])?trNumFr(words[i+1]):TR_NUMBERS[words[i+1]])+" heures"); i+=2; continue; }
+    if(/^\d+$/.test(w)){ out.push(trNumFr(w)); i++; continue; }
+    if(/^\d+:\d{2}$/.test(w)){ var hm=w.split(":"); out.push(trNumFr(hm[0])+" heures"+(hm[1]==="30"?" et demie":hm[1]==="00"?"":" "+trNumFr(hm[1]))); i++; continue; }
+    if((w==="french"||w==="english")&&!(words[i+1]&&D.noun[words[i+1]])){ out.push("le "+D.wordEN[w]); i++; continue; }
+    if(D.noun[w]&&(i===0||/^(and|with)$/.test(words[i-1]||""))){
+      var nn=D.noun[w], food=/^(coffee|tea|water|milk|bread|cheese|butter|sugar|salt|rice|soup|salad|cake|fruit|apple|banana|orange|chicken|fish|egg|meat|vegetable)$/.test(w);
+      if(food) out.push((/^[aeiouyhàâéèêëîïôöùûü]/i.test(nn.fr)?"de l'":(nn.g==="f"?"de la ":"du "))+nn.fr);
+      else out.push((trArticle(w,"def")==="l'"?"l'":trArticle(w,"def")+" ")+nn.fr);
+      i++; continue; }
+    if(D.wordEN[w]){ out.push(D.wordEN[w]); i++; continue; }
+    var vb=trVerbBase(w);
+    if(vb&&vb!==w){ out.push(trInf(vb)); i++; continue; }
+    if(/s$/.test(w)){ var sing=w.replace(/ies$/,"y").replace(/es$/,"").replace(/s$/,"");
+      if(D.wordEN[sing]){ var f=D.wordEN[sing]; out.push(/s$/.test(f)||/ /.test(f)?f:f+"s"); i++; continue; } }
+    if(/^[A-Z]/.test(w)||/^[a-z]+$/.test(w)&&D.noun[w]){ out.push(w); i++; continue; }
+    out.push("["+w+"]"); i++;
+  }
+  return out.join(" ").replace(/\s+([,;:!?])/g," $1").replace(/l' /g,"l'").replace(/d' /g,"d'"); }
+var TR_SUBJ={i:["je","je"],you:["vous","vous"],he:["il","il"],she:["elle","il"],we:["nous","nous"],they:["ils","ils"],it:["il","il"]};
+function trSubjectFr(subj,verbForm){ if(subj==="je"&&/^[aeiouyhàâéèêëîïôöùûü]/i.test(verbForm)) return "j'"+verbForm;
+  return subj+" "+verbForm; }
+function trPlaceFr(rest){ var D=trBuildDict(), words=rest.split(/\s+/).filter(Boolean);
+  var joined=words.join(" ");
+  if(D.phraseEN["in "+joined]){ var pv=D.phraseEN["in "+joined]; return pv.charAt(0).toLowerCase()+pv.slice(1); }
+  if(D.phraseEN["at "+joined]){ var pv2=D.phraseEN["at "+joined]; return pv2.charAt(0).toLowerCase()+pv2.slice(1); }
+  if(joined==="home") return "à la maison";
+  if(words.length===1&&D.noun[words[0]]){ var n=D.noun[words[0]];
+    return (n.g==="f"?( /^[aeiouyhàâéèêëîïôöùûü]/i.test(n.fr)?"à l'":"à la "):"au ")+n.fr; }
+  return "à "+trChunkEn(rest).replace(/^\[|\]$/g,""); }
+function trSentenceEn(raw){
+  var D=trBuildDict(), original=String(raw||"").trim();
+  var s=trExpandEn(original.replace(/[.!?]+$/,""));
+  if(!s) return null;
+  if(D.phraseEN[s]) return {text:D.phraseEN[s],method:"Phrasebook"};
+  var commaAt=s.indexOf(", ");
+  if(commaAt>0){ var ca=trSentenceEn(s.slice(0,commaAt)), cb=trSentenceEn(s.slice(commaAt+2));
+    if(ca&&cb&&ca.text.indexOf("[")<0&&cb.text.indexOf("[")<0)
+      return {text:ca.text+", "+cb.text.charAt(0).toLowerCase()+cb.text.slice(1),method:"Pattern"}; }
+  s=s.replace(/,/g," ").replace(/\s+/g," ").trim();
+  var m;
+  /* clause split: "X and <subject> Y" / "X, Y" when both sides translate cleanly */
+  var clause=s.match(/^(.+?),?\s+and\s+((?:i|you|he|she|we|they|it)\s+.+)$/);
+  if(clause){ var a=trSentenceEn(clause[1]), b=trSentenceEn(clause[2]);
+    if(a&&b&&a.text.indexOf("[")<0&&b.text.indexOf("[")<0)
+      return {text:a.text+" et "+b.text.charAt(0).toLowerCase()+b.text.slice(1),method:"Pattern"}; }
+  if((m=s.match(/^my name is\s+(.+)$/))) return {text:"Je m'appelle "+trCap(m[1].trim()),method:"Pattern"};
+  if((m=s.match(/^i am\s+(\d+|[a-z-]+)\s+years old$/)))
+    return {text:"J'ai "+(/^\d+$/.test(m[1])?trNumFr(m[1]):(TR_NUMBERS[m[1]]||m[1]))+" ans",method:"Pattern"};
+  if((m=s.match(/^i live in\s+(.+)$/))) return {text:"J'habite "+trPlaceFr(m[1]),method:"Pattern"};
+  if((m=s.match(/^(?:i am|i come) from\s+(.+)$/))) return {text:"Je viens "+trPlaceFr(m[1]).replace(/^à /,"de ").replace(/^au /,"du ").replace(/^à la /,"de la ").replace(/^à l'/,"de l'").replace(/^en ([aeiouyhàâéèêëîïôöùûü])/i,"d'$1").replace(/^en /,"de "),method:"Pattern"};
+  if((m=s.match(/^how do you say\s+(.+?)(?:\s+in french)?$/)))
+    return {text:"Comment dit-on « "+m[1]+" » en français ?",method:"Pattern"};
+  if((m=s.match(/^what does\s+(.+?)\s+mean$/)))
+    return {text:"Que veut dire « "+m[1]+" » ?",method:"Pattern"};
+  if((m=s.match(/^where (is|are)\s+(.+)$/))){
+    var np=trNounPhrase(m[2].split(/\s+/))||trChunkEn(m[2]);
+    return {text:"Où "+(m[1]==="are"?"sont":"est")+" "+np+" ?",method:"Pattern"}; }
+  if((m=s.match(/^how much (?:is|does)\s+(.+?)(?:\s+cost)?$/))){
+    var np2=trNounPhrase(m[1].split(/\s+/))||trChunkEn(m[1]);
+    return {text:"Combien coûte "+np2+" ?",method:"Pattern"}; }
+  if((m=s.match(/^do you have\s+(.+)$/)))
+    return {text:"Avez-vous "+(trNounPhrase(m[1].split(/\s+/))||trChunkEn(m[1]))+" ?",method:"Pattern"};
+  if((m=s.match(/^can (i|you|we)\s+([a-z]+)(?:\s+(.*))?$/))&&trVerbBase(m[2])){
+    var who={i:"Je peux",you:"Vous pouvez",we:"Nous pouvons"}[m[1]];
+    return {text:who+" "+trInf(trVerbBase(m[2]))+(m[3]?" "+trChunkEn(m[3]):"")+" ?",method:"Pattern"}; }
+  /* leading / trailing time words + please */
+  var lead=null, trail=null, core=s;
+  var leadMap={"today":"Aujourd'hui","tomorrow":"Demain","yesterday":"Hier","now":"Maintenant","this morning":"Ce matin","this evening":"Ce soir","tonight":"Ce soir","every day":"Chaque jour"};
+  Object.keys(leadMap).forEach(function(k){ if(core.indexOf(k+" ")===0){ lead=leadMap[k]; core=core.slice(k.length+1); } });
+  if(/ please$/.test(core)){ trail=", s'il vous plaît"; core=core.replace(/ please$/,""); }
+  ["today","tomorrow","yesterday","now"].forEach(function(k){
+    if(core.slice(-(k.length+1))===" "+k){ trail=(trail||"")+" "+leadMap[k].toLowerCase(); core=core.slice(0,-(k.length+1)); } });
+  if(lead||trail){ var inner=trSentenceEn(core);
+    if(inner) return {text:(lead?lead+", ":"")+ (lead?inner.text.charAt(0).toLowerCase()+inner.text.slice(1):inner.text)
+      +(trail||""),method:inner.method==="Phrasebook"?"Phrasebook":"Pattern"}; }
+  /* subject patterns */
+  if((m=s.match(/^(i|you|he|she|we|they|it)\s+(.+)$/))){
+    var subj=TR_SUBJ[m[1]][0], person=TR_SUBJ[m[1]][1], rest=m[2], r;
+    if((r=rest.match(/^(?:am|is|are)\s+(?:a\s+|an\s+)?(.+)$/))&&!/^going\b/.test(r[1])&&!(/^[a-z]+ing\b/.test(r[1])&&trVerbBase(r[1].split(/\s+/)[0]))){
+      var adjWord=r[1].split(/\s+/)[0];
+      if(m[1]==="i"&&/^(hungry|thirsty|cold|hot|afraid|right|wrong)$/.test(adjWord))
+        return {text:{hungry:"J'ai faim",thirsty:"J'ai soif",cold:"J'ai froid",hot:"J'ai chaud",afraid:"J'ai peur",right:"J'ai raison",wrong:"J'ai tort"}[adjWord],method:"Pattern"};
+      if(m[1]==="it"&&/^(cold|hot|sunny|raining|snowing|windy|cloudy|nice|beautiful)$/.test(adjWord))
+        return {text:{cold:"Il fait froid",hot:"Il fait chaud",sunny:"Il fait soleil",raining:"Il pleut",snowing:"Il neige",windy:"Il y a du vent",cloudy:"Il y a des nuages",nice:"Il fait beau",beautiful:"Il fait beau"}[adjWord],method:"Pattern"};
+      var fem=(m[1]==="she");
+      if(TR_ADJ[r[1]]&&rest.indexOf("a ")!==0&&rest.indexOf("an ")!==0)
+        return {text:trSubjectFr(subj,trConj("be",person))+" "+TR_ADJ[r[1]][fem?1:0],method:"Pattern"};
+      return {text:trSubjectFr(subj,trConj("be",person))+" "+trChunkEn(r[1]),method:"Pattern"}; }
+    if((r=rest.match(/^(?:am|is|are)\s+not\s+(.+)$/)))
+      return {text:subj+" n'"+trConj("be",person)+" pas "+trChunkEn(r[1]),method:"Pattern"};
+    if((r=rest.match(/^(?:am|is|are)\s+going to\s+([a-z]+)(?:\s+(.*))?$/))&&trVerbBase(r[1]))
+      return {text:trSubjectFr(subj,trConj("go",person))+" "+trInf(trVerbBase(r[1]))+(r[2]?" "+trChunkEn(r[2]):""),method:"Pattern"};
+    if((r=rest.match(/^(?:am|is|are)\s+going to\s+(.+)$/)))
+      return {text:trSubjectFr(subj,trConj("go",person))+" "+trPlaceFr(r[1]),method:"Pattern"};
+    if((r=rest.match(/^(?:am|is|are)\s+([a-z]+ing)(?:\s+(.*))?$/))&&trVerbBase(r[1]))
+      return {text:trSubjectFr(subj,trConj(trVerbBase(r[1]),person))+(r[2]?" "+trChunkEn(r[2]):""),method:"Pattern"};
+    if((r=rest.match(/^(?:have|has)\s+(.+)$/)))
+      return {text:trSubjectFr(subj,trConj("have",person))+" "+(trNounPhrase(r[1].split(/\s+/))||trChunkEn(r[1])),method:"Pattern"};
+    if((r=rest.match(/^(?:do|does)\s+not\s+([a-z]+)(?:\s+(.*))?$/))&&trVerbBase(r[1])){
+      var nf=trConj(trVerbBase(r[1]),person);
+      if(r[2]&&D.noun[r[2]]) r[2]="the "+r[2];
+      return {text:subj+(/^[aeiouyhàâéèêëîïôöùûü]/i.test(nf)?" n'":" ne ")+nf+" pas"+(r[2]?" "+trChunkEn(r[2]):""),method:"Pattern"}; }
+    if((r=rest.match(/^cannot\s+([a-z]+)(?:\s+(.*))?$/))&&trVerbBase(r[1]))
+      return {text:subj+" ne "+trConj("can",person)+" pas "+trInf(trVerbBase(r[1]))+(r[2]?" "+trChunkEn(r[2]):""),method:"Pattern"};
+    if((r=rest.match(/^(can|must|should|will)\s+([a-z]+)(?:\s+(.*))?$/))&&trVerbBase(r[2])){
+      var modal={can:"can",must:"must",should:"must",will:"go"}[r[1]];
+      return {text:trSubjectFr(subj,trConj(modal,person))+" "+trInf(trVerbBase(r[2]))+(r[3]?" "+trChunkEn(r[3]):""),method:"Pattern"}; }
+    if((r=rest.match(/^(?:want|wants|would like)\s+to\s+([a-z]+)(?:\s+(.*))?$/))&&trVerbBase(r[1]))
+      return {text:trSubjectFr(subj,/would/.test(rest)?"voudrais":trConj("want",person))+" "+trInf(trVerbBase(r[1]))+(r[2]?" "+trChunkEn(r[2]):""),method:"Pattern"};
+    if((r=rest.match(/^(?:want|wants|would like)\s+(.+)$/)))
+      return {text:trSubjectFr(subj,/would/.test(rest)?"voudrais":trConj("want",person))+" "+(trNounPhrase(r[1].split(/\s+/))||trChunkEn(r[1])),method:"Pattern"};
+    if((r=rest.match(/^(?:need|needs)\s+to\s+([a-z]+)(?:\s+(.*))?$/))&&trVerbBase(r[1]))
+      return {text:trSubjectFr(subj,trConj("have",person))+" besoin de "+trInf(trVerbBase(r[1]))+(r[2]?" "+trChunkEn(r[2]):""),method:"Pattern"};
+    if((r=rest.match(/^(?:need|needs)\s+(.+)$/)))
+      return {text:trSubjectFr(subj,trConj("have",person))+" besoin de "+(trNounPhrase(r[1].split(/\s+/))||trChunkEn(r[1])),method:"Pattern"};
+    if((r=rest.match(/^(?:have|has)\s+to\s+([a-z]+)(?:\s+(.*))?$/))&&trVerbBase(r[1]))
+      return {text:trSubjectFr(subj,trConj("must",person))+" "+trInf(trVerbBase(r[1]))+(r[2]?" "+trChunkEn(r[2]):""),method:"Pattern"};
+    if((r=rest.match(/^(like|likes|love|loves|prefer|prefers|hate|hates)\s+(.+)$/))){
+      var lv={like:"like",likes:"like",love:"love",loves:"love",prefer:"prefer",prefers:"prefer",hate:"hate",hates:"hate"}[r[1]];
+      var lverb=lv==="love"?{je:"adore",tu:"adores",il:"adore",nous:"adorons",vous:"adorez",ils:"adorent"}[person]
+        :trConj(lv==="hate"?"hate":lv==="prefer"?"prefer":"like",person);
+      var objWords=r[2].split(/\s+/), obj;
+      if(trVerbBase(objWords[0])&&/ing$/.test(objWords[0]))
+        obj=trInf(trVerbBase(objWords[0]))+(objWords.length>1?" "+trChunkEn(objWords.slice(1).join(" ")):"");
+      else if(objWords[0]==="to"&&objWords[1]&&trVerbBase(objWords[1]))
+        obj=trInf(trVerbBase(objWords[1]))+(objWords.length>2?" "+trChunkEn(objWords.slice(2).join(" ")):"");
+      else { var np3=trNounPhrase(["the"].concat(objWords.filter(function(w){return !/^(the|a|an)$/.test(w);})));
+        obj=np3||trChunkEn(r[2]); }
+      return {text:trSubjectFr(subj,lverb)+" "+obj,method:"Pattern"}; }
+    if((r=rest.match(/^([a-z]+)\s+to\s+(.+)$/))&&trVerbBase(r[1])==="go")
+      return {text:trSubjectFr(subj,trConj("go",person))+" "+trPlaceFr(r[2]),method:"Pattern"};
+    var firstWord=rest.split(/\s+/)[0];
+    if(TR_PAST[firstWord]&&m[1]!=="it"){
+      var part=TR_PAST[firstWord], aux=TR_ETRE_PAST[part]?trConj("be",person):trConj("have",person);
+      var tail=rest.slice(firstWord.length).trim();
+      return {text:trSubjectFr(subj,aux)+" "+part+(tail?" "+trChunkEn(tail):""),method:"Pattern"}; }
+    var vb=trVerbBase(firstWord);
+    if(vb&&firstWord!=="be"){
+      var tail2=rest.slice(firstWord.length).trim();
+      return {text:trSubjectFr(subj,trConj(vb,person))+(tail2?" "+trChunkEn(tail2):""),method:"Pattern"}; }
+  }
+  if((m=s.match(/^there (?:is|are)\s+(.+)$/)))
+    return {text:"Il y a "+(trNounPhrase(m[1].split(/\s+/))||trChunkEn(m[1])),method:"Pattern"};
+  if((m=s.match(/^(?:this|that) is\s+(.+)$/)))
+    return {text:"C'est "+(trNounPhrase(m[1].split(/\s+/))||trChunkEn(m[1])),method:"Pattern"};
+  return {text:trCap(trChunkEn(s)),method:"Word-by-word"};
+}
+
+function trChunkFr(text){ /* French -> English word-by-word, accent-insensitive */
+  var D=trBuildDict(), words=text.split(/\s+/).filter(Boolean), out=[], i=0;
+  var artMap={le:"the",la:"the",les:"the",un:"a",une:"a",des:"some",du:"some",de:"of",au:"to the",aux:"to the",mon:"my",ma:"my",mes:"my",ton:"your",ta:"your",tes:"your",votre:"your",vos:"your",son:"his",sa:"his",ses:"his",notre:"our",nos:"our",leur:"their",leurs:"their",ce:"this",cette:"this",ces:"these",chaque:"each"};
+  while(i<words.length){
+    var hit=null, hitLen=0;
+    for(var len=Math.min(5,words.length-i);len>=2;len--){
+      var chunk=words.slice(i,i+len).join(" ");
+      if(D.phraseFR[trFold(chunk)]){ var pv=D.phraseFR[trFold(chunk)]; hit=pv.charAt(0).toLowerCase()+pv.slice(1); hitLen=len; break; }
+    }
+    if(hit){ out.push(hit); i+=hitLen; continue; }
+    var w=words[i], f=trFold(w).replace(/^l'/,"").replace(/^d'/,"").replace(/^j'/,"je ").replace(/^n'/,"ne ");
+    if(/^l'/i.test(w)&&D.wordFR[f]){ out.push("the "+D.wordFR[f]); i++; continue; }
+    if(/^\d+$/.test(w)){ out.push(w); i++; continue; }
+    if(artMap[f]&&i+1<words.length){
+      var nounEn=D.wordFR[trFold(words[i+1])];
+      if(nounEn){ out.push(artMap[f]+" "+nounEn); i+=2; continue; } }
+    if(D.wordFR[f]){ var proper={toronto:"Toronto",brampton:"Brampton",canada:"Canada",france:"France",india:"India",ontario:"Ontario",paris:"Paris",quebec:"Quebec",french:"French",english:"English"};
+      out.push(proper[D.wordFR[f]]||D.wordFR[f]); i++; continue; }
+    if(D.revInf[f]){ out.push("to "+D.revInf[f]); i++; continue; }
+    if(D.revForm[f]){ out.push(D.revForm[f]); i++; continue; }
+    if(/s$/.test(f)&&D.wordFR[f.slice(0,-1)]){ out.push(D.wordFR[f.slice(0,-1)]+"s"); i++; continue; }
+    out.push("["+w+"]"); i++;
+  }
+  return out.join(" "); }
+function trSentenceFr(raw){
+  var D=trBuildDict(), original=String(raw||"").trim();
+  var s=trNorm(original.replace(/[.!?]+$/,"")), f=trFold(s), m;
+  if(!s) return null;
+  if(D.phraseFR[f]) return {text:D.phraseFR[f],method:"Phrasebook"};
+  var commaAt=s.indexOf(", ");
+  if(commaAt>0){ var ca=trSentenceFr(s.slice(0,commaAt)), cb=trSentenceFr(s.slice(commaAt+2));
+    if(ca&&cb&&ca.text.indexOf("[")<0&&cb.text.indexOf("[")<0)
+      return {text:ca.text+", "+cb.text.charAt(0).toLowerCase()+cb.text.slice(1),method:"Pattern"}; }
+  s=s.replace(/,/g," ").replace(/\s+/g," ").trim(); f=trFold(s);
+  if((m=s.match(/^je m'appelle\s+(.+)$/))) return {text:"My name is "+trCap(m[1]),method:"Pattern"};
+  if((m=f.match(/^j'ai\s+(\d+|[a-z-]+)\s+ans$/)))
+    return {text:"I am "+(/^\d+$/.test(m[1])?m[1]:(TR_NUM_FR[m[1]]||m[1]))+" years old",method:"Pattern"};
+  if((m=s.match(/^j'habite\s+(?:à|au|en)\s+(.+)$/))) return {text:"I live in "+trCap(trChunkFr(m[1])),method:"Pattern"};
+  if((m=s.match(/^je viens\s+(?:de|du|des|d')\s*(.+)$/))) return {text:"I am from "+trCap(trChunkFr(m[1])),method:"Pattern"};
+  var special={"j'ai faim":"I am hungry","j'ai soif":"I am thirsty","j'ai froid":"I am cold","j'ai chaud":"I am hot","j'ai peur":"I am afraid","j'ai raison":"I am right","j'ai tort":"I am wrong","je suis en retard":"I am late","je suis en avance":"I am early"};
+  if(special[f]) return {text:special[f],method:"Pattern"};
+  if((m=f.match(/^je voudrais\s+(.+)$/))) return {text:"I would like "+trChunkFr(m[1]),method:"Pattern"};
+  if((m=f.match(/^je veux\s+(.+)$/))) return {text:"I want "+trChunkFr(m[1]),method:"Pattern"};
+  if((m=f.match(/^je ne\s+([a-zàâéèêëîïôöùûü'-]+)\s+pas(?:\s+(.*))?$/))){
+    var enVerb=D.revForm[trFold(m[1])];
+    if(enVerb) return {text:"I do not "+enVerb+(m[2]?" "+trChunkFr(m[2]):""),method:"Pattern"}; }
+  if((m=f.match(/^j'aime\s+(.+)$/))) return {text:"I like "+trChunkFr(m[1]),method:"Pattern"};
+  if((m=f.match(/^je n'aime pas\s+(.+)$/))) return {text:"I do not like "+trChunkFr(m[1]),method:"Pattern"};
+  if((m=f.match(/^ou (est|sont)\s+(.+)$/))) return {text:"Where "+(m[1]==="sont"?"are":"is")+" "+trChunkFr(m[2])+" ?",method:"Pattern"};
+  if((m=f.match(/^combien coute\s+(.+)$/))) return {text:"How much is "+trChunkFr(m[1])+"?",method:"Pattern"};
+  if((m=f.match(/^il y a\s+(.+)$/))) return {text:"There is "+trChunkFr(m[1]),method:"Pattern"};
+  if((m=f.match(/^c'est\s+(.+)$/))) return {text:"It is "+trChunkFr(m[1]),method:"Pattern"};
+  if((m=f.match(/^est-ce que\s+(je|tu|il|elle|nous|vous|ils|elles)\s+([a-zàâéèêëîïôöùûü'-]+)(?:\s+(.*))?$/))){
+    var enV=D.revForm[trFold(m[2])], enSubj={je:"I",tu:"you",il:"he",elle:"she",nous:"we",vous:"you",ils:"they",elles:"they"}[m[1]];
+    if(enV) return {text:((m[1]==="il"||m[1]==="elle")?"Does ":"Do ")+enSubj+" "+enV+(m[3]?" "+trChunkFr(m[3]):"")+"?",method:"Pattern"}; }
+  if((m=f.match(/^(je|tu|il|elle|nous|vous|ils|elles)\s+([a-zàâéèêëîïôöùûü'-]+)(?:\s+(.*))?$/))){
+    var enVerb2=D.revForm[trFold(m[2])];
+    var enSubj2={je:"I",tu:"you",il:"he",elle:"she",nous:"we",vous:"you",ils:"they",elles:"they"}[m[1]];
+    if(enVerb2){
+      var third=(m[1]==="il"||m[1]==="elle");
+      var verbOut=enVerb2;
+      if(enVerb2==="be") verbOut=m[1]==="je"?"am":(third?"is":"are");
+      else if(enVerb2==="have") verbOut=third?"has":"have";
+      else if(third) verbOut=enVerb2+(/([sxz]|ch|sh)$/.test(enVerb2)?"es":(/[^aeiou]y$/.test(enVerb2)?"":"s")).replace(/y$/,"ies");
+      var tail=m[3]?" "+trChunkFr(m[3]):"";
+      if(enVerb2==="go"&&m[3]&&D.revInf[trFold(m[3].split(/\s+/)[0])])
+        return {text:enSubj2+" "+(m[1]==="je"?"am":third?"is":"are")+" going to "+trChunkFr(m[3]).replace(/^to /,""),method:"Pattern"};
+      return {text:enSubj2+" "+verbOut+tail,method:"Pattern"}; } }
+  if((m=f.match(/^j'([a-zàâéèêëîïôöùûü]+)(?:\s+(.*))?$/))){
+    var enVerb3=D.revForm[trFold(m[1])];
+    if(enVerb3) return {text:"I "+enVerb3+(m[2]?" "+trChunkFr(m[2]):""),method:"Pattern"}; }
+  return {text:trCap(trChunkFr(s)),method:"Word-by-word"};
+}
+function trTranslateBuiltIn(text,dir){
+  var parts=String(text||"").replace(/\s+/g," ").trim()
+    .match(/[^.!?…]+[.!?…]+["»”']?|[^.!?…]+$/g)||[];
+  var methods=[], out=[];
+  parts.forEach(function(part){
+    var punct=(part.trim().match(/[.!?…]+$/)||[""])[0];
+    var r=dir==="en-fr"?trSentenceEn(part):trSentenceFr(part);
+    if(!r) return;
+    if(methods.indexOf(r.method)<0) methods.push(r.method);
+    var t=r.text.trim();
+    if(punct&&!/[.!?…]$/.test(t)) t+=(dir==="en-fr"&&/[?!]/.test(punct)?" ":"")+(punct==="…"?"…":punct);
+    else if(!punct&&parts.length>1&&!/[.!?…]$/.test(t)) t+=".";
+    if(dir==="fr-en") t=t.replace(/\bi\b/g,"I");
+    out.push(trCap(t));
+  });
+  return {text:out.join(" "),method:methods.join(" + ")||"Word-by-word"};
+}
+function trBrowserTranslate(text,dir){
+  return new Promise(function(resolve){
+    try{
+      if(typeof Translator==="undefined"||!Translator.availability||!Translator.create){ resolve(null); return; }
+      var src=dir==="en-fr"?"en":"fr", dst=dir==="en-fr"?"fr":"en";
+      var key=src+"-"+dst;
+      var use=function(tr){ tr.translate(text).then(function(out){ resolve(out||null); },function(){ resolve(null); }); };
+      if(trBrowserCache[key]){ use(trBrowserCache[key]); return; }
+      var timer=setTimeout(function(){ resolve(null); },9000);
+      Translator.availability({sourceLanguage:src,targetLanguage:dst}).then(function(avail){
+        if(avail==="unavailable"){ clearTimeout(timer); resolve(null); return; }
+        return Translator.create({sourceLanguage:src,targetLanguage:dst}).then(function(tr){
+          trBrowserCache[key]=tr; clearTimeout(timer); use(tr);
+        });
+      }).catch(function(){ clearTimeout(timer); resolve(null); });
+    }catch(e){ resolve(null); }
+  });
+}
+function trHistory(){ try{ return JSON.parse(localStorage.getItem(TR_HISTORY_KEY))||[]; }catch(e){ return []; } }
+function trSaveHistory(dir,src,out,method){
+  var list=trHistory().filter(function(h){ return !(h.dir===dir&&h.src===src); });
+  list.unshift({dir:dir,src:src,out:out,method:method,ts:Date.now()});
+  try{ localStorage.setItem(TR_HISTORY_KEY,JSON.stringify(list.slice(0,20))); }catch(e){}
+}
+function speakEnglish(text){
+  try{
+    if(!window.speechSynthesis) return;
+    var clean=String(text||"").replace(/[\[\]*`«»]/g,"").replace(/\s+/g," ").trim();
+    if(!clean) return;
+    var u=new SpeechSynthesisUtterance(clean); u.rate=P.slow?0.72:0.95;
+    var v=pickVoice("en","");
+    if(v){ u.voice=v; u.lang=v.lang; } else u.lang="en-CA";
+    speechSynthesis.cancel(); if(speechSynthesis.paused) speechSynthesis.resume();
+    speechSynthesis.speak(u); touch();
+  }catch(e){}
+}
+function pickVoice(lang,uri){
+  if(!window.speechSynthesis) return null;
+  var vs=speechSynthesis.getVoices()||[];
+  if(uri){ var byUri=vs.filter(function(v){ return v.voiceURI===uri; })[0]; if(byUri) return byUri; }
+  var prefs=lang==="fr"?["fr-ca","fr-fr","fr"]:["en-ca","en-us","en-gb","en"];
+  for(var i=0;i<prefs.length;i++){
+    var hit=vs.filter(function(v){ return v.lang&&v.lang.toLowerCase().replace("_","-").indexOf(prefs[i])===0; })[0];
+    if(hit) return hit;
+  }
+  return null;
+}
+var TR_EXAMPLES_EN=["I would like a coffee, please.","Where is the station?","I am learning French every day.","My name is Jayaraj and I live in Brampton.","How much is the ticket?","I do not understand, speak slowly please.","Tomorrow I am going to Toronto.","She speaks French very well.","I want to learn French.","Yesterday I visited Toronto."];
+var TR_EXAMPLES_FR=["Je voudrais un café, s'il vous plaît.","Où est la gare ?","J'apprends le français chaque jour.","Je ne comprends pas, parlez lentement.","Combien coûte le billet ?","Demain, je vais à Toronto.","Elle parle très bien français.","Je veux apprendre le français."];
+function trWordChips(text,dir){
+  var tokens=String(text||"").match(/\[?[A-Za-zÀ-ÖØ-öø-ÿŒœ]+(?:['’-][A-Za-zÀ-ÖØ-öø-ÿŒœ]+)*\]?|\d+/g)||[];
+  if(!tokens.length) return "";
+  return '<div class="wordchips" aria-label="Tap a word to hear it">'+tokens.map(function(tok){
+    var unknown=/^\[/.test(tok), clean=tok.replace(/[\[\]]/g,"");
+    var pron=dir==="en-fr"&&!unknown&&typeof pronFor==="function"?pronFor(clean):"";
+    return '<button type="button" class="'+(unknown?"unknown":"")+'" data-trword="'+esc(clean)+'" data-trunknown="'+(unknown?"1":"")+'" aria-label="Hear: '+esc(clean)+'">'+esc(tok)+(pron?'<small>('+esc(pron)+')</small>':'<small>🔊</small>')+'</button>';
+  }).join("")+'</div>';
+}
+function renderTranslate(){
+  var isEn=trDir==="en-fr";
+  app.innerHTML='<section class="block"><h2>🌐 Translate '+(isEn?"English → French":"French → English")+'</h2>'
+  +'<p class="lede">Type or paste '+(isEn?"English":"French")+' and get the '+(isEn?"French":"English")
+  +(isEn?' with English pronunciation — <strong>like <strong>bonjour <span class="pron">(bon-ZHOOR)</span></strong> — word chips you can tap to hear, Listen and Copy.':' with word chips you can tap to hear, Listen and Copy.')
+  +' Built from your A1–A2 lessons and vocabulary: exact phrases first, then grammar patterns, then word-by-word. Words the translator does not know stay in [brackets] so nothing is invented.</p>'
+  +'<div class="panel"><div class="tr-dirrow"><span class="tr-dir">'+(isEn?'English <span class="arr">→</span> Français':'Français <span class="arr">→</span> English')+'</span>'
+  +'<button type="button" class="btn ghost small" id="trSwap">⇄ Swap to '+(isEn?"French → English":"English → French")+'</button></div>'
+  +'<label for="trInput" style="font-weight:800;display:block;margin-bottom:6px">'+(isEn?"English":"Français")+'</label>'
+  +'<textarea class="tr-input" id="trInput" rows="4" placeholder="'+(isEn?"Type English here… e.g. I would like a coffee, please.":"Écrivez en français ici… par exemple : Je voudrais un café, s'il vous plaît.")+'" aria-label="'+(isEn?"English text to translate":"French text to translate")+'"></textarea>'
+  +'<div class="row" style="margin-top:12px"><button type="button" class="btn" id="trGo">🌐 Translate</button>'
+  +'<button type="button" class="btn ghost" id="trClear">Clear</button>'
+  +'<span class="lede" style="margin:0">or just type — it translates as you go</span></div>'
+  +'<div class="tr-result" id="trResult" data-no-pron="1" hidden></div>'
+  +'<h3>Try an example</h3><div class="tr-examples" data-no-pron="1" id="trExamples">'
+  +(isEn?TR_EXAMPLES_EN:TR_EXAMPLES_FR).map(function(ex){ return '<button type="button" data-tre="'+esc(ex)+'">'+esc(ex)+'</button>'; }).join("")
+  +'</div>'
+  +'<div id="trHistoryWrap"></div>'
+  +'</div></section>';
+  var input=document.getElementById("trInput"), result=document.getElementById("trResult");
+  var lastOut="", debounce=null;
+  function showResult(src,out,method){
+    lastOut=out;
+    var pron=trDir==="en-fr"&&typeof pronFor==="function"?pronFor(out.replace(/[\[\]]/g,"")):"";
+    result.hidden=false;
+    result.innerHTML='<span class="tr-method">'+esc(method)+'</span>'
+    +'<p class="tr-out">'+esc(out)+'</p>'
+    +(pron?'<p class="tr-pronline">('+esc(pron)+')</p>':'')
+    +trWordChips(out,trDir)
+    +'<div class="row" style="margin-top:12px"><button type="button" class="btn small" id="trListen">🔊 Listen</button>'
+    +'<button type="button" class="btn ghost small" id="trCopy">📋 Copy</button>'
+    +(trDir==="en-fr"?'<button type="button" class="btn ghost small" id="trRead">🔊 Read it loud</button>':'')
+    +'<span class="lede" style="margin:0" id="trFeedback" aria-live="polite"></span></div>'
+    +(out.indexOf("[")>=0?'<p class="tr-note">Words in [brackets] are not in the A1–A2 phrasebook yet — they are kept as-is instead of guessed. Try a simpler sentence, or check 📖 Vocabulary for the word.</p>':'');
+    document.getElementById("trListen").onclick=function(){
+      if(trDir==="en-fr"){ say(out.replace(/[\[\]]/g,"")); touch(); } else speakEnglish(out); };
+    document.getElementById("trCopy").onclick=function(){
+      var fb=document.getElementById("trFeedback");
+      function done(ok){ fb.textContent=ok?"Copied ✓":"Copy blocked by the browser — long-press the text to copy it."; }
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(out).then(function(){ done(true); },function(){ done(false); });
+      else{ var ta=document.createElement("textarea"); ta.value=out; document.body.appendChild(ta);
+        ta.select(); var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+        document.body.removeChild(ta); done(ok); }
+    };
+    var readBtn=document.getElementById("trRead");
+    if(readBtn) readBtn.onclick=function(){ readPrefill=out.replace(/[\[\]]/g,""); setView("read"); };
+    result.querySelectorAll("[data-trword]").forEach(function(b){
+      b.onclick=function(){ var w=b.getAttribute("data-trword");
+        if(trDir==="en-fr"&&b.getAttribute("data-trunknown")!=="1"){ say(w); touch(); }
+        else speakEnglish(w); };
+    });
+  }
+  function drawHistory(){
+    var wrap=document.getElementById("trHistoryWrap"), list=trHistory();
+    if(!list.length){ wrap.innerHTML=""; return; }
+    wrap.innerHTML='<h3>🕘 Recent translations</h3><div class="hist-list" data-no-pron="1">'
+    +list.map(function(h,i){ return '<button type="button" class="hist-item" data-trhist="'+i+'"><span class="hdir">'+(h.dir==="en-fr"?"EN→FR":"FR→EN")+'</span><span><span class="hsrc">'+esc(h.src)+'</span><br><span class="hout">'+esc(h.out)+'</span></span></button>'; }).join("")
+    +'</div><div class="row" style="margin-top:10px"><button type="button" class="btn ghost small" id="trHistClear">Clear history</button></div>';
+    wrap.querySelectorAll("[data-trhist]").forEach(function(b){
+      b.onclick=function(){ var h=trHistory()[parseInt(b.getAttribute("data-trhist"),10)]; if(!h) return;
+        if(h.dir!==trDir){ trDir=h.dir; renderTranslate();
+          document.getElementById("trInput").value=h.src;
+          document.getElementById("trGo").click(); return; }
+        input.value=h.src; showResult(h.src,h.out,h.method||"Phrasebook"); window.scrollTo(0,0); };
+    });
+    document.getElementById("trHistClear").onclick=function(){
+      try{ localStorage.removeItem(TR_HISTORY_KEY); }catch(e){} drawHistory(); };
+  }
+  function run(saveHist){
+    var src=input.value.trim();
+    if(!src){ result.hidden=true; result.innerHTML=""; lastOut=""; return; }
+    var seq=++trSeq;
+    var built=trTranslateBuiltIn(src,trDir);
+    showResult(src,built.text,built.method);
+    if(saveHist){ trSaveHistory(trDir,src,built.text,built.method); drawHistory(); }
+    trBrowserTranslate(src,trDir).then(function(out){
+      if(out&&seq===trSeq&&input.value.trim()===src&&out!==built.text){
+        showResult(src,out,"Browser translator (on-device)");
+        if(saveHist){ trSaveHistory(trDir,src,out,"Browser translator (on-device)"); drawHistory(); }
+      }
+    });
+  }
+  document.getElementById("trGo").onclick=function(){ run(true); touch(); };
+  document.getElementById("trClear").onclick=function(){ input.value=""; run(false); input.focus(); };
+  document.getElementById("trSwap").onclick=function(){
+    var keep=lastOut||input.value.trim();
+    trDir=trDir==="en-fr"?"fr-en":"en-fr";
+    renderTranslate();
+    var ni=document.getElementById("trInput");
+    ni.value=keep.replace(/[\[\]]/g,"");
+    if(ni.value.trim()) document.getElementById("trGo").click();
+  };
+  input.addEventListener("input",function(){ clearTimeout(debounce);
+    debounce=setTimeout(function(){ run(false); },400); });
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); run(true); } });
+  document.querySelectorAll("[data-tre]").forEach(function(b){
+    b.onclick=function(){ input.value=b.getAttribute("data-tre"); run(true); touch(); }; });
+  drawHistory();
+}
+
+/* ===== 🔊 Read It Loud ===== */
+var readPrefill="";
+var readState={sentences:[],idx:-1,playing:false,paused:false,loop:false,lang:"auto",detected:"fr",voiceURI:"",rate:0.9,token:0};
+try{ var _rs=JSON.parse(localStorage.getItem(READ_SETTINGS_KEY))||{};
+  if(_rs.rate) readState.rate=_rs.rate; if(_rs.lang) readState.lang=_rs.lang;
+  if(_rs.voiceURI) readState.voiceURI=_rs.voiceURI; readState.loop=!!_rs.loop;
+}catch(e){}
+function readSaveSettings(){ try{ localStorage.setItem(READ_SETTINGS_KEY,JSON.stringify(
+  {rate:readState.rate,lang:readState.lang,voiceURI:readState.voiceURI,loop:readState.loop})); }catch(e){} }
+var READ_SAMPLES=[
+ {title:"☀️ Ma journée",desc:"My day — routine, A1",text:"Je me lève à six heures du matin. Je bois un café et je mange du pain. Ensuite, je vais au travail en bus. Le soir, je rentre à la maison et je dîne avec ma famille. Avant de dormir, j'étudie le français pendant vingt minutes."},
+ {title:"☕ Au café",desc:"At the café — ordering, A1",text:"Bonjour ! Je voudrais un café et un croissant, s'il vous plaît. Le serveur est très gentil. Le café est chaud et délicieux. Combien ça coûte ? Ça coûte cinq dollars. Merci beaucoup, bonne journée !"},
+ {title:"👨‍👩‍👧 Ma famille",desc:"My family — Brampton life, A1–A2",text:"J'habite à Brampton, au Canada. Ma famille est petite mais très heureuse. Mon père travaille dans un bureau et ma mère est professeure. Nous aimons manger ensemble le dimanche. Le soir, nous regardons un film ou nous jouons à des jeux."},
+ {title:"🌳 Le week-end",desc:"The weekend — weather and park, A2",text:"Samedi, il fait beau et le soleil brille. Nous allons au parc avec les enfants. Les enfants jouent et courent partout. Après, nous mangeons une salade et des fruits. C'est un week-end parfait !"},
+ {title:"🚆 Mon voyage à Toronto",desc:"My trip to Toronto — future plans, A2",text:"Demain, je vais à Toronto en train. Je veux visiter la tour CN et le lac Ontario. Je vais prendre beaucoup de photos. Le soir, je vais manger dans un petit restaurant. J'aime voyager et découvrir de nouveaux endroits."}
+];
+function readDetectLang(text){
+  var words=trFold(text).split(/[^a-z']+/).filter(Boolean);
+  var frSet={je:1,tu:1,il:1,elle:1,nous:1,vous:1,ils:1,elles:1,le:1,la:1,les:1,un:1,une:1,des:1,de:1,du:1,au:1,aux:1,est:1,sont:1,et:1,dans:1,sur:1,avec:1,pour:1,pas:1,qui:1,que:1,merci:1,bonjour:1,aujourd:1,mon:1,ma:1,mes:1,ce:1,cette:1,mais:1,tres:1,bien:1,je2:1};
+  var enSet={the:1,a:1,an:1,and:1,is:1,are:1,i:1,you:1,he:1,she:1,we:1,they:1,to:1,of:1,in:1,on:1,for:1,with:1,not:1,my:1,your:1,this:1,that:1,thank:1,please:1,hello:1,morning:1,day:1,go:1,going:1,want:1,like:1};
+  var fr=0,en=0;
+  words.forEach(function(w){ if(frSet[w]) fr++; if(enSet[w]) en++; });
+  if(/[àâéèêëîïôöùûüçœ]/.test(String(text||"").toLowerCase())) fr+=3;
+  if(fr===0&&en===0) return "fr";
+  return fr>=en?"fr":"en";
+}
+function readSplit(text){
+  var out=[];
+  String(text||"").split(/\n+/).forEach(function(para){
+    var parts=para.replace(/\s+/g," ").trim().match(/[^.!?…]+[.!?…]+["»”']?|[^.!?…]+$/g)||[];
+    parts.forEach(function(p){ p=p.trim(); if(p) out.push(p); });
+  });
+  return out;
+}
+function readStop(){
+  readState.token++; readState.playing=false; readState.paused=false; readState.idx=-1;
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  document.querySelectorAll(".sent.on").forEach(function(el){ el.classList.remove("on"); });
+  var st=document.getElementById("readStatus");
+  if(st&&readState.sentences.length) st.textContent=readStatusText();
+  var pp=document.getElementById("readPlay");
+  if(pp) pp.textContent="▶ Play";
+}
+function readLang(){ return readState.lang==="auto"?readState.detected:readState.lang; }
+function readStatusText(){
+  var n=readState.sentences.length;
+  if(!n) return "Paste some French or English above, or pick a sample paragraph.";
+  var langName=readLang()==="fr"?"Français":"English";
+  var auto=readState.lang==="auto"?" (auto-detected)":"";
+  if(readState.playing&&readState.idx>=0)
+    return (readState.paused?"⏸ Paused":"🔊 Reading")+" — sentence "+(readState.idx+1)+" of "+n+" · "+langName+auto;
+  return n+" sentence"+(n===1?"":"s")+" · "+langName+auto+" · tap ▶ Play, or tap any sentence to start there.";
+}
+function renderRead(){
+  readStop();
+  app.innerHTML='<section class="block"><h2>🔊 Read It Loud</h2>'
+  +'<p class="lede">Paste French or English and hear it read aloud, sentence by sentence. The language is detected automatically, the sentence being read is highlighted, and French sentences carry their English pronunciation underneath — tap any sentence to start from there.</p>'
+  +'<div class="panel">'
+  +'<label for="readInput" style="font-weight:800;display:block;margin-bottom:6px">Your text</label>'
+  +'<textarea class="tr-input" id="readInput" rows="6" placeholder="Collez du français ici… ou paste English here. Par exemple : Bonjour, je m\'appelle Jayaraj et j\'habite à Brampton." aria-label="Text to read aloud"></textarea>'
+  +'<div class="langchips" role="group" aria-label="Language">'
+  +'<button type="button" data-readlang="auto">✨ Auto-detect</button>'
+  +'<button type="button" data-readlang="fr">🇫🇷 Français</button>'
+  +'<button type="button" data-readlang="en">🇨🇦 English</button></div>'
+  +'<div class="read-controls">'
+  +'<button type="button" class="btn" id="readPlay">▶ Play</button>'
+  +'<button type="button" class="btn ghost" id="readPause">⏸ Pause</button>'
+  +'<button type="button" class="btn ghost" id="readStopBtn">⏹ Stop</button>'
+  +'<button type="button" class="btn ghost" id="readRepeat">🔁 Repeat sentence</button>'
+  +'<button type="button" class="btn ghost" id="readLoop" aria-pressed="false">↻ Repeat all</button>'
+  +'</div>'
+  +'<div class="read-settings"><div><label for="readVoice">Voice</label><select id="readVoice" aria-label="Voice"></select></div>'
+  +'<div><label for="readRate">Speed · <span id="readRateVal"></span></label>'
+  +'<input type="range" id="readRate" min="0.5" max="1.5" step="0.05" aria-label="Reading speed"></div></div>'
+  +'<p class="read-status" id="readStatus" aria-live="polite"></p>'
+  +'<div class="sent-list" id="readSentences" data-no-pron="1"></div>'
+  +'<h3>📖 Sample paragraphs (A1–A2)</h3>'
+  +'<div class="sample-grid" data-no-pron="1">'
+  +READ_SAMPLES.map(function(s,i){ return '<button type="button" data-readsample="'+i+'"><b>'+esc(s.title)+'</b><span>'+esc(s.desc)+'</span></button>'; }).join("")
+  +'</div>'
+  +'<div class="row" style="margin-top:14px"><button type="button" class="btn ghost small" id="readToTranslate">🌐 Translate EN→FR</button></div>'
+  +'</div></section>';
+  var input=document.getElementById("readInput");
+  if(readPrefill){ input.value=readPrefill; readPrefill=""; }
+  else if(!input.value) input.value=READ_SAMPLES[0].text;
+  var rate=document.getElementById("readRate"); rate.value=readState.rate;
+  function rateLabel(){ document.getElementById("readRateVal").textContent=
+    Number(readState.rate).toFixed(2).replace(/0$/,"")+"×"+(readState.rate<0.8?" (slow)":readState.rate>1.15?" (fast)":""); }
+  rateLabel();
+  function drawLangChips(){ document.querySelectorAll("[data-readlang]").forEach(function(b){
+    var on=b.getAttribute("data-readlang")===readState.lang;
+    b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false"); }); }
+  function drawVoices(){
+    var sel=document.getElementById("readVoice"); if(!sel) return;
+    var lang=readLang(), vs=window.speechSynthesis?(speechSynthesis.getVoices()||[]):[];
+    var matching=vs.filter(function(v){ return v.lang&&v.lang.toLowerCase().replace("_","-").indexOf(lang)===0; });
+    var best=pickVoice(lang,"");
+    sel.innerHTML='<option value="">Auto — best '+(lang==="fr"?"French":"English")+' voice'+(best?" ("+esc(best.name)+")":"")+'</option>'
+      +matching.map(function(v){ return '<option value="'+esc(v.voiceURI)+'"'+(v.voiceURI===readState.voiceURI?" selected":"")+'>'+esc(v.name)+" ("+esc(v.lang)+")</option>"; }).join("");
+    if(!matching.length&&vs.length)
+      sel.innerHTML+='<option value="" disabled>No '+(lang==="fr"?"French":"English")+' voice on this device — browser default will be used</option>';
+    if(!vs.length) sel.innerHTML='<option value="">Loading voices…</option>';
+  }
+  function drawSentences(){
+    readState.detected=readDetectLang(input.value);
+    readState.sentences=readSplit(input.value);
+    var wrap=document.getElementById("readSentences"), lang=readLang();
+    wrap.innerHTML=readState.sentences.map(function(s,i){
+      var pron=lang==="fr"&&typeof pronFor==="function"?pronFor(s):"";
+      return '<button type="button" class="sent'+(i===readState.idx&&readState.playing?" on":"")+'" data-readsent="'+i+'" aria-label="Read from sentence '+(i+1)+'">'
+      +'<span class="stext"><span class="snum">'+(i+1)+'.</span>'+esc(s)+'</span>'
+      +(pron?'<span class="spron">('+esc(pron)+')</span>':'')+'</button>';
+    }).join("");
+    wrap.querySelectorAll("[data-readsent]").forEach(function(b){
+      b.onclick=function(){ playFrom(parseInt(b.getAttribute("data-readsent"),10)); }; });
+    document.getElementById("readStatus").textContent=readStatusText();
+    drawLangChips(); drawVoices();
+  }
+  function highlight(){
+    document.querySelectorAll("#readSentences .sent").forEach(function(el,i){
+      el.classList.toggle("on",i===readState.idx&&readState.playing); });
+    var cur=document.querySelector("#readSentences .sent.on");
+    if(cur) cur.scrollIntoView({block:"nearest",behavior:"smooth"});
+    document.getElementById("readStatus").textContent=readStatusText();
+    document.getElementById("readPlay").textContent=readState.paused?"▶ Resume":"▶ Play";
+    document.getElementById("readPause").textContent=readState.paused?"▶ Resume":"⏸ Pause";
+  }
+  function speakAt(i){
+    if(!window.speechSynthesis){ document.getElementById("readStatus").textContent="Speech is not available in this browser."; return; }
+    if(i>=readState.sentences.length){
+      if(readState.loop&&readState.sentences.length){ speakAt(0); return; }
+      readState.playing=false; readState.paused=false; readState.idx=-1; highlight(); return;
+    }
+    var token=++readState.token;
+    readState.idx=i; readState.playing=true; readState.paused=false;
+    var lang=readLang(), u=new SpeechSynthesisUtterance(readState.sentences[i]);
+    u.rate=Number(readState.rate)||0.9; u.pitch=1;
+    var v=pickVoice(lang,readState.voiceURI);
+    if(v){ u.voice=v; u.lang=v.lang; } else u.lang=lang==="fr"?"fr-CA":"en-CA";
+    u.onend=function(){ if(token===readState.token&&readState.playing) speakAt(i+1); };
+    u.onerror=function(e){ if(token!==readState.token) return;
+      if(e&&(e.error==="canceled"||e.error==="interrupted")) return;
+      if(readState.playing) speakAt(i+1); };
+    speechSynthesis.cancel();
+    if(speechSynthesis.paused) speechSynthesis.resume();
+    highlight();
+    speechSynthesis.speak(u);
+  }
+  function playFrom(i){ if(!readState.sentences.length) drawSentences();
+    if(!readState.sentences.length) return; touch(); speakAt(Math.max(0,i)); }
+  document.getElementById("readPlay").onclick=function(){
+    if(readState.playing&&readState.paused){ readState.paused=false;
+      try{ speechSynthesis.resume(); }catch(e){} highlight(); return; }
+    if(readState.playing) return;
+    playFrom(readState.idx>=0?readState.idx:0); };
+  document.getElementById("readPause").onclick=function(){
+    if(!readState.playing){ playFrom(0); return; }
+    if(readState.paused){ readState.paused=false; try{ speechSynthesis.resume(); }catch(e){} }
+    else { readState.paused=true; try{ speechSynthesis.pause(); }catch(e){} }
+    highlight(); };
+  document.getElementById("readStopBtn").onclick=function(){ readStop(); highlight(); };
+  document.getElementById("readRepeat").onclick=function(){
+    playFrom(readState.idx>=0?readState.idx:0); };
+  var loopBtn=document.getElementById("readLoop");
+  loopBtn.setAttribute("aria-pressed",readState.loop?"true":"false");
+  loopBtn.onclick=function(){ readState.loop=!readState.loop;
+    loopBtn.setAttribute("aria-pressed",readState.loop?"true":"false"); readSaveSettings(); };
+  document.querySelectorAll("[data-readlang]").forEach(function(b){
+    b.onclick=function(){ readState.lang=b.getAttribute("data-readlang");
+      readState.voiceURI=""; readSaveSettings(); readStop(); drawSentences(); }; });
+  document.getElementById("readVoice").onchange=function(e){
+    readState.voiceURI=e.target.value; readSaveSettings(); };
+  rate.addEventListener("input",function(){ readState.rate=Number(rate.value);
+    rateLabel(); readSaveSettings(); });
+  var debounce=null;
+  input.addEventListener("input",function(){ clearTimeout(debounce);
+    debounce=setTimeout(function(){ readStop(); drawSentences(); },350); });
+  document.querySelectorAll("[data-readsample]").forEach(function(b){
+    b.onclick=function(){ var s=READ_SAMPLES[parseInt(b.getAttribute("data-readsample"),10)];
+      input.value=s.text; readState.lang="auto"; readSaveSettings();
+      readStop(); drawSentences(); window.scrollTo(0,0); }; });
+  document.getElementById("readToTranslate").onclick=function(){ setView("translate"); };
+  if(window.speechSynthesis) speechSynthesis.addEventListener("voiceschanged",drawVoices);
+  drawSentences();
+}
 
 renderHome();
 annotatePronunciation(document.body);
