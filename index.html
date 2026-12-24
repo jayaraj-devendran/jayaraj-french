@@ -171,6 +171,12 @@ nav.tabs button.planpill{border:2px solid var(--accent);font-weight:800}
 .grammar-answers{background:var(--surface2);border-radius:14px;padding:6px 16px 12px;margin-top:10px}
 .grammar-checktick{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;min-width:40px;padding:3px 7px;margin-right:8px}
 .grammar-progressrow{display:flex;gap:14px;align-items:center;margin-top:12px}
+.grammar-xlinks{border:1px solid var(--accent);background:var(--surface2);border-radius:14px;padding:14px 16px;margin:16px 0 4px}
+.grammar-xlinks>strong{display:block;margin-bottom:6px}
+.grammar-xlink-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.grammar-xlink-row>span{font-weight:800;flex:0 0 auto}
+.grammar-xlink{flex:1 1 240px;min-height:44px;text-align:left;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:9px 13px;line-height:1.35;font-weight:600}
+.grammar-xlink:hover{border-color:var(--accent)}
 .grammar-progressrow .progress{flex:1}
 .varsity-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
 .varsity-links a{display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-weight:700;text-decoration:none;color:var(--text)}
@@ -1394,13 +1400,95 @@ function grammarHeading(h){
   if(/practice|self-test/i.test(h)) return "🎯 Mini practice";
   return grammarMd(h);
 }
+// 🔗 Cross-links from each Grammar topic to the matching topics in
+// ⭐ Important Notes (by displayed Topic order, 1–26) and
+// 🎓 Varsity Tutors (by topic id, French 1 + French 2). Every
+// Important Notes topic and every Varsity Tutors topic is linked
+// from at least one Grammar topic; Grammar Topic 24 (indefinites)
+// has no matching topic in either section, and Topic 41 (exam
+// checklist) links to both sections as a whole.
+var GRAMMAR_XLINKS={
+ 1:{i:[1],v:[]},
+ 2:{i:[4],v:["vt-f1-t30","vt-f1-t06","vt-f1-t08","vt-f1-t09","vt-f1-t10"]},
+ 3:{i:[],v:["vt-f1-t17","vt-f1-t18","vt-f1-t20"]},
+ 4:{i:[],v:["vt-f1-t16"]},
+ 5:{i:[14,12],v:["vt-f1-t19"]},
+ 6:{i:[5],v:["vt-f1-t26","vt-f2-t40"]},
+ 7:{i:[6],v:["vt-f1-t05"]},
+ 8:{i:[],v:["vt-f1-t03"]},
+ 9:{i:[15],v:["vt-f1-t01","vt-f1-t02","vt-f1-t04"]},
+ 10:{i:[7],v:["vt-f1-t23","vt-f1-t24","vt-f1-t21"]},
+ 11:{i:[8],v:["vt-f1-t21","vt-f2-t08"]},
+ 12:{i:[4],v:["vt-f1-t22","vt-f1-t07"]},
+ 13:{i:[9],v:["vt-f1-t29"]},
+ 14:{i:[16,17,26],v:["vt-f1-t11"]},
+ 15:{i:[10],v:["vt-f1-t31","vt-f1-t34"]},
+ 16:{i:[2],v:["vt-f1-t32","vt-f1-t33","vt-f1-t35","vt-f2-t36","vt-f2-t38"]},
+ 17:{i:[11,3],v:["vt-f2-t34"]},
+ 18:{i:[23],v:["vt-f1-t27","vt-f2-t31"]},
+ 19:{i:[18],v:["vt-f2-t32"]},
+ 20:{i:[18],v:["vt-f1-t28","vt-f2-t33"]},
+ 21:{i:[],v:["vt-f2-t35"]},
+ 22:{i:[26],v:["vt-f1-t09"]},
+ 23:{i:[],v:["vt-f2-t39"]},
+ 24:{i:[],v:[]},
+ 25:{i:[],v:["vt-f2-t01","vt-f2-t02","vt-f2-t03","vt-f2-t04","vt-f2-t05"]},
+ 26:{i:[20],v:["vt-f1-t36","vt-f2-t06"]},
+ 27:{i:[20],v:["vt-f2-t06"]},
+ 28:{i:[19,20],v:[]},
+ 29:{i:[5,13],v:["vt-f1-t26","vt-f2-t40"]},
+ 30:{i:[],v:["vt-f1-t37","vt-f1-t38","vt-f1-t39","vt-f2-t37"]},
+ 31:{i:[21,24],v:["vt-f1-t11","vt-f1-t12","vt-f1-t13","vt-f1-t14","vt-f1-t15","vt-f2-t07"]},
+ 32:{i:[21],v:["vt-f1-t14"]},
+ 33:{i:[13],v:["vt-f2-t05"]},
+ 34:{i:[23],v:["vt-f2-t10","vt-f2-t16","vt-f2-t17","vt-f2-t20","vt-f2-t21","vt-f2-t22","vt-f2-t24"]},
+ 35:{i:[22],v:["vt-f2-t16","vt-f2-t18","vt-f2-t20","vt-f2-t21","vt-f2-t23","vt-f2-t24"]},
+ 36:{i:[],v:["vt-f2-t11","vt-f2-t12","vt-f2-t13","vt-f2-t14","vt-f2-t15"]},
+ 37:{i:[22,23],v:["vt-f2-t19","vt-f2-t25","vt-f2-t26","vt-f2-t27","vt-f2-t28","vt-f2-t29","vt-f2-t30"]},
+ 38:{i:[],v:["vt-f1-t40","vt-f2-t09"]},
+ 39:{i:[25],v:["vt-f1-t25","vt-f1-t11"]},
+ 40:{i:[],v:["vt-f2-t36","vt-f2-t38"]},
+ 41:{i:[],v:[],all:true}
+};
+function grammarXlinkCount(num){
+  var x=GRAMMAR_XLINKS[num];
+  return x ? x.i.length+x.v.length+(x.all?2:0) : 0;
+}
+function grammarXlinksHTML(num){
+  var x=GRAMMAR_XLINKS[num];
+  if(!x||(!x.i.length&&!x.v.length&&!x.all)) return "";
+  var html='<div class="grammar-xlinks" aria-label="Related topics in Important Notes and Varsity Tutors"><strong>🔗 Also study this topic in:</strong>';
+  if(x.all){
+    html+='<div class="grammar-xlink-row"><span>⭐ Important Notes</span>'
+    +'<button type="button" class="grammar-xlink" data-grammar-xlink-section="important">All 26 topics, A1 → A2 →</button></div>'
+    +'<div class="grammar-xlink-row"><span>🎓 Varsity Tutors</span>'
+    +'<button type="button" class="grammar-xlink" data-grammar-xlink-section="varsity">All 80 topics, French 1 + French 2 →</button></div>';
+  }
+  if(x.i.length){
+    html+='<div class="grammar-xlink-row"><span>⭐ Important Notes</span>'
+    +x.i.map(function(order){
+      var t=IMPORTANT_TOPICS.filter(function(y){ return y.order===order; })[0];
+      if(!t) return "";
+      return '<button type="button" class="grammar-xlink" data-grammar-xlink-important="'+t.num+'" aria-label="Open Important Notes Topic '+t.order+': '+esc(grammarPlain(t.title))+'"><strong>Topic '+t.order+'.</strong> '+importantMd(t.title)+' <span class="levelpill">'+t.level+'</span> →</button>';
+    }).join("")+"</div>";
+  }
+  if(x.v.length){
+    html+='<div class="grammar-xlink-row"><span>🎓 Varsity Tutors</span>'
+    +x.v.map(function(id){
+      var t=varsityTopic(id);
+      if(!t) return "";
+      return '<button type="button" class="grammar-xlink" data-grammar-xlink-varsity="'+t.id+'" aria-label="Open Varsity Tutors '+t.level+' Topic '+t.num+': '+esc(grammarPlain(t.title))+'"><strong>'+t.level+' · Topic '+t.num+'.</strong> '+importantMd(t.title)+' →</button>';
+    }).join("")+"</div>";
+  }
+  return html+"</div>";
+}
 function renderGrammar(){
   var doneCount=GRAMMAR_TOPICS.filter(function(t){ return grammarIsDone(t.num); }).length;
   var pct=Math.round(doneCount/GRAMMAR_TOPICS.length*100);
   var levels=["All","A1","A1–A2","A2"];
   var html='<section class="block" id="grammar-a1a2" aria-label="Grammar A1 to A2 complete guide">'
   +'<h2>📐 Grammar A1–A2 <span class="lede" style="font-size:1.05rem">— every grammar topic from all your notes, in level order</span></h2>'
-  +'<p class="lede">Compiled from all your notes — the Day notes and the Jr 2 class notes — checked against each other so nothing is repeated, then ordered from A1 foundations to A2: <strong>40 grammar topics + the final exam checklist</strong>. Each topic has an overview, step-by-step rules, tables, examples with English pronunciation (tap 🔊 to hear them), common mistakes, and a mini practice — try it before you peek at the answers. Anything standard for A1–A2 that was missing from the notes is labelled <em>added to complete A1–A2</em>. English pronunciation only, no Telugu.</p>'
+  +'<p class="lede">Compiled from all your notes — the Day notes and the Jr 2 class notes — checked against each other so nothing is repeated, then ordered from A1 foundations to A2: <strong>40 grammar topics + the final exam checklist</strong>. Each topic has an overview, step-by-step rules, tables, examples with English pronunciation (tap 🔊 to hear them), common mistakes, and a mini practice — try it before you peek at the answers. Anything standard for A1–A2 that was missing from the notes is labelled <em>added to complete A1–A2</em>. English pronunciation only, no Telugu. Where a matching topic exists, each topic also carries 🔗 links to the same topic in ⭐ Important Notes and 🎓 Varsity Tutors — open a topic and tap a link to jump straight to it there.</p>'
   +'<div class="panel grammar-index"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🗂️ Grammar index — A1 → A2</h3><span class="lede" style="margin:0">40 topics + exam checklist · 6 parts</span></div>'
   +'<div class="grammar-progressrow"><div class="progress" id="grammarProgress" role="progressbar" aria-label="Grammar A1-A2 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'
   +'<strong id="grammarDoneCount">'+doneCount+'/'+GRAMMAR_TOPICS.length+' done ('+pct+'%)</strong></div>'
@@ -1431,9 +1519,10 @@ function renderGrammar(){
       return '<article class="grammar-topic" id="grammar-topic-'+t.num+'" data-grammar-topic="'+t.num+'">'
       +'<div class="grammar-topic-head"><button type="button" class="grammar-toggle" data-grammar-toggle="'+t.num+'" aria-expanded="'+open+'">'
       +'<span class="gtitle"><span data-grammar-arrow>'+(open?"▾":"▸")+"</span> "+t.num+". "+grammarMd(t.title)+"</span>"
-      +'<span class="gmeta"><span class="levelpill">'+t.level+"</span><span>"+esc(t.sections.map(function(s){return grammarPlain(s.heading);}).join(" · "))+"</span></span></button>"
+      +'<span class="gmeta"><span class="levelpill">'+t.level+"</span>"+(grammarXlinkCount(t.num)?"<span>🔗 "+grammarXlinkCount(t.num)+" linked "+(grammarXlinkCount(t.num)===1?"topic":"topics")+"</span>":"")+"<span>"+esc(t.sections.map(function(s){return grammarPlain(s.heading);}).join(" · "))+"</span></span></button>"
       +'<button type="button" class="grammar-studied'+(done?" done":"")+'" data-grammar-studied="'+t.num+'" aria-pressed="'+done+'" aria-label="'+(done?"Untick":"Tick as studied")+': Topic '+t.num+" "+esc(grammarPlain(t.title))+'">'+(done?"✅ Studied":"⬜ Mark studied")+"</button></div>"
       +'<div class="grammar-body'+(open?"":" hidden")+'" data-grammar-body="'+t.num+'">'
+      +grammarXlinksHTML(t.num)
       +t.sections.map(function(s){
           return "<h4>"+grammarHeading(s.heading)+"</h4>"+grammarBlocks(s.blocks,/examples/i.test(s.heading),t.num);
         }).join("")
@@ -1541,6 +1630,32 @@ function renderGrammar(){
   });
   document.querySelectorAll("[data-grammar-jump]").forEach(function(b){
     b.onclick=function(){ jumpTo(Number(b.getAttribute("data-grammar-jump"))); };
+  });
+  function xlinkScroll(id){
+    requestAnimationFrame(function(){
+      var target=document.getElementById(id);
+      if(!target) return;
+      var nav=document.getElementById("tabs");
+      var y=target.getBoundingClientRect().top+window.scrollY-(nav?nav.offsetHeight:0)-14;
+      window.scrollTo({top:Math.max(0,y),behavior:"auto"});
+    });
+  }
+  document.querySelectorAll("[data-grammar-xlink-important]").forEach(function(b){
+    b.onclick=function(){
+      var num=Number(b.getAttribute("data-grammar-xlink-important"));
+      importantOpen=num; importantLevel="All"; importantQ="";
+      setView("important"); xlinkScroll("important-topic-"+num);
+    };
+  });
+  document.querySelectorAll("[data-grammar-xlink-varsity]").forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute("data-grammar-xlink-varsity");
+      varsityOpen=id; varsityLevel="All"; varsityQ="";
+      setView("varsity"); xlinkScroll("varsity-topic-"+id);
+    };
+  });
+  document.querySelectorAll("[data-grammar-xlink-section]").forEach(function(b){
+    b.onclick=function(){ setView(b.getAttribute("data-grammar-xlink-section")); };
   });
   document.querySelectorAll("[data-grammar-toggle]").forEach(function(b){
     b.onclick=function(){
