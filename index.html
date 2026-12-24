@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Jayaraj French — a detailed A1–A2 French course for Brampton, Canada. 28 lessons with grammar, 468 lesson cards plus 300 themed vocabulary words in 25 themes, A2 class notes, a complete Grammar A1–A2 guide (40 topics + exam checklist), ⭐ Important Notes (26 topics from Facebook French topics, ordered A1 → A2), 🎓 Varsity Tutors Language Systems notes (80 topics: French 1 Topics 1–40 + French 2 Topics 1–40, each with Lesson and Slides links), speaking jam, grammar revision and workbook with English pronunciation, quizzes, pronunciation lab, Translate English to French, Read It Loud, wall charts and flashcards PDFs.">
+<meta name="description" content="Jayaraj French — a detailed A1–A2 French course for Brampton, Canada. 28 lessons with grammar, 468 lesson cards plus 300 themed vocabulary words in 25 themes, A2 class notes, a complete Grammar A1–A2 guide (40 topics + exam checklist), ⭐ Important Notes (26 topics from Facebook French topics, ordered A1 → A2), 🎓 Varsity Tutors Language Systems notes (80 topics: French 1 Topics 1–40 + French 2 Topics 1–40, each with Lesson and Slides links), speaking jam, grammar revision and workbook with English pronunciation, quizzes, pronunciation lab, Translate English to French, Read It Loud, wall charts and flashcards PDFs, plus Playlist Day Notes (27 Day-wise PDFs + index).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='33' height='100' fill='%232c56ad'/%3E%3Crect x='33' width='34' height='100' fill='%23f7f3e8'/%3E%3Crect x='67' width='33' height='100' fill='%23c93a3a'/%3E%3C/svg%3E">
 <title>Jayaraj French — A1–A2 French for Brampton, Canada</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -326,6 +326,24 @@ textarea.tr-input:focus{outline:3px solid color-mix(in srgb,var(--accent) 55%,tr
 .sample-grid span{color:var(--dim);font-size:.92rem}
 @media(max-width:720px){.read-settings{grid-template-columns:1fr}.tr-out{font-size:1.45rem}.read-controls .btn{flex:1 1 auto}}
 @media print{.tr-examples,.hist-list,.read-controls,.read-settings,.langchips,.sample-grid,.wordchips{display:none!important}}
+
+/* Playlist Day Notes (PDFs & Printables) */
+.daynotes{margin:36px 0 20px}
+.daynotes-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.daynotes-head>div{flex:1;min-width:min(100%,320px)}
+.daynotes-head h3{font-size:clamp(1.45rem,3.5vw,1.9rem);margin:0 0 4px}
+.daynotes-missing{margin-bottom:16px}
+.daynote-index{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-bottom:16px;border-color:var(--accent)}
+.daynote-index h4{font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;margin:0 0 4px}
+.daynotes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.daynote-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.daynote-card:hover{border-color:var(--accent)}
+.daynote-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.daynote-day{font-family:"Playfair Display",Georgia,serif;font-size:1.45rem;font-weight:800;color:var(--accent);line-height:1}
+.daynote-card h4{margin:0;font-size:1.05rem;line-height:1.4;flex:1;overflow-wrap:break-word}
+.daynote-actions{margin-top:2px}
+.daynote-actions .btn{flex:1 1 120px}
+@media(max-width:720px){.daynotes-grid{grid-template-columns:1fr}.daynote-index{grid-template-columns:1fr}.daynote-actions .btn{flex:1 1 130px}}
 </style>
 </head>
 <body>
@@ -3651,6 +3669,87 @@ function renderLab(){
     var v=document.getElementById("sayIn").value.trim(); if(v){ say(v); touch(); } };
 }
 
+var DAY_NOTES_INDEX={file:"00-Index-Playlist-Day-Notes.pdf",title:"Playlist Day Notes — Index"};
+var DAY_NOTES=[{"day": "02b", "title": "Day 02b — Offering a Gift: Indirect Object Pronouns (COI) and *leur / leurs*", "file": "Day-02b-Day-02b-Offering-a-Gift-Indirect-Object-Pronouns-COI-and-leur-leurs.pdf"}, {"day": "04", "title": "Day 04 — Imperative Revision, Demonstrative Adjectives and Comparatives of Quality", "file": "Day-04-Day-04-Imperative-Revision-Demonstrative-Adjectives-and-Comparatives-of-Quality.pdf"}, {"day": "05", "title": "Day 05 — Comparatives of Quantity, Agreeing/Disagreeing, *ça*, and Shopping in the Sales (Lesson 14)", "file": "Day-05-Day-05-Comparatives-of-Quantity-Agreeing-Disagreeing-a-and-Shopping-in-the-Sales-Lesson-14.pdf"}, {"day": "06", "title": "Day 06 — Shopping in the Sales, Paris Vocabulary, Pronominal Verbs and *tout*", "file": "Day-06-Day-06-Shopping-in-the-Sales-Paris-Vocabulary-Pronominal-Verbs-and-tout.pdf"}, {"day": "07", "title": "Day 07 — Discovering Paris by Bus (Lesson 15) and Introducing the Futur Simple (Lesson 16)", "file": "Day-07-Day-07-Discovering-Paris-by-Bus-Lesson-15-and-Introducing-the-Futur-Simple-Lesson-16.pdf"}, {"day": "08", "title": "Day 08 — Futur Simple Practice and Introducing the Superlative", "file": "Day-08-Day-08-Futur-Simple-Practice-and-Introducing-the-Superlative.pdf"}, {"day": "09", "title": "Day 09 — Superlatives, the First Condition with *si*, and the Lesson 16 Game Show", "file": "Day-09-Day-09-Superlatives-the-First-Condition-with-si-and-the-Lesson-16-Game-Show.pdf"}, {"day": "12", "title": "Day 12 — Workbook Lessons 15–16: Imperative Pronouns, *si* + Future, and Superlatives", "file": "Day-12-Day-12-Workbook-Lessons-15-16-Imperative-Pronouns-si-Future-and-Superlatives.pdf"}, {"day": "13", "title": "Day 13 — Lesson 18 Begins: *Quand il est midi à Paris*, Present Progressive and Recent Past", "file": "Day-13-Day-13-Lesson-18-Begins-Quand-il-est-midi-Paris-Present-Progressive-and-Recent-Past.pdf"}, {"day": "14", "title": "Day 14 — Lesson 18 Completed: *On*, *Ne…Plus*, Comparatives and the Phone Dialogues", "file": "Day-14-Day-14-Lesson-18-Completed-On-Ne-Plus-Comparatives-and-the-Phone-Dialogues.pdf"}, {"day": "15", "title": "Day 15 — Workbook Lessons 17–18: Weather, Comparisons, Agendas and Negation Practice", "file": "Day-15-Day-15-Workbook-Lessons-17-18-Weather-Comparisons-Agendas-and-Negation-Practice.pdf"}, {"day": "16", "title": "Day 16 — Demonstratives, Negation Type 3 (personne / rien) & Start of Revision", "file": "Day-16-Day-16-Demonstratives-Negation-Type-3-personne-rien-Start-of-Revision.pdf"}, {"day": "17", "title": "Day 17 — Civilisation (Festivals, Sales, Paris Ambassadors, TV) & Revision: COI, Demonstratives, Negation, tout", "file": "Day-17-Day-17-Civilisation-Festivals-Sales-Paris-Ambassadors-TV-Revision-COI-Demonstratives-Negat.pdf"}, {"day": "18", "title": "Day 18 — Revision: Futures, Recent Past, Progressive, si Condition, Impersonal Forms & Climate of France", "file": "Day-18-Day-18-Revision-Futures-Recent-Past-Progressive-si-Condition-Impersonal-Forms-Climate-of-F.pdf"}, {"day": "19", "title": "Day 19 — Revision: Comparatives, Superlatives, Negation & Mock Paper", "file": "Day-19-Day-19-Revision-Comparatives-Superlatives-Negation-Mock-Paper.pdf"}, {"day": "20", "title": "Day 20 — Lesson 19: Going to Live in Paris, Conditional Present & chaque / chacun", "file": "Day-20-Day-20-Lesson-19-Going-to-Live-in-Paris-Conditional-Present-chaque-chacun.pdf"}, {"day": "21", "title": "Day 21 — Tout / Chacun, An vs Année, and \"Vous allez vivre à Paris ?\" (Lessons 19–20)", "file": "Day-21-Day-21-Tout-Chacun-An-vs-Ann-e-and-Vous-allez-vivre-Paris-Lessons-19-20.pdf"}, {"day": "22", "title": "Day 22 — Meilleur / Mieux, Très / Trop, and the Future of French (Lesson 20)", "file": "Day-22-Day-22-Meilleur-Mieux-Tr-s-Trop-and-the-Future-of-French-Lesson-20.pdf"}, {"day": "26", "title": "Day 26 — Introduction to the Passé Composé", "file": "Day-26-Day-26-Introduction-to-the-Pass-Compos.pdf"}, {"day": "27", "title": "Day 27 — Passé Composé in Full: Pronominal Verbs, Irregular Participles, Negation and Questions", "file": "Day-27-Day-27-Pass-Compos-in-Full-Pronominal-Verbs-Irregular-Participles-Negation-and-Questions.pdf"}, {"day": "28", "title": "Day 28 — Job Interview, Adverb Placement, and Imparfait vs Passé Composé", "file": "Day-28-Day-28-Job-Interview-Adverb-Placement-and-Imparfait-vs-Pass-Compos.pdf"}, {"day": "29", "title": "Day 29 — Lesson 23: Negation Revision & Adjective Placement; Workbook Lesson 19", "file": "Day-29-Day-29-Lesson-23-Negation-Revision-Adjective-Placement-Workbook-Lesson-19.pdf"}, {"day": "30", "title": "Day 30 — Workbook Lessons 20–21: Cause & Goal, Adverbs, Adjectives and Childhood Memories", "file": "Day-30-Day-30-Workbook-Lessons-20-21-Cause-Goal-Adverbs-Adjectives-and-Childhood-Memories.pdf"}, {"day": "31", "title": "Day 31 — Imparfait vs. Passé Composé Practice, Listening Test 1 & Workbook Lessons 21–22", "file": "Day-31-Day-31-Imparfait-vs-Pass-Compos-Practice-Listening-Test-1-Workbook-Lessons-21-22.pdf"}, {"day": "32", "title": "Day 32 — Lesson 24: Au voleur ! (Imparfait vs. Passé Composé)", "file": "Day-32-Day-32-Lesson-24-Au-voleur-Imparfait-vs-Pass-Compos.pdf"}, {"day": "33", "title": "Day 33 — Civilisation: Province, Francophonie, Pets, First Job & the Antilles; Workbook Lessons 23–24", "file": "Day-33-Day-33-Civilisation-Province-Francophonie-Pets-First-Job-the-Antilles-Workbook-Lessons-23-.pdf"}, {"day": "34", "title": "Day 34 — Study Notes", "file": "Day-34-Day-34-Study-Notes.pdf"}];
+function dayNoteTopic(t){ return String(t||"").replace(/^Day\s+\S+\s+—\s+/,"").replace(/\*/g,""); }
+function dayNoteCard(d){
+  return '<article class="daynote-card"><div class="daynote-top"><span class="daynote-day">Day '+esc(d.day)+'</span><span class="pill">PDF</span></div>'
+  +'<h4>'+esc(dayNoteTopic(d.title))+'</h4>'
+  +'<div class="row daynote-actions"><a class="btn small" data-daypdf="'+esc(d.file)+'" href="pdfs/day-notes/'+esc(d.file)+'" target="_blank" rel="noopener">📖 Open PDF</a>'
+  +'<a class="btn ghost small" data-daypdf="'+esc(d.file)+'" href="pdfs/day-notes/'+esc(d.file)+'" download>⬇️ Download</a></div></article>';
+}
+function dayNotesHTML(){
+  var idx=DAY_NOTES_INDEX;
+  return '<section class="daynotes" aria-labelledby="dayNotesTitle">'
+  +'<div class="daynotes-head"><div><h3 id="dayNotesTitle">📅 Playlist Day Notes</h3>'
+  +'<p class="lede" style="margin:0">Day-wise PDF notes from the RK Mutt Level 2 playlist — one PDF per Day, with its topic. Open to read, or download to print.</p></div>'
+  +'<span class="pill" id="dayNotesCount" aria-live="polite"></span></div>'
+  +'<div class="callout daynotes-missing"><strong>Missing Days 1, 3 and 11:</strong> no transcript was available for those Days, so there is no Day PDF for them yet. The 27 Day PDFs below, plus the index, are the Days available.</div>'
+  +'<div class="panel daynote-index"><div class="pdficon">PDF<br>Index</div><div>'
+  +'<h4>'+esc(idx.title)+'</h4><p class="lede" style="margin:0 0 10px">Every available Day and its topic in one index PDF — start here to find the Day you want.</p>'
+  +'<div class="row"><a class="btn" data-daypdf="'+esc(idx.file)+'" href="pdfs/day-notes/'+esc(idx.file)+'" target="_blank" rel="noopener">📖 Open index PDF</a>'
+  +'<a class="btn ghost" data-daypdf="'+esc(idx.file)+'" href="pdfs/day-notes/'+esc(idx.file)+'" download>⬇️ Download</a></div></div></div>'
+  +'<div class="searchrow"><input type="search" id="dayNotesSearch" placeholder="Search Day or topic — e.g. Day 26, passé composé, workbook…" aria-label="Search Playlist Day Notes by Day or topic"></div>'
+  +'<div class="chips" id="dayNotesFilters" role="group" aria-label="Filter Day notes by Day range">'
+  +'<button type="button" class="on" data-dayfilter="all">All Days</button>'
+  +'<button type="button" data-dayfilter="2-9">Days 2–9</button>'
+  +'<button type="button" data-dayfilter="12-19">Days 12–19</button>'
+  +'<button type="button" data-dayfilter="20-22">Days 20–22</button>'
+  +'<button type="button" data-dayfilter="26-34">Days 26–34</button></div>'
+  +'<div class="daynotes-grid" id="dayNotesGrid"></div>'
+  +'<p class="lede hidden" id="dayNotesEmpty">No Day notes match — try a Day number, or a topic word like “future” or “workbook”.</p>'
+  +'</section>';
+}
+var dayPdfAssets={}, dayPdfProbed={};
+function applyDayPdfAssets(){
+  document.querySelectorAll("[data-daypdf]").forEach(function(a){
+    var f=a.getAttribute("data-daypdf");
+    if(dayPdfAssets[f]) a.href="assets/day-notes/"+f;
+  });
+}
+function bindDayNotes(){
+  var grid=document.getElementById("dayNotesGrid");
+  if(!grid) return;
+  var search=document.getElementById("dayNotesSearch");
+  var count=document.getElementById("dayNotesCount");
+  var empty=document.getElementById("dayNotesEmpty");
+  var filter="all";
+  function norm(x){ return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+  function inRange(day){
+    if(filter==="all") return true;
+    var n=parseInt(day,10), parts=filter.split("-");
+    return n>=parseInt(parts[0],10) && n<=parseInt(parts[1],10);
+  }
+  function draw(){
+    var q=norm(search.value.trim());
+    var list=DAY_NOTES.filter(function(d){
+      if(!inRange(d.day)) return false;
+      if(!q) return true;
+      return norm("day "+d.day+" "+d.day+" "+d.title).indexOf(q)>-1;
+    });
+    grid.innerHTML=list.map(dayNoteCard).join("");
+    grid.classList.toggle("hidden",list.length===0);
+    empty.classList.toggle("hidden",list.length>0);
+    count.textContent=list.length+" of "+DAY_NOTES.length+" Day PDFs";
+    applyDayPdfAssets();
+  }
+  search.addEventListener("input",draw);
+  document.querySelectorAll("#dayNotesFilters [data-dayfilter]").forEach(function(b){
+    b.onclick=function(){
+      filter=b.getAttribute("data-dayfilter");
+      document.querySelectorAll("#dayNotesFilters [data-dayfilter]").forEach(function(x){ x.classList.toggle("on",x===b); });
+      draw();
+    };
+  });
+  draw();
+  DAY_NOTES.concat([DAY_NOTES_INDEX]).forEach(function(d){
+    if(dayPdfProbed[d.file]) return;
+    dayPdfProbed[d.file]=true;
+    fetch("assets/day-notes/"+d.file,{method:"HEAD"}).then(function(r){
+      if(r.ok){ dayPdfAssets[d.file]=true; applyDayPdfAssets(); }
+    }).catch(function(){});
+  });
+}
 var PDFS=[
  {file:"French_Wall_Charts_A4_English_Pronunciation_Clean.pdf",title:"French Wall Charts — A4",meta:"45 pages · English pronunciation added",desc:"Your full wall-chart set: grammar tables, verb patterns, vocabulary themes and the sound key at the foot of every page. Print A4 and pin up the page you are studying this week."},
  {file:"French_Flashcards_4_per_A4_English_Pronunciation.pdf",title:"French Flashcards — 4 per A4",meta:"8 pages · 32 cards · cut along the dashed lines",desc:"Pocket cards with French, English meaning and English pronunciation. Print, cut, and carry a set — café phrases one week, weather the next."}
@@ -3664,6 +3763,7 @@ function renderPdfs(){
     +'<div class="row"><a class="btn" data-pdf="'+esc(p.file)+'" href="assets/'+esc(p.file)+'" target="_blank" rel="noopener">📖 Open PDF</a>'
     +'<a class="btn ghost" data-pdf="'+esc(p.file)+'" href="assets/'+esc(p.file)+'" download>⬇️ Download</a></div></div></div>';
   }).join("")
+  +dayNotesHTML()
   +'<div class="callout" style="margin-bottom:16px"><h3 style="margin-top:0">🖨️ Print-friendly study sheets</h3>'
   +'<p>Course map, vocabulary themes, the La Révision grammar cheat sheet, Speaking Jam topics and Workbook sets — laid out cleanly for printing.</p>'
   +'<button type="button" class="btn" id="goPrint">Open print-friendly view</button></div>'
@@ -3671,9 +3771,11 @@ function renderPdfs(){
   +'<p>This page is one self-contained <code>index.html</code> — no server, progress saves in the browser. For <strong>jayaraj-devendran.github.io/jayaraj-french/</strong>, commit to the <code>jayaraj-french</code> repo:</p>'
   +'<ul class="tight"><li><code>index.html</code> — this file</li>'
   +'<li><code>pdfs/French_Wall_Charts_A4_English_Pronunciation_Clean.pdf</code></li>'
-  +'<li><code>pdfs/French_Flashcards_4_per_A4_English_Pronunciation.pdf</code></li></ul>'
+  +'<li><code>pdfs/French_Flashcards_4_per_A4_English_Pronunciation.pdf</code></li>'
+  +'<li><code>pdfs/day-notes/</code> — Playlist Day Notes: 27 Day PDFs + <code>00-Index-Playlist-Day-Notes.pdf</code></li></ul>'
   +'<p>The PDF buttons above automatically use the <code>pdfs/</code> folder when the files are not beside the page under <code>assets/</code>, so the same file works in both places. Then in the repo: <strong>Settings → Pages → Deploy from branch → main / (root)</strong>.</p></div></section>';
   document.getElementById("goPrint").onclick=function(){ setView("print"); };
+  bindDayNotes();
   // If assets/ copy is absent (GitHub Pages layout), fall back to pdfs/
   PDFS.forEach(function(p){
     fetch("assets/"+p.file,{method:"HEAD"}).then(function(r){
