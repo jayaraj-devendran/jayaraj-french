@@ -186,8 +186,9 @@ nav.tabs button.planpill{border:2px solid var(--accent);font-weight:800}
 .grammar-xlinks>strong{display:block;margin-bottom:6px}
 .grammar-xlink-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .grammar-xlink-row>span{font-weight:800;flex:0 0 auto}
-.grammar-xlink{flex:1 1 240px;min-height:44px;text-align:left;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:9px 13px;line-height:1.35;font-weight:600}
+.grammar-xlink{display:block;flex:1 1 240px;min-height:44px;text-align:left;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:9px 13px;line-height:1.35;font-weight:600;text-decoration:none;cursor:pointer}
 .grammar-xlink:hover{border-color:var(--accent)}
+.grammar-xlink:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
 .grammar-progressrow .progress{flex:1}
 .varsity-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
 .varsity-links a{display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-weight:700;text-decoration:none;color:var(--text)}
@@ -1472,16 +1473,16 @@ function grammarXlinksHTML(num){
   var html='<div class="grammar-xlinks" aria-label="Related topics in Important Notes and Varsity Tutors"><strong>🔗 Also study this topic in:</strong>';
   if(x.all){
     html+='<div class="grammar-xlink-row"><span>⭐ Important Notes</span>'
-    +'<button type="button" class="grammar-xlink" data-grammar-xlink-section="important">All 26 topics, A1 → A2 →</button></div>'
+    +'<a class="grammar-xlink" href="#important" data-grammar-xlink-section="important" title="Open ⭐ Important Notes — right-click to open in a new tab">All 26 topics, A1 → A2 →</a></div>'
     +'<div class="grammar-xlink-row"><span>🎓 Varsity Tutors</span>'
-    +'<button type="button" class="grammar-xlink" data-grammar-xlink-section="varsity">All 80 topics, French 1 + French 2 →</button></div>';
+    +'<a class="grammar-xlink" href="#varsity" data-grammar-xlink-section="varsity" title="Open 🎓 Varsity Tutors — right-click to open in a new tab">All 80 topics, French 1 + French 2 →</a></div>';
   }
   if(x.i.length){
     html+='<div class="grammar-xlink-row"><span>⭐ Important Notes</span>'
     +x.i.map(function(order){
       var t=IMPORTANT_TOPICS.filter(function(y){ return y.order===order; })[0];
       if(!t) return "";
-      return '<button type="button" class="grammar-xlink" data-grammar-xlink-important="'+t.num+'" aria-label="Open Important Notes Topic '+t.order+': '+esc(grammarPlain(t.title))+'"><strong>Topic '+t.order+'.</strong> '+importantMd(t.title)+' <span class="levelpill">'+t.level+'</span> →</button>';
+      return '<a class="grammar-xlink" href="#important/topic-'+t.order+'" data-grammar-xlink-important="'+t.num+'" title="Open Important Notes Topic '+t.order+' — right-click to open in a new tab" aria-label="Open Important Notes Topic '+t.order+': '+esc(grammarPlain(t.title))+'"><strong>Topic '+t.order+'.</strong> '+importantMd(t.title)+' <span class="levelpill">'+t.level+'</span> →</a>';
     }).join("")+"</div>";
   }
   if(x.v.length){
@@ -1489,18 +1490,80 @@ function grammarXlinksHTML(num){
     +x.v.map(function(id){
       var t=varsityTopic(id);
       if(!t) return "";
-      return '<button type="button" class="grammar-xlink" data-grammar-xlink-varsity="'+t.id+'" aria-label="Open Varsity Tutors '+t.level+' Topic '+t.num+': '+esc(grammarPlain(t.title))+'"><strong>'+t.level+' · Topic '+t.num+'.</strong> '+importantMd(t.title)+' →</button>';
+      return '<a class="grammar-xlink" href="#varsity/'+t.id+'" data-grammar-xlink-varsity="'+t.id+'" title="Open Varsity Tutors '+t.level+' Topic '+t.num+' — right-click to open in a new tab" aria-label="Open Varsity Tutors '+t.level+' Topic '+t.num+': '+esc(grammarPlain(t.title))+'"><strong>'+t.level+' · Topic '+t.num+'.</strong> '+importantMd(t.title)+' →</a>';
     }).join("")+"</div>";
   }
   return html+"</div>";
 }
+// Deep links for the cross-links above, so right-click → Open in new
+// tab, Ctrl/Cmd-click, middle-click and Copy link all work:
+//   #important            ⭐ Important Notes section
+//   #important/topic-1    ⭐ Important Notes Topic 1 (displayed number)
+//   #varsity              🎓 Varsity Tutors section
+//   #varsity/vt-f1-t01    🎓 Varsity Tutors French 1 Topic 1
+// A plain left click is routed here in-page; modified clicks are left
+// to the browser, and the new tab lands on the same topic via the
+// load / hashchange handling below.
+function grammarDeepLinkTarget(hash){
+  var h=(hash||"").replace(/^#/,""), m;
+  try{ h=decodeURIComponent(h); }catch(e){}
+  if(h==="important"||h==="varsity") return {section:h};
+  if((m=h.match(/^important\/topic-(\d+)$/))){
+    var order=Number(m[1]);
+    var t=IMPORTANT_TOPICS.filter(function(y){ return y.order===order; })[0];
+    if(t) return {section:"important",importantNum:t.num,elementId:"important-topic-"+t.num};
+    return {section:"important"};
+  }
+  if((m=h.match(/^varsity\/(vt-f[12]-t\d{2})$/))){
+    if(varsityTopic(m[1])) return {section:"varsity",varsityId:m[1],elementId:"varsity-topic-"+m[1]};
+    return {section:"varsity"};
+  }
+  return null;
+}
+function grammarDeepLinkScroll(id){
+  function go(){
+    var target=document.getElementById(id);
+    if(!target) return;
+    var nav=document.getElementById("tabs");
+    var y=target.getBoundingClientRect().top+window.scrollY-(nav?nav.offsetHeight:0)-14;
+    window.scrollTo({top:Math.max(0,y),behavior:"auto"});
+  }
+  requestAnimationFrame(go);
+  // Pronunciation notes are added just after render and can shift the
+  // topic down a little; settle on it once more.
+  setTimeout(go,180);
+}
+function applyGrammarDeepLink(){
+  var target=grammarDeepLinkTarget(window.location.hash);
+  if(!target) return false;
+  if(target.section==="important"){
+    importantLevel="All"; importantQ="";
+    if(target.importantNum!=null) importantOpen=target.importantNum;
+    setView("important");
+  }else{
+    varsityLevel="All"; varsityQ="";
+    if(target.varsityId) varsityOpen=target.varsityId;
+    setView("varsity");
+  }
+  if(target.elementId) grammarDeepLinkScroll(target.elementId);
+  return true;
+}
+function grammarXlinkClick(e,href){
+  // Right-click, Ctrl/Cmd/Shift/Alt-click and middle-click belong to
+  // the browser (new tab / window / copy link) — do not intercept.
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  e.preventDefault();
+  if(window.location.hash===href) applyGrammarDeepLink();
+  else window.location.hash=href; // hashchange below opens the topic
+}
+window.addEventListener("hashchange",function(){ applyGrammarDeepLink(); });
 function renderGrammar(){
   var doneCount=GRAMMAR_TOPICS.filter(function(t){ return grammarIsDone(t.num); }).length;
   var pct=Math.round(doneCount/GRAMMAR_TOPICS.length*100);
   var levels=["All","A1","A1–A2","A2"];
   var html='<section class="block" id="grammar-a1a2" aria-label="Grammar A1 to A2 complete guide">'
   +'<h2>📐 Grammar A1–A2 <span class="lede" style="font-size:1.05rem">— every grammar topic from all your notes, in level order</span></h2>'
-  +'<p class="lede">Compiled from all your notes — the Day notes and the Jr 2 class notes — checked against each other so nothing is repeated, then ordered from A1 foundations to A2: <strong>40 grammar topics + the final exam checklist</strong>. Each topic has an overview, step-by-step rules, tables, examples with English pronunciation (tap 🔊 to hear them), common mistakes, and a mini practice — try it before you peek at the answers. Anything standard for A1–A2 that was missing from the notes is labelled <em>added to complete A1–A2</em>. English pronunciation only, no Telugu. Where a matching topic exists, each topic also carries 🔗 links to the same topic in ⭐ Important Notes and 🎓 Varsity Tutors — open a topic and tap a link to jump straight to it there.</p>'
+  +'<p class="lede">Compiled from all your notes — the Day notes and the Jr 2 class notes — checked against each other so nothing is repeated, then ordered from A1 foundations to A2: <strong>40 grammar topics + the final exam checklist</strong>. Each topic has an overview, step-by-step rules, tables, examples with English pronunciation (tap 🔊 to hear them), common mistakes, and a mini practice — try it before you peek at the answers. Anything standard for A1–A2 that was missing from the notes is labelled <em>added to complete A1–A2</em>. English pronunciation only, no Telugu. Where a matching topic exists, each topic also carries 🔗 links to the same topic in ⭐ Important Notes and 🎓 Varsity Tutors — open a topic and tap a link to jump straight to it there, or right-click (long-press on a phone) a link to open it in a new tab.</p>'
   +'<div class="panel grammar-index"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🗂️ Grammar index — A1 → A2</h3><span class="lede" style="margin:0">40 topics + exam checklist · 6 parts</span></div>'
   +'<div class="grammar-progressrow"><div class="progress" id="grammarProgress" role="progressbar" aria-label="Grammar A1-A2 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'
   +'<strong id="grammarDoneCount">'+doneCount+'/'+GRAMMAR_TOPICS.length+' done ('+pct+'%)</strong></div>'
@@ -1643,31 +1706,8 @@ function renderGrammar(){
   document.querySelectorAll("[data-grammar-jump]").forEach(function(b){
     b.onclick=function(){ jumpTo(Number(b.getAttribute("data-grammar-jump"))); };
   });
-  function xlinkScroll(id){
-    requestAnimationFrame(function(){
-      var target=document.getElementById(id);
-      if(!target) return;
-      var nav=document.getElementById("tabs");
-      var y=target.getBoundingClientRect().top+window.scrollY-(nav?nav.offsetHeight:0)-14;
-      window.scrollTo({top:Math.max(0,y),behavior:"auto"});
-    });
-  }
-  document.querySelectorAll("[data-grammar-xlink-important]").forEach(function(b){
-    b.onclick=function(){
-      var num=Number(b.getAttribute("data-grammar-xlink-important"));
-      importantOpen=num; importantLevel="All"; importantQ="";
-      setView("important"); xlinkScroll("important-topic-"+num);
-    };
-  });
-  document.querySelectorAll("[data-grammar-xlink-varsity]").forEach(function(b){
-    b.onclick=function(){
-      var id=b.getAttribute("data-grammar-xlink-varsity");
-      varsityOpen=id; varsityLevel="All"; varsityQ="";
-      setView("varsity"); xlinkScroll("varsity-topic-"+id);
-    };
-  });
-  document.querySelectorAll("[data-grammar-xlink-section]").forEach(function(b){
-    b.onclick=function(){ setView(b.getAttribute("data-grammar-xlink-section")); };
+  document.querySelectorAll("[data-grammar-xlink-important],[data-grammar-xlink-varsity],[data-grammar-xlink-section]").forEach(function(a){
+    a.onclick=function(e){ grammarXlinkClick(e,a.getAttribute("href")); };
   });
   document.querySelectorAll("[data-grammar-toggle]").forEach(function(b){
     b.onclick=function(){
@@ -8115,7 +8155,7 @@ function renderRead(){
   drawSentences();
 }
 
-renderHome();
+if(!applyGrammarDeepLink()) renderHome();
 annotatePronunciation(document.body);
 </script>
 
