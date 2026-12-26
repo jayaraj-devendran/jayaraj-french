@@ -387,7 +387,7 @@ textarea.tr-input:focus{outline:3px solid color-mix(in srgb,var(--accent) 55%,tr
 @media(max-width:720px){.daynotes-grid{grid-template-columns:1fr}.daynote-index{grid-template-columns:1fr}.daynote-actions .btn{flex:1 1 130px}}
 .plan-explain{margin-top:12px;min-width:0;overflow-wrap:break-word}.plan-explain h5{margin:16px 0 6px;font-size:1.02rem;color:var(--accent)}.plan-explain p{margin:6px 0}.plan-explain ol{margin:6px 0 12px;padding-left:1.5em}.plan-explain li{margin-bottom:7px}.plan-table-wrap{max-width:100%;overflow-x:auto;margin:8px 0 12px;-webkit-overflow-scrolling:touch}.plan-table-wrap table{min-width:0}.plan-explain th,.plan-explain td{overflow-wrap:anywhere}.plan-answers-head{color:var(--good)!important}
 
-/* 🏫 School Notes: Grammar / Vocabulary tabs */
+/* 🏫 School Notes - class06: Grammar / Vocabulary tabs */
 .school-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
 .school-tab{flex:1 1 220px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 16px;border:2px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);text-decoration:none;font-weight:900;font-size:1.12rem;text-align:center;box-sizing:border-box}
 .school-tab small{font-weight:700;color:var(--dim);font-size:.88rem}
@@ -442,7 +442,7 @@ details.school-source-unit>summary{cursor:pointer;font-weight:900;padding:10px 0
     <button data-view="read">🔊 Read It Loud</button>
     <button data-view="a2">📘 A2 Notes</button>
     <button data-view="grammar">📐 Grammar A1–A2</button>
-    <button data-view="school">🏫 School Notes</button>
+    <button data-view="school">🏫 School Notes - class06</button>
     <button data-view="important">⭐ Important Notes</button>
     <button data-view="varsity">🎓 Varsity Tutors</button>
     <button data-view="jam">🎙️ Speaking Jam</button>
@@ -477,7 +477,7 @@ details.school-source-unit>summary{cursor:pointer;font-weight:900;padding:10px 0
   <div class="more-backdrop" id="moreBackdrop"></div>
   <div class="more-panel" role="dialog" aria-modal="true" aria-label="All sections">
     <div class="more-head"><h2>All sections</h2><button type="button" class="btn ghost small" id="hideMenuBtnMore" data-no-pron="1" aria-pressed="false" aria-label="Hide menu">🙈 Hide menu</button><button type="button" class="btn ghost small" id="moreClose">✕ Close</button></div>
-    <div class="more-grid" id="moreGrid"><button type="button" data-mview="home">🏠 Home</button><button type="button" data-mview="plan">📅 34-Day Plan</button><button type="button" data-mview="lessons">📚 Lessons</button><button type="button" data-mview="vocab">📖 Vocabulary</button><button type="button" data-mview="translate">🌐 Translate EN→FR</button><button type="button" data-mview="read">🔊 Read It Loud</button><button type="button" data-mview="a2">📘 A2 Notes</button><button type="button" data-mview="grammar">📐 Grammar A1–A2</button><button type="button" data-mview="school">🏫 School Notes</button><button type="button" data-mview="important">⭐ Important Notes</button><button type="button" data-mview="varsity">🎓 Varsity Tutors</button><button type="button" data-mview="jam">🎙️ Speaking Jam</button><button type="button" data-mview="revision">🔁 La Révision</button><button type="button" data-mview="review">🏁 Review All</button><button type="button" data-mview="workbook">📓 Workbook</button><button type="button" data-mview="lab">🔊 Pronunciation Lab</button><button type="button" data-mview="numbers">🔢 Numbers</button><button type="button" data-mview="pdfs">🖨️ PDFs</button><button type="button" data-mview="progress">📈 Progress</button><button type="button" data-mview="about">ℹ️ About</button></div>
+    <div class="more-grid" id="moreGrid"><button type="button" data-mview="home">🏠 Home</button><button type="button" data-mview="plan">📅 34-Day Plan</button><button type="button" data-mview="lessons">📚 Lessons</button><button type="button" data-mview="vocab">📖 Vocabulary</button><button type="button" data-mview="translate">🌐 Translate EN→FR</button><button type="button" data-mview="read">🔊 Read It Loud</button><button type="button" data-mview="a2">📘 A2 Notes</button><button type="button" data-mview="grammar">📐 Grammar A1–A2</button><button type="button" data-mview="school">🏫 School Notes - class06</button><button type="button" data-mview="important">⭐ Important Notes</button><button type="button" data-mview="varsity">🎓 Varsity Tutors</button><button type="button" data-mview="jam">🎙️ Speaking Jam</button><button type="button" data-mview="revision">🔁 La Révision</button><button type="button" data-mview="review">🏁 Review All</button><button type="button" data-mview="workbook">📓 Workbook</button><button type="button" data-mview="lab">🔊 Pronunciation Lab</button><button type="button" data-mview="numbers">🔢 Numbers</button><button type="button" data-mview="pdfs">🖨️ PDFs</button><button type="button" data-mview="progress">📈 Progress</button><button type="button" data-mview="about">ℹ️ About</button></div>
     <div class="more-grid more-settings">
       <button type="button" data-setting="themeBtn">☀️ Light</button>
       <button type="button" data-setting="speedBtn">🐢 Slow voice</button>
@@ -1690,7 +1690,7 @@ function grammarXlinkCount(num){
   return x ? x.i.length+x.v.length+(x.all?2:0) : 0;
 }
 
-/* 🏫 School Notes — Mon Passeport 1 (Class 6) only, taken one book
+/* 🏫 School Notes - class06 — Mon Passeport 1 (Class 6) only, taken one book
    at a time: 21 Grammaire topics in book order, each with the book
    name and printed page in small text, plus the book's vocabulary
    grouped by unit. English pronunciation, no Telugu. The textbook
@@ -1702,7 +1702,7 @@ var schoolOpen=null;
 var schoolTab="grammar", schoolVocabOpen=null, schoolVocabQ="", schoolVocabFilter="all", schoolGrammarQ="", schoolGrammarFilter="all";
 function schoolNorm(t){ return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 /* Back-link target for a Grammar A1-A2 topic: the Mon Passeport 1
-   School Notes topic card(s) whose gt list names that topic. */
+   School Notes - class06 topic card(s) whose gt list names that topic. */
 function schoolTopicsForGrammar(num){
   return SCHOOL_MP1_GRAMMAR.filter(function(t){ return (t.gt||[]).indexOf(num)>=0; })
     .map(function(t){ return {slug:t.slug,title:t.title,page:t.page}; });
@@ -1737,18 +1737,18 @@ function schoolGrammarCard(t,idx){
 function renderSchool(){
   var totalGrammar=SCHOOL_MP1_GRAMMAR.length, totalVocab=0;
   SCHOOL_MP1_VOCAB.forEach(function(u){ totalVocab+=u.words.length; });
-  var html='<section class="block" id="school-notes" aria-label="School Notes: Mon Passeport 1">'
-  +'<h2>🏫 School Notes <span class="lede" style="font-size:1.05rem">— Mon Passeport 1 only</span></h2>'
+  var html='<section class="block" id="school-notes" aria-label="School Notes - class06: Mon Passeport 1">'
+  +'<h2>🏫 School Notes - class06 <span class="lede" style="font-size:1.05rem">— Mon Passeport 1 only</span></h2>'
   +'<p class="lede">Original notes from <strong>Mon Passeport 1 (Class 6)</strong> only — <strong>'+totalGrammar+' grammar topics</strong> in book order and <strong>'+totalVocab+' vocabulary words</strong> grouped by unit. The other school books will be added <strong>one at a time</strong>. The book name and page number are shown in small text on each topic and unit.</p>'
-  +'<nav class="school-tabs" aria-label="School Notes sections">'
-  +'<a class="school-tab'+(schoolTab==="grammar"?" on":"")+'" href="#school/grammar" data-school-tab="grammar" aria-current="'+(schoolTab==="grammar")+'" title="Open School Notes Grammar — right-click to open in a new tab">📐 Grammar<small>'+totalGrammar+' topics · in book order · rules in simple words</small></a>'
-  +'<a class="school-tab'+(schoolTab==="vocab"?" on":"")+'" href="#school/vocabulary" data-school-tab="vocab" aria-current="'+(schoolTab==="vocab")+'" title="Open School Notes Vocabulary — right-click to open in a new tab">🔤 Vocabulary<small>'+totalVocab+' words · '+SCHOOL_MP1_VOCAB.length+' units · search &amp; filter · tap 🔊 to listen</small></a>'
+  +'<nav class="school-tabs" aria-label="School Notes - class06 sections">'
+  +'<a class="school-tab'+(schoolTab==="grammar"?" on":"")+'" href="#school/grammar" data-school-tab="grammar" aria-current="'+(schoolTab==="grammar")+'" title="Open School Notes - class06 Grammar — right-click to open in a new tab">📐 Grammar<small>'+totalGrammar+' topics · in book order · rules in simple words</small></a>'
+  +'<a class="school-tab'+(schoolTab==="vocab"?" on":"")+'" href="#school/vocabulary" data-school-tab="vocab" aria-current="'+(schoolTab==="vocab")+'" title="Open School Notes - class06 Vocabulary — right-click to open in a new tab">🔤 Vocabulary<small>'+totalVocab+' words · '+SCHOOL_MP1_VOCAB.length+' units · search &amp; filter · tap 🔊 to listen</small></a>'
   +'</nav>';
 
   if(schoolTab==="grammar"){
     html+='<h3 style="margin-top:22px">📐 Grammar — '+totalGrammar+' topics, in book order</h3>'
     +'<p class="lede">Tap a topic to expand it. Each card explains the rule <strong>in simple words</strong>, shows the <strong>FORMAT</strong> and a table, then examples, a common mistake, practice with the answer hidden, and the exact 📐 Grammar A1–A2 topic link(s).</p>'
-    +'<div class="school-tools"><input type="search" id="school-grammar-search" placeholder="🔎 Search grammar — try: articles, être, tu or vous…" value="'+esc(schoolGrammarQ)+'" aria-label="Search School Notes grammar">'
+    +'<div class="school-tools"><input type="search" id="school-grammar-search" placeholder="🔎 Search grammar — try: articles, être, tu or vous…" value="'+esc(schoolGrammarQ)+'" aria-label="Search School Notes - class06 grammar">'
     +'<select id="school-grammar-topic" aria-label="Filter grammar by topic"><option value="all">All '+totalGrammar+' topics</option>'
     +SCHOOL_MP1_GRAMMAR.map(function(t){ return '<option value="'+t.slug+'"'+(schoolGrammarFilter===t.slug?" selected":"")+'>'+esc(t.title)+'</option>'; }).join("")
     +'</select><button type="button" class="btn ghost small" data-school-expand-all="grammar">Expand all</button><button type="button" class="btn ghost small" data-school-collapse-all="grammar">Collapse all</button>'
@@ -1760,7 +1760,7 @@ function renderSchool(){
   }else{
     html+='<h3 style="margin-top:22px">🔤 Vocabulary — '+totalVocab+' words by unit</h3>'
     +'<p class="lede">Every word with its <strong>English pronunciation</strong> and <strong>meaning</strong>, grouped by unit. Search in French or English (accents are optional), filter by unit, tap a unit to expand it, and tap 🔊 to hear each word.</p>'
-    +'<div class="school-tools"><input type="search" id="school-vocab-search" placeholder="🔎 Search '+totalVocab+' words — French, pronunciation or English…" value="'+esc(schoolVocabQ)+'" aria-label="Search School Notes vocabulary">'
+    +'<div class="school-tools"><input type="search" id="school-vocab-search" placeholder="🔎 Search '+totalVocab+' words — French, pronunciation or English…" value="'+esc(schoolVocabQ)+'" aria-label="Search School Notes - class06 vocabulary">'
     +'<select id="school-vocab-theme" aria-label="Filter vocabulary by unit"><option value="all">All '+SCHOOL_MP1_VOCAB.length+' units</option>'
     +SCHOOL_MP1_VOCAB.map(function(u){ return '<option value="'+u.slug+'"'+(schoolVocabFilter===u.slug?" selected":"")+'>'+esc(u.title)+' ('+u.words.length+')</option>'; }).join("")
     +'</select><button type="button" class="btn ghost small" data-school-expand-all="vocab">Expand all</button><button type="button" class="btn ghost small" data-school-collapse-all="vocab">Collapse all</button>'
@@ -1843,7 +1843,7 @@ function grammarXlinksHTML(num){
   var schoolLinks=(typeof schoolTopicsForGrammar==="function")?schoolTopicsForGrammar(num):[];
   if((!x||(!x.i.length&&!x.v.length&&!x.all))&&!schoolLinks.length) return "";
   if(!x) x={i:[],v:[]};
-  var html='<div class="grammar-xlinks" aria-label="Related topics in Important Notes, Varsity Tutors and School Notes"><strong>🔗 Also study this topic in:</strong>';
+  var html='<div class="grammar-xlinks" aria-label="Related topics in Important Notes, Varsity Tutors and School Notes - class06"><strong>🔗 Also study this topic in:</strong>';
   if(x.all){
     html+='<div class="grammar-xlink-row"><span>⭐ Important Notes</span>'
     +'<a class="grammar-xlink" href="#important" data-grammar-xlink-section="important" title="Open ⭐ Important Notes — right-click to open in a new tab">All 26 topics, A1 → A2 →</a></div>'
@@ -1867,8 +1867,8 @@ function grammarXlinksHTML(num){
     }).join("")+"</div>";
   }
   if(schoolLinks.length){
-    html+='<div class="grammar-xlink-row"><span>🏫 School Notes</span>'
-    +schoolLinks.map(function(sl){ return '<a class="grammar-xlink" href="#school/grammar/'+sl.slug+'" data-grammar-xlink-school="'+sl.slug+'" title="Open School Notes grammar topic '+esc(sl.title)+' — right-click to open in a new tab"><strong>'+esc(sl.title)+'.</strong> Mon Passeport 1 · p.'+sl.page+' →</a>'; }).join("")+"</div>";
+    html+='<div class="grammar-xlink-row"><span>🏫 School Notes - class06</span>'
+    +schoolLinks.map(function(sl){ return '<a class="grammar-xlink" href="#school/grammar/'+sl.slug+'" data-grammar-xlink-school="'+sl.slug+'" title="Open School Notes - class06 grammar topic '+esc(sl.title)+' — right-click to open in a new tab"><strong>'+esc(sl.title)+'.</strong> Mon Passeport 1 · p.'+sl.page+' →</a>'; }).join("")+"</div>";
   }
   return html+"</div>";
 }
@@ -1880,9 +1880,9 @@ function grammarXlinksHTML(num){
 //   #important/topic-1    ⭐ Important Notes Topic 1 (displayed number)
 //   #varsity              🎓 Varsity Tutors section
 //   #varsity/vt-f1-t01    🎓 Varsity Tutors French 1 Topic 1
-//   #school/grammar/<topic-slug>   🏫 School Notes (Mon Passeport 1) grammar topic card
-//   #school/vocabulary/unit-<n>    🏫 School Notes (Mon Passeport 1) vocabulary unit
-//   #school/<book-unit>    🏫 legacy unit link (opens School Notes; other books come one at a time)
+//   #school/grammar/<topic-slug>   🏫 School Notes - class06 (Mon Passeport 1) grammar topic card
+//   #school/vocabulary/unit-<n>    🏫 School Notes - class06 (Mon Passeport 1) vocabulary unit
+//   #school/<book-unit>    🏫 legacy unit link (opens School Notes - class06; other books come one at a time)
 //   #lesson/l1            📚 Lesson 1 (34-Day Plan Open Lesson links)
 //   #revision / #jam      La Révision / Speaking Jam (plan Day 18 / 24)
 //   #plan / #lessons      📅 34-Day Plan / all lessons
@@ -1975,7 +1975,7 @@ function renderGrammar(){
   var levels=["All","A1","A1–A2","A2"];
   var html='<section class="block" id="grammar-a1a2" aria-label="Grammar A1 to A2 complete guide">'
   +'<h2>📐 Grammar A1–A2 <span class="lede" style="font-size:1.05rem">— every grammar topic from all your notes, in level order</span></h2>'
-  +'<p class="lede">Compiled from all your notes — the Day notes and the Jr 2 class notes — checked against each other so nothing is repeated, then ordered from A1 foundations to A2: <strong>40 grammar topics + the final exam checklist</strong>. Each topic has an overview, step-by-step rules, tables, examples with English pronunciation (tap 🔊 to hear them), common mistakes, and a mini practice — try it before you peek at the answers. Anything standard for A1–A2 that was missing from the notes is labelled <em>added to complete A1–A2</em>. English pronunciation only, no Telugu. Where a matching topic exists, each topic also carries 🔗 links to the same topic in ⭐ Important Notes, 🎓 Varsity Tutors and 🏫 School Notes (Mon Passeport 1) — open a topic and tap a link to jump straight to it there, or right-click (long-press on a phone) a link to open it in a new tab.</p>'
+  +'<p class="lede">Compiled from all your notes — the Day notes and the Jr 2 class notes — checked against each other so nothing is repeated, then ordered from A1 foundations to A2: <strong>40 grammar topics + the final exam checklist</strong>. Each topic has an overview, step-by-step rules, tables, examples with English pronunciation (tap 🔊 to hear them), common mistakes, and a mini practice — try it before you peek at the answers. Anything standard for A1–A2 that was missing from the notes is labelled <em>added to complete A1–A2</em>. English pronunciation only, no Telugu. Where a matching topic exists, each topic also carries 🔗 links to the same topic in ⭐ Important Notes, 🎓 Varsity Tutors and 🏫 School Notes - class06 (Mon Passeport 1) — open a topic and tap a link to jump straight to it there, or right-click (long-press on a phone) a link to open it in a new tab.</p>'
   +'<div class="panel grammar-index"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🗂️ Grammar index — A1 → A2</h3><span class="lede" style="margin:0">40 topics + exam checklist · 6 parts</span></div>'
   +'<div class="grammar-progressrow"><div class="progress" id="grammarProgress" role="progressbar" aria-label="Grammar A1-A2 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'
   +'<strong id="grammarDoneCount">'+doneCount+'/'+GRAMMAR_TOPICS.length+' done ('+pct+'%)</strong></div>'
