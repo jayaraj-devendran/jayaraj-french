@@ -422,6 +422,7 @@ details.school-source-unit{border:1px solid var(--border);border-radius:14px;bac
 details.school-source-unit>summary{cursor:pointer;font-weight:900;padding:10px 0;overflow-wrap:break-word}
 .school-tablewrap td,.school-tablewrap th{overflow-wrap:anywhere}
 @media(max-width:640px){.school-tools select{flex:1 1 200px;min-width:0}.school-index a{flex:1 1 150px;text-align:center}}
+.exam-tablewrap{overflow-x:auto;margin:10px 0}.exam-table{min-width:0}.exam-table th{background:var(--surface2);white-space:nowrap}.exam-table td:first-child{text-align:center}.exam-table input[type=checkbox]{width:20px;height:20px;cursor:pointer}.exam-table a{white-space:nowrap;font-weight:800}@media(max-width:640px){.exam-table th,.exam-table td{padding:7px 6px;font-size:.86rem}}
 .school-level-head{margin:28px 0 4px;padding:14px 16px;border:2px solid var(--accent);border-radius:16px;background:var(--surface2);overflow-wrap:break-word}
 .school-level-head h3{margin:0 0 4px}
 .school-level-head p{margin:0;color:var(--dim);font-weight:700}
@@ -1143,29 +1144,38 @@ function renderB2DaysHTML(){
 
 
 /* ===== Exam Revision Sheet: compiled from 34-Day, Grammar, School, Important, Varsity ===== */
-function examCheck(id,label,href){
-  return '<li data-exam-item><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-exam-check="'+esc(id)+'" style="margin-top:4px"> <span>'+label+(href?' <a href="'+esc(href)+'">open →</a>':'')+'</span></label></li>';
+function examCheck(id,cols,href){
+  if(!Array.isArray(cols)) cols=[cols];
+  return '<tr data-exam-item><td><input type="checkbox" data-exam-check="'+esc(id)+'" aria-label="Mark done"></td>'
+    +cols.map(function(c){return '<td>'+c+'</td>';}).join('')
+    +'<td>'+(href?'<a href="'+esc(href)+'">open →</a>':'')+'</td></tr>';
+}
+function examTable(headers,rowsHtml){
+  return '<div class="exam-tablewrap"><table class="exam-table"><thead><tr>'
+    +headers.map(function(h){return '<th>'+h+'</th>';}).join('')
+    +'</tr></thead><tbody>'+rowsHtml+'</tbody></table></div>';
 }
 function renderExamSheet(){
   var planDays=Object.keys(PLAN_TOPICS).map(Number).sort(function(a,b){return a-b;});
   var planHtml=planDays.map(function(d){
-    return '<details><summary><strong>Day '+d+'</strong> — '+PLAN_TOPICS[d].length+' topics</summary><ul>'
-      +PLAN_TOPICS[d].map(function(t,i){return examCheck('plan-'+d+'-'+i,esc(t),'#plan');}).join('')+'</ul></details>';
+    return '<details><summary><strong>Day '+d+'</strong> — '+PLAN_TOPICS[d].length+' topics</summary>'
+      +examTable(['Done','Day','Topic','Open'],PLAN_TOPICS[d].map(function(t,i){return examCheck('plan-'+d+'-'+i,['<strong>Day '+d+'</strong>',esc(t)],'#plan');}).join(''))
+      +'</details>';
   }).join('');
-  var grammarHtml='<ul>'+GRAMMAR_TOPICS.slice().sort(function(a,b){return a.num-b.num;}).map(function(t){
-    return examCheck('grammar-'+t.num,'<strong>Topic '+t.num+'</strong> · '+esc(t.level||'')+' — '+esc(grammarPlain(t.title)),'#grammar/topic-'+t.num);
-  }).join('')+'</ul>';
-  var importantHtml='<ul>'+IMPORTANT_TOPICS.slice().sort(function(a,b){return a.order-b.order;}).map(function(t){
-    return examCheck('important-'+t.order,'<strong>Topic '+t.order+'</strong> · '+esc(t.level||'')+' — '+esc(grammarPlain(t.title)),'#important/topic-'+t.order);
-  }).join('')+'</ul>';
-  var varsityHtml='<ul>'+VARSITY_TOPICS.slice().sort(function(a,b){return a.order-b.order;}).map(function(t){
-    return examCheck('varsity-'+t.id,'<strong>'+esc(t.level)+' Topic '+t.num+'</strong> — '+esc(grammarPlain(t.title)),'#varsity/'+t.id);
-  }).join('')+'</ul>';
+  var grammarHtml=examTable(['Done','Topic','Level','Title','Open'],GRAMMAR_TOPICS.slice().sort(function(a,b){return a.num-b.num;}).map(function(t){
+    return examCheck('grammar-'+t.num,['<strong>Topic '+t.num+'</strong>',esc(t.level||''),esc(grammarPlain(t.title))],'#grammar/topic-'+t.num);
+  }).join(''));
+  var importantHtml=examTable(['Done','Topic','Level','Title','Open'],IMPORTANT_TOPICS.slice().sort(function(a,b){return a.order-b.order;}).map(function(t){
+    return examCheck('important-'+t.order,['<strong>Topic '+t.order+'</strong>',esc(t.level||''),esc(grammarPlain(t.title))],'#important/topic-'+t.order);
+  }).join(''));
+  var varsityHtml=examTable(['Done','Level / Topic','Title','Open'],VARSITY_TOPICS.slice().sort(function(a,b){return a.order-b.order;}).map(function(t){
+    return examCheck('varsity-'+t.id,['<strong>'+esc(t.level)+' Topic '+t.num+'</strong>',esc(grammarPlain(t.title))],'#varsity/'+t.id);
+  }).join(''));
   var schoolHtml=['A1','A2','Beyond A1–A2'].map(function(level){
     var rows=SCHOOL_ALL_GRAMMAR.filter(function(e){return e.level===level;});
-    return '<details><summary><strong>'+level+'</strong> — '+rows.length+' School Notes topics</summary><ul>'
-      +rows.map(function(e){return examCheck('school-'+e.slug,'Class '+e.cls+' · '+esc(e.book)+' · p.'+esc(e.t.page)+' — '+esc(grammarPlain(e.t.title)),'#school/grammar/'+e.slug);}).join('')
-      +'</ul></details>';
+    return '<details><summary><strong>'+level+'</strong> — '+rows.length+' School Notes topics</summary>'
+      +examTable(['Done','Class','Book · Page','Topic','Open'],rows.map(function(e){return examCheck('school-'+e.slug,['Class '+e.cls,esc(e.book)+' · p.'+esc(e.t.page),esc(grammarPlain(e.t.title))],'#school/grammar/'+e.slug);}).join(''))
+      +'</details>';
   }).join('');
 
   app.innerHTML='<section class="block"><h2>📋 Exam Revision Sheet — go through before the exam</h2>'
@@ -1216,25 +1226,25 @@ function renderExamSheet(){
   +'<tr><td>they</td><td>ils / elles (eel / el)</td><td>eux / elles (uh / el)</td><td>leur / leur / leurs</td></tr>'
   +'</tbody></table></div><p>Before a vowel sound, ma/ta/sa become mon/ton/son: mon amie (mohn ah-MEE) — my friend (female).</p>'
 
-  +'<h3>4) Adjectives, adverbs & connectors</h3><ul>'
-  +'<li>Adjective agrees: petit / petite / petits / petites. Most go after the noun; common short ones before: grand, petit, bon, mauvais, jeune, vieux, beau, nouveau, premier, dernier.</li>'
-  +'<li>Meaning changes with place: un grand homme = a great man; un homme grand = a tall man. Mon propre appartement = my own flat; un appartement propre = a clean flat.</li>'
-  +'<li>Adverb usually from feminine adjective + -ment: lente → lentement (slowly). Exceptions: bien, mal, vite, souvent, toujours, déjà, encore.</li>'
-  +'<li>Connectors for B2 answers: d’abord (first), ensuite (then), cependant (however), en revanche (on the other hand), par conséquent (therefore), en effet (indeed), par exemple (for example), en conclusion (in conclusion).</li>'
-  +'<li>Opinion frame: À mon avis… / Je pense que… / Il me semble que… / D’une part… d’autre part… / En résumé…</li></ul>'
-
-  +'<h3>5) Classic traps — check these first in writing</h3><ol>'
-  +'<li>Age, hunger, fear, need use avoir: j’ai faim, j’ai peur, j’ai besoin de.</li>'
-  +'<li>Country/city: en France, au Canada, aux États-Unis, à Toronto, à Paris.</li>'
-  +'<li>Transport: en voiture, en bus, en avion, but à pied, à vélo.</li>'
-  +'<li>Time: à 8 heures; depuis + present for still true: J’habite ici depuis 2020.</li>'
-  +'<li>De after negation/quantity; des only for plural some: pas de problèmes, beaucoup de problèmes.</li>'
-  +'<li>Verb + infinitive patterns: vouloir/pouvoir/devoir + infinitive; essayer de, décider de; commencer à, apprendre à, aider à.</li>'
-  +'<li>Agreement in passé composé with être and with a direct object before the verb: La lettre que j’ai écrite.</li>'
-  +'<li>Silent final letters: ils parlent sounds like il parle; liaison only where required: les enfants (lay zahn-FAHN).</li>'
-  +'<li>False friends: actuellement = currently, éventuellement = possibly, assister à = to attend, attendre = to wait for.</li>'
-  +'<li>Word order with pronouns in negation: Je ne le lui donne pas. In imperative affirmative: Donne-le-lui !</li></ol>'
-
+  +'<h3>4) Adjectives, adverbs & connectors</h3><div class="exam-tablewrap"><table class="exam-table"><thead><tr><th>Rule</th><th>Detail</th><th>Example / frame</th></tr></thead><tbody>'
+  +'<tr><td><strong>Adjective agreement</strong></td><td>Agrees with noun: petit / petite / petits / petites. Most adjectives go after the noun.</td><td>Before noun: grand, petit, bon, mauvais, jeune, vieux, beau, nouveau, premier, dernier.</td></tr>'
+  +'<tr><td><strong>Place changes meaning</strong></td><td>Same adjective, different meaning before vs after.</td><td>un grand homme = a great man · un homme grand = a tall man · mon propre appartement = my own flat · un appartement propre = a clean flat</td></tr>'
+  +'<tr><td><strong>Adverb</strong></td><td>Usually feminine adjective + -ment: lente → lentement (slowly).</td><td>Exceptions: bien, mal, vite, souvent, toujours, déjà, encore.</td></tr>'
+  +'<tr><td><strong>Connectors (B2)</strong></td><td>Use one connector per idea in speaking/writing.</td><td>d’abord (first) · ensuite (then) · cependant (however) · en revanche (on the other hand) · par conséquent (therefore) · en effet (indeed) · par exemple (for example) · en conclusion (in conclusion)</td></tr>'
+  +'<tr><td><strong>Opinion frame</strong></td><td>Open, balance both sides, close.</td><td>À mon avis… / Je pense que… / Il me semble que… / D’une part… d’autre part… / En résumé…</td></tr>'
+  +'</tbody></table></div>'
+  +'<h3>5) Classic traps — check these first in writing</h3><div class="exam-tablewrap"><table class="exam-table"><thead><tr><th>#</th><th>Trap</th><th>Correct rule</th><th>Example</th></tr></thead><tbody>'
+  +'<tr><td>1</td><td><strong>Age / feelings / need</strong></td><td>avoir, not être</td><td>j’ai faim · j’ai peur · j’ai besoin de</td></tr>'
+  +'<tr><td>2</td><td><strong>Country / city</strong></td><td>en + feminine country · au + masculine · aux + plural · à + city</td><td>en France · au Canada · aux États-Unis · à Toronto · à Paris</td></tr>'
+  +'<tr><td>3</td><td><strong>Transport</strong></td><td>en + enclosed vehicle · à + on foot/bike</td><td>en voiture · en bus · en avion · à pied · à vélo</td></tr>'
+  +'<tr><td>4</td><td><strong>Time / depuis</strong></td><td>à + clock time · depuis + present = still true</td><td>à 8 heures · J’habite ici depuis 2020.</td></tr>'
+  +'<tr><td>5</td><td><strong>De after negation/quantity</strong></td><td>pas de · beaucoup de (des only = plural some)</td><td>pas de problèmes · beaucoup de problèmes</td></tr>'
+  +'<tr><td>6</td><td><strong>Verb + infinitive</strong></td><td>vouloir/pouvoir/devoir + infinitive · essayer/décider de · commencer/apprendre/aider à</td><td>Je veux partir. J’essaie de comprendre. J’apprends à parler.</td></tr>'
+  +'<tr><td>7</td><td><strong>Agreement (passé composé)</strong></td><td>être verbs agree with subject · direct object before verb agrees</td><td>Elle est allée. La lettre que j’ai écrite.</td></tr>'
+  +'<tr><td>8</td><td><strong>Silent letters / liaison</strong></td><td>ils parlent sounds like il parle · liaison where required</td><td>les enfants (lay zahn-FAHN)</td></tr>'
+  +'<tr><td>9</td><td><strong>False friends</strong></td><td>check meaning, do not guess from English</td><td>actuellement = currently · éventuellement = possibly · assister à = to attend · attendre = to wait for</td></tr>'
+  +'<tr><td>10</td><td><strong>Pronoun word order</strong></td><td>negation wraps pronoun+verb · imperative affirmative hyphenated</td><td>Je ne le lui donne pas. Donne-le-lui !</td></tr>'
+  +'</tbody></table></div>'
   +'<h3>6) TEF / TCF speaking & writing frames</h3><div style="overflow-x:auto"><table><thead><tr><th>Task</th><th>Frame to memorise</th></tr></thead><tbody>'
   +'<tr><td>Speaking A — get information</td><td>Bonjour, je vous appelle au sujet de… Pourriez-vous me dire… ? Quel est le prix ? À quelle heure… ? Est-ce qu’il faut réserver ? Merci beaucoup, au revoir.</td></tr>'
   +'<tr><td>Speaking B — convince</td><td>Je comprends ton hésitation, mais… D’abord… Ensuite… En plus… Imagine… Alors, tu es d’accord ?</td></tr>'
@@ -1249,12 +1259,13 @@ function renderExamSheet(){
   +'<h3>9) 🏫 School Notes — Class 6 to 10 checklist — '+SCHOOL_ALL_GRAMMAR.length+' topics by level</h3>'+schoolHtml
   +'<h3>10) ⭐ Important Notes checklist — '+IMPORTANT_TOPICS.length+' topics</h3>'+importantHtml
   +'<h3>11) 🎓 Varsity Tutors checklist — '+VARSITY_TOPICS.length+' topics</h3>'+varsityHtml
-  +'<h3>12) Final self-test (cover the answers)</h3><ol>'
-  +'<li>Conjugate être, avoir, aller, venir, faire, dire for all 6 persons aloud.</li>'
-  +'<li>Say 5 sentences in passé composé, 5 in imparfait, 5 in futur simple about your life.</li>'
-  +'<li>Ask 10 questions with où, quand, pourquoi, comment, combien, quel.</li>'
-  +'<li>Give your opinion for 2 minutes using d’abord, cependant, par exemple, en conclusion.</li>'
-  +'<li>Write 120 words: a formal email asking for information, then check traps in section 5.</li></ol>'
+  +'<h3>12) Final self-test (cover the answers)</h3><div class="exam-tablewrap"><table class="exam-table"><thead><tr><th>#</th><th>Self-test task</th><th>Do this</th><th>Pass check</th></tr></thead><tbody>'
+  +'<tr><td>1</td><td><strong>Conjugate aloud</strong></td><td>être, avoir, aller, venir, faire, dire — all 6 persons</td><td>No hesitation, correct pronunciation</td></tr>'
+  +'<tr><td>2</td><td><strong>Past / future sentences</strong></td><td>5 passé composé · 5 imparfait · 5 futur simple about your life</td><td>Correct auxiliary + endings</td></tr>'
+  +'<tr><td>3</td><td><strong>Questions</strong></td><td>Ask 10 questions: où, quand, pourquoi, comment, combien, quel</td><td>Correct question form each time</td></tr>'
+  +'<tr><td>4</td><td><strong>Opinion talk (2 min)</strong></td><td>Use d’abord, cependant, par exemple, en conclusion</td><td>Speaks full 2 minutes without notes</td></tr>'
+  +'<tr><td>5</td><td><strong>Writing (120 words)</strong></td><td>Formal email asking for information, then check section 5 traps</td><td>No trap errors left</td></tr>'
+  +'</tbody></table></div>'
   +'<p><strong>Ready rule:</strong> if you can do the self-test without notes and every checklist item above is ticked or starred with a plan, stop studying new material and sleep.</p>'
   +'</section>';
 
