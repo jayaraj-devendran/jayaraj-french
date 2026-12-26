@@ -207,7 +207,10 @@ a.dayvideo:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .grammar-progressrow{display:flex;gap:14px;align-items:center;margin-top:12px}
 .grammar-xlinks{border:1px solid var(--accent);background:var(--surface2);border-radius:10px;padding:8px 10px;margin:10px 0 4px;font-size:.85rem;line-height:1.3}
 .grammar-xlinks>strong{display:block;margin-bottom:2px;font-size:.85rem}
-.grammar-xlinks summary{cursor:pointer;font-size:.85rem;font-weight:700;line-height:1.3;list-style-position:outside}
+.grammar-xlinks summary{cursor:pointer;font-size:.85rem;font-weight:700;line-height:1.3;list-style:none;display:flex;align-items:center;gap:6px}
+.grammar-xlinks summary::-webkit-details-marker{display:none}
+.grammar-xlinks-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:20px;height:20px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-size:.8rem;line-height:1;transition:transform .15s ease}
+.grammar-xlinks details[open]>summary .grammar-xlinks-icon{transform:rotate(90deg)}
 .grammar-xlinks summary small{font-weight:600;opacity:.75}
 .grammar-xlink-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px}
 .grammar-xlink-row>span{font-weight:700;font-size:.82rem;flex:0 0 auto}
@@ -1992,19 +1995,19 @@ function grammarXlinksHTML(num){
   var schoolLinks=(typeof schoolTopicsForGrammar==="function")?schoolTopicsForGrammar(num):[];
   if((!x||(!x.i.length&&!x.v.length&&!x.all))&&!schoolLinks.length) return "";
   if(!x) x={i:[],v:[]};
-  var html='<div class="grammar-xlinks" aria-label="Related topics in Important Notes, Varsity Tutors and School Notes"><details class="grammar-xlinks-details"><summary>🔗 Also study this topic in: <small>(tap to expand)</small></summary>';
+  var html='<div class="grammar-xlinks" data-no-pron aria-label="Related topics in Important Notes, Varsity Tutors and School Notes"><details class="grammar-xlinks-details"><summary><span class="grammar-xlinks-icon" aria-hidden="true">▸</span><span>🔗 Also study this topic in: <small>(tap to expand)</small></span></summary>';
   if(x.all){
     html+='<div class="grammar-xlink-row"><span>⭐ Important Notes</span>'
-    +'<a class="grammar-xlink" href="#important" data-grammar-xlink-section="important" title="Open ⭐ Important Notes — right-click to open in a new tab">All 26 topics, A1 → A2 →</a></div>'
+    +'<a class="grammar-xlink" href="#important" data-grammar-xlink-section="important" title="Open ⭐ Important Notes — right-click to open in a new tab">All 26 topics →</a></div>'
     +'<div class="grammar-xlink-row"><span>🎓 Varsity Tutors</span>'
-    +'<a class="grammar-xlink" href="#varsity" data-grammar-xlink-section="varsity" title="Open 🎓 Varsity Tutors — right-click to open in a new tab">All 80 topics, French 1 + French 2 →</a></div>';
+    +'<a class="grammar-xlink" href="#varsity" data-grammar-xlink-section="varsity" title="Open 🎓 Varsity Tutors — right-click to open in a new tab">All 80 topics →</a></div>';
   }
   if(x.i.length){
     html+='<div class="grammar-xlink-row"><span>⭐ Important Notes</span>'
     +x.i.map(function(order){
       var t=IMPORTANT_TOPICS.filter(function(y){ return y.order===order; })[0];
       if(!t) return "";
-      return '<a class="grammar-xlink" href="#important/topic-'+t.order+'" data-grammar-xlink-important="'+t.num+'" title="Open Important Notes Topic '+t.order+' — right-click to open in a new tab" aria-label="Open Important Notes Topic '+t.order+': '+esc(grammarPlain(t.title))+'"><strong>Topic '+t.order+'.</strong> '+importantMd(t.title)+' <span class="levelpill">'+t.level+'</span> →</a>';
+      return '<a class="grammar-xlink" href="#important/topic-'+t.order+'" data-grammar-xlink-important="'+t.num+'" title="Open Important Notes Topic '+t.order+': '+esc(grammarPlain(t.title))+' — right-click to open in a new tab" aria-label="Open Important Notes Topic '+t.order+': '+esc(grammarPlain(t.title))+'"><strong>Topic '+t.order+'</strong> · '+t.level+' →</a>';
     }).join("")+"</div>";
   }
   if(x.v.length){
@@ -2012,12 +2015,43 @@ function grammarXlinksHTML(num){
     +x.v.map(function(id){
       var t=varsityTopic(id);
       if(!t) return "";
-      return '<a class="grammar-xlink" href="#varsity/'+t.id+'" data-grammar-xlink-varsity="'+t.id+'" title="Open Varsity Tutors '+t.level+' Topic '+t.num+' — right-click to open in a new tab" aria-label="Open Varsity Tutors '+t.level+' Topic '+t.num+': '+esc(grammarPlain(t.title))+'"><strong>'+t.level+' · Topic '+t.num+'.</strong> '+importantMd(t.title)+' →</a>';
+      return '<a class="grammar-xlink" href="#varsity/'+t.id+'" data-grammar-xlink-varsity="'+t.id+'" title="Open Varsity Tutors '+t.level+' Topic '+t.num+': '+esc(grammarPlain(t.title))+' — right-click to open in a new tab" aria-label="Open Varsity Tutors '+t.level+' Topic '+t.num+': '+esc(grammarPlain(t.title))+'"><strong>'+t.level+' · Topic '+t.num+'</strong> →</a>';
     }).join("")+"</div>";
   }
   if(schoolLinks.length){
+    var bookCode={"Mon Passeport 1":"MP1","Mon Passeport 2":"MP2","Mon Passeport 3":"MP3","Entre Jeunes 9":"EJ9","Entre Jeunes 10":"EJ10"};
+    var slugWord={a:"à",etre:"être",ou:"où",ecrire:"écrire",prepositions:"prépositions",definis:"définis",indefinis:"indéfinis",contractes:"contractés",interrogatifs:"interrogatifs",pronominaux:"pronominaux",imperatif:"impératif",negation:"négation",relatif:"relatif",passe:"passé"};
+    schoolLinks.forEach(function(sl){
+      sl.short=(bookCode[sl.book]||sl.book)+' · p.'+sl.page;
+      sl.levelShort=(sl.level==="Beyond A1–A2")?"Beyond":sl.level;
+    });
+    var shortCounts={};
+    schoolLinks.forEach(function(sl){ var k=sl.short+' · '+sl.levelShort; shortCounts[k]=(shortCounts[k]||0)+1; });
+    schoolLinks.forEach(function(sl){
+      var base=sl.short+' · '+sl.levelShort;
+      if(shortCounts[base]>1){
+        var parts=sl.slug.replace(/^c\d+-/,"").split("-");
+        var group=schoolLinks.filter(function(o){ return (o.short+' · '+o.levelShort)===base; });
+        var key="";
+        for(var off=0;off<parts.length;off++){
+          var seen={};
+          group.forEach(function(o){
+            var op=o.slug.replace(/^c\d+-/,"").split("-");
+            seen[op[op.length-1-off]||""]=1;
+          });
+          if(Object.keys(seen).length===group.length){
+            var w=parts[parts.length-1-off];
+            key=slugWord[w]||w;
+            break;
+          }
+        }
+        if(!key) key=parts[parts.length-1];
+        sl.short=sl.short+' · '+key;
+      }
+      sl.short=sl.short+' · '+sl.levelShort;
+    });
     html+='<div class="grammar-xlink-row"><span>🏫 School Notes — Class 6 to 10</span>'
-    +schoolLinks.map(function(sl){ return '<a class="grammar-xlink" href="#school/grammar/'+sl.slug+'" data-grammar-xlink-school="'+sl.slug+'" title="Open 🏫 School Notes — Class 6 to 10 grammar topic '+esc(sl.title)+' — right-click to open in a new tab"><strong>'+esc(sl.title)+'.</strong> '+sl.book+' · p.'+sl.page+' · '+sl.level+' →</a>'; }).join("")+"</div>";
+    +schoolLinks.map(function(sl){ return '<a class="grammar-xlink" href="#school/grammar/'+sl.slug+'" data-grammar-xlink-school="'+sl.slug+'" title="Open 🏫 School Notes — Class 6 to 10 grammar topic '+esc(sl.title)+' ('+esc(sl.book)+' · p.'+sl.page+' · '+esc(sl.level)+') — right-click to open in a new tab" aria-label="Open School Notes '+esc(sl.book)+' page '+sl.page+': '+esc(sl.title)+'"><strong>'+esc(sl.short)+'</strong> →</a>'; }).join("")+"</div>";
   }
   return html+"</details></div>";
 }
