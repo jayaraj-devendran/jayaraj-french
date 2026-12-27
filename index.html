@@ -485,6 +485,8 @@ details.school-source-unit>summary{cursor:pointer;font-weight:900;padding:10px 0
     <button data-view="read">🔊 Read It Loud</button>
     <button data-view="a2">📘 A2 Notes</button>
     <button data-view="grammar">📐 Grammar A1–A2</button>
+    <button data-view="cheatsheet">🧾 Grammar Cheat Sheet</button>
+    <button data-view="ask">❓ Ask French</button>
     <button data-view="school">🏫 School Notes — Class 6 to 10</button>
     <button data-view="important">⭐ Important Notes</button>
     <button data-view="varsity">🎓 Varsity Tutors</button>
@@ -520,7 +522,7 @@ details.school-source-unit>summary{cursor:pointer;font-weight:900;padding:10px 0
   <div class="more-backdrop" id="moreBackdrop"></div>
   <div class="more-panel" role="dialog" aria-modal="true" aria-label="All sections">
     <div class="more-head"><h2>All sections</h2><button type="button" class="btn ghost small" id="hideMenuBtnMore" data-no-pron="1" aria-pressed="false" aria-label="Hide menu">🙈 Hide menu</button><button type="button" class="btn ghost small" id="moreClose">✕ Close</button></div>
-    <div class="more-grid" id="moreGrid"><button type="button" data-mview="home">🏠 Home</button><button type="button" data-mview="plan">📅 34-Day Plan</button><button type="button" data-mview="plan2">📅 34-Day Plan Updated</button><button type="button" data-mview="a2plan">📗 A2 Plan — Level 2</button><button type="button" data-mview="b2plan">🚀 6-Month B2 Plan</button><button type="button" data-mview="examsheet">📋 Exam Revision Sheet</button><button type="button" data-mview="lessons">📚 Lessons</button><button type="button" data-mview="vocab">📖 Vocabulary</button><button type="button" data-mview="translate">🌐 Translate EN→FR</button><button type="button" data-mview="read">🔊 Read It Loud</button><button type="button" data-mview="a2">📘 A2 Notes</button><button type="button" data-mview="grammar">📐 Grammar A1–A2</button><button type="button" data-mview="school">🏫 School Notes — Class 6 to 10</button><button type="button" data-mview="important">⭐ Important Notes</button><button type="button" data-mview="varsity">🎓 Varsity Tutors</button><button type="button" data-mview="jam">🎙️ Speaking Jam</button><button type="button" data-mview="revision">🔁 La Révision</button><button type="button" data-mview="review">🏁 Review All</button><button type="button" data-mview="workbook">📓 Workbook</button><button type="button" data-mview="lab">🔊 Pronunciation Lab</button><button type="button" data-mview="numbers">🔢 Numbers</button><button type="button" data-mview="pdfs">🖨️ PDFs</button><button type="button" data-mview="progress">📈 Progress</button><button type="button" data-mview="about">ℹ️ About</button></div>
+    <div class="more-grid" id="moreGrid"><button type="button" data-mview="home">🏠 Home</button><button type="button" data-mview="plan">📅 34-Day Plan</button><button type="button" data-mview="plan2">📅 34-Day Plan Updated</button><button type="button" data-mview="a2plan">📗 A2 Plan — Level 2</button><button type="button" data-mview="b2plan">🚀 6-Month B2 Plan</button><button type="button" data-mview="examsheet">📋 Exam Revision Sheet</button><button type="button" data-mview="lessons">📚 Lessons</button><button type="button" data-mview="vocab">📖 Vocabulary</button><button type="button" data-mview="translate">🌐 Translate EN→FR</button><button type="button" data-mview="read">🔊 Read It Loud</button><button type="button" data-mview="a2">📘 A2 Notes</button><button type="button" data-mview="grammar">📐 Grammar A1–A2</button><button type="button" data-mview="cheatsheet">🧾 Grammar Cheat Sheet</button><button type="button" data-mview="ask">❓ Ask French</button><button type="button" data-mview="school">🏫 School Notes — Class 6 to 10</button><button type="button" data-mview="important">⭐ Important Notes</button><button type="button" data-mview="varsity">🎓 Varsity Tutors</button><button type="button" data-mview="jam">🎙️ Speaking Jam</button><button type="button" data-mview="revision">🔁 La Révision</button><button type="button" data-mview="review">🏁 Review All</button><button type="button" data-mview="workbook">📓 Workbook</button><button type="button" data-mview="lab">🔊 Pronunciation Lab</button><button type="button" data-mview="numbers">🔢 Numbers</button><button type="button" data-mview="pdfs">🖨️ PDFs</button><button type="button" data-mview="progress">📈 Progress</button><button type="button" data-mview="about">ℹ️ About</button></div>
     <div class="more-grid more-settings">
       <button type="button" data-setting="themeBtn">☀️ Light</button>
       <button type="button" data-setting="speedBtn">🐢 Slow voice</button>
@@ -938,7 +940,7 @@ function syncNav(v){
 }
 function setView(v){ view=v; if(typeof jamStop==="function") jamStop(); if(typeof readStop==="function"&&v!=="read") readStop(); if(typeof slideTimer!=="undefined"&&slideTimer){clearInterval(slideTimer);slideTimer=null;}
   syncNav(v);
-  ({home:renderHome,plan:renderPlan,plan2:renderPlan2,a2plan:renderA2Plan,b2plan:renderB2Plan,examsheet:renderExamSheet,lessons:renderLessons,vocab:renderVocab,translate:renderTranslate,read:renderRead,a2:renderA2,grammar:renderGrammar,school:renderSchool,important:renderImportant,varsity:renderVarsity,practice:renderPractice,review:renderPractice,jam:renderJam,revision:renderRevision,workbook:renderWorkbook,lab:renderLab,numbers:renderNumbers,pdfs:renderPdfs,progress:renderProgress,about:renderAbout,print:renderPrint})[v]();
+  ({home:renderHome,plan:renderPlan,plan2:renderPlan2,a2plan:renderA2Plan,b2plan:renderB2Plan,examsheet:renderExamSheet,lessons:renderLessons,vocab:renderVocab,translate:renderTranslate,read:renderRead,a2:renderA2,grammar:renderGrammar,cheatsheet:renderCheatSheet,ask:renderAsk,school:renderSchool,important:renderImportant,varsity:renderVarsity,practice:renderPractice,review:renderPractice,jam:renderJam,revision:renderRevision,workbook:renderWorkbook,lab:renderLab,numbers:renderNumbers,pdfs:renderPdfs,progress:renderProgress,about:renderAbout,print:renderPrint})[v]();
   window.scrollTo(0,0); }
 document.getElementById("tabs").addEventListener("click",function(e){ var b=e.target.closest("[data-view]"); if(b) setView(b.getAttribute("data-view")); });
 function applyTheme(){ document.body.classList.toggle("light",P.theme==="light");
@@ -2717,6 +2719,134 @@ function grammarXlinkClick(e,href){
   else window.location.hash=href; // hashchange below opens the topic
 }
 window.addEventListener("hashchange",function(){ applyGrammarDeepLink(); });
+
+/* 🧾 Grammar Cheat Sheet — detailed, built from GRAMMAR_TOPICS (same data as
+   📐 Grammar A1–A2, so it can never drift): tabular index + every topic
+   expandable with overview, step-by-step line breaks, tables, examples,
+   mistakes, practice + answers. PDF/Excel downloads in pdfs/. */
+function renderCheatSheet(){
+  var html='<section class="block" id="grammar-cheat-sheet" aria-label="Grammar A1 to A2 detailed cheat sheet">'
+  +'<h2>🧾 Grammar Cheat Sheet <span class="lede" style="font-size:1.05rem">— Grammar A1–A2 topics, detailed</span></h2>'
+  +'<p class="lede">All <strong>'+GRAMMAR_TOPICS.length+' Grammar A1–A2 topics</strong> in one detailed cheat sheet: Topics 1–41 core A1–A2 + exam checklist, Topics 42–51 added after audit (labelled A2+ where beyond A2). Each topic: overview in simple words, step-by-step rules with line breaks, tabular columns, examples with English pronunciation, common mistakes, practice with answers.</p>'
+  +'<p><a class="btn" href="pdfs/Grammar_A1_A2_Cheat_Sheet_Detailed.pdf" download>⬇️ Download PDF (detailed cheat sheet)</a> '
+  +'<a class="btn" href="pdfs/Grammar_A1_A2_Cheat_Sheet_Detailed.xlsx" download>⬇️ Download Excel sheet</a></p>'
+  +'<h3>🗂️ Cheat sheet index — tabular column</h3>'
+  +'<div style="overflow-x:auto"><table><thead><tr><th>Topic</th><th>Level</th><th>Title</th><th>Sections</th><th>Open</th></tr></thead><tbody>'
+  +GRAMMAR_TOPICS.map(function(t){
+     return '<tr><td><strong>'+t.num+'</strong></td><td>'+esc(t.level)+'</td><td>'+grammarMd(t.title)+'</td><td>'+esc(t.sections.map(function(x){return grammarPlain(x.heading);}).join(' · '))+'</td>'
+     +'<td><a class="grammar-xlink" href="#grammar/topic-'+t.num+'" data-cheat-grammar="'+t.num+'"><strong>Grammar Topic '+t.num+'</strong> →</a></td></tr>';
+   }).join('')
+  +'</tbody></table></div>';
+  GRAMMAR_PARTS.forEach(function(part){
+    html+='<h3 class="weekhead">'+esc(part)+'</h3>'
+    +GRAMMAR_TOPICS.filter(function(t){return t.part===part;}).map(function(t){
+      return '<details class="grammar-topic" id="cheat-topic-'+t.num+'"><summary style="cursor:pointer;padding:12px"><strong>'+t.num+'. '+grammarMd(t.title)+'</strong> <span class="levelpill">'+esc(t.level)+'</span></summary>'
+      +'<div class="grammar-body" style="line-height:1.75">'
+      +'<p><a class="grammar-xlink" href="#grammar/topic-'+t.num+'" data-cheat-grammar="'+t.num+'"><strong>Open in 📐 Grammar A1–A2 — Topic '+t.num+'</strong> →</a></p>'
+      +t.sections.map(function(sec){
+         return '<h4>'+grammarHeading(sec.heading)+'</h4>'+grammarBlocks(sec.blocks,/examples/i.test(sec.heading),t.num);
+       }).join('')
+      +'</div></details>';
+    }).join('');
+  });
+  html+='</section>';
+  app.innerHTML=html;
+  app.querySelectorAll('[data-cheat-grammar]').forEach(function(a){
+    a.onclick=function(ev){ ev.preventDefault(); var n=+a.getAttribute('data-cheat-grammar');
+      grammarOpen=n; setView('grammar');
+      var el=document.getElementById('grammar-topic-'+n); if(el) el.scrollIntoView(); };
+  });
+  window.scrollTo(0,0);
+}
+
+/* ❓ Ask French — textbook questions: type a French question/sentence (or a
+   question about French), get an explanation from the app's own Grammar
+   A1–A2 notes (closest exact topics, no invented textbook content), and the
+   question + explanation + date is stored in this browser (localStorage)
+   so it is still there after reload. */
+var ASK_KEY="jayarajFrenchQuestions";
+function askLoad(){ try{ return JSON.parse(localStorage.getItem(ASK_KEY)||"[]"); }catch(e){ return []; } }
+function askSave(list){ try{ localStorage.setItem(ASK_KEY,JSON.stringify(list)); }catch(e){} }
+function askNorm(x){ return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function askExplain(q){
+  var stop={pourquoi:1,comment:1,what:1,difference:1,between:1,does:1,mean:1,dit:1,pas:1,les:1,des:1,une:1,est:1,sont:1,avec:1,dans:1,pour:1,que:1,qui:1};
+  var words=askNorm(q).split(/[^a-z0-9]+/).filter(function(w){ return w.length>2&&!stop[w]; });
+  var scored=GRAMMAR_TOPICS.map(function(t){
+    var hay=askNorm(GRAMMAR_SEARCH[t.num]||""); var title=askNorm(grammarPlain(t.title));
+    var score=0; words.forEach(function(w){
+      if(new RegExp("\\b"+w+"\\b").test(title)) score+=10;
+      var n=(hay.match(new RegExp("\\b"+w+"\\b","g"))||[]).length; score+=Math.min(n,5);
+    });
+    return {t:t,score:score};
+  }).filter(function(x){ return x.score>0; }).sort(function(a,b){ return b.score-a.score; }).slice(0,3);
+  return scored;
+}
+function renderAsk(){
+  var saved=askLoad();
+  var html='<section class="block" id="ask-french" aria-label="Ask French textbook questions">'
+  +'<h2>❓ Ask French <span class="lede" style="font-size:1.05rem">— textbook questions, explanation, stored info</span></h2>'
+  +'<p class="lede">Type or paste a French question or sentence — or a question about French / your textbook topics. You get an explanation in simple words from your own 📐 Grammar A1–A2 notes, with exact topic links. Every question and explanation is <strong>stored in this browser</strong> below, so it is still here after reload.</p>'
+  +'<label for="ask-q" style="font-weight:800">Your French question</label>'
+  +'<textarea id="ask-q" rows="4" style="width:100%;margin-top:6px" placeholder="Example: Pourquoi on dit je lui téléphone et pas je le téléphone ?  /  What is the difference between passé composé and imparfait?"></textarea>'
+  +'<p><button type="button" class="btn" id="ask-go">Explain</button></p>'
+  +'<div id="ask-out" aria-live="polite"></div>'
+  +'<h3>💾 Stored questions ('+saved.length+')</h3>'
+  +'<div id="ask-saved">'
+  +(saved.length? saved.map(function(item,idx){
+      return '<details class="grammar-topic"><summary style="cursor:pointer;padding:12px"><strong>'+esc(item.q)+'</strong> <span class="lede">'+esc(item.date)+'</span></summary>'
+      +'<div class="grammar-body" style="line-height:1.75">'+item.html
+      +'<p><button type="button" class="btn" data-ask-del="'+idx+'">Delete this stored question</button></p></div></details>';
+    }).join('')
+    : '<p class="lede">No stored questions yet. Ask one above and it will be stored here.</p>')
+  +'</div>'
+  +(saved.length?'<p><button type="button" class="btn" id="ask-clear">Clear all stored questions</button></p>':'')
+  +'</section>';
+  app.innerHTML=html;
+  function bindLinks(root){
+    root.querySelectorAll('[data-ask-grammar]').forEach(function(a){
+      a.onclick=function(ev){ ev.preventDefault(); grammarOpen=+a.getAttribute('data-ask-grammar'); setView('grammar');
+        var el=document.getElementById('grammar-topic-'+grammarOpen); if(el) el.scrollIntoView(); };
+    });
+  }
+  bindLinks(app);
+  document.getElementById('ask-go').onclick=function(){
+    var q=document.getElementById('ask-q').value.trim();
+    var out=document.getElementById('ask-out');
+    if(!q){ out.innerHTML='<p class="lede">Type a question first.</p>'; return; }
+    var hits=askExplain(q);
+    var expl;
+    if(!hits.length){
+      expl='<p><strong>No exact match in your Grammar A1–A2 notes.</strong></p><p>Try key words from the topic, for example: <em>lui, leur, passé composé, imparfait, partitif, négation, comparatif</em> — or open 🧾 Grammar Cheat Sheet and search the index.</p>';
+    }else{
+      expl='<p><strong>Explanation — closest topic'+(hits.length>1?'s':'')+' in your notes:</strong></p>'
+      +hits.map(function(h){
+        var t=h.t;
+        var secs=t.sections.filter(function(sec){ return /overview|examples/i.test(sec.heading); });
+        if(!secs.length) secs=t.sections.slice(0,1);
+        return '<h4>Topic '+t.num+'. '+grammarMd(t.title)+' <span class="levelpill">'+esc(t.level)+'</span></h4>'
+        +'<p><a class="grammar-xlink" href="#grammar/topic-'+t.num+'" data-ask-grammar="'+t.num+'"><strong>Open Grammar Topic '+t.num+'</strong> →</a></p>'
+        +secs.map(function(sec){ return '<h5>'+grammarHeading(sec.heading)+'</h5>'+grammarBlocks(sec.blocks,/examples/i.test(sec.heading),t.num); }).join('');
+      }).join('');
+    }
+    out.innerHTML='<div class="grammar-body" style="line-height:1.75"><h3>💡 Explanation</h3><p><strong>Question:</strong> '+esc(q)+'</p>'+expl+'</div>';
+    bindLinks(out);
+    var list=askLoad();
+    list.unshift({q:q,html:expl,date:new Date().toLocaleString(),topics:hits.map(function(h){return h.t.num;})});
+    askSave(list);
+    /* refresh stored list in place, keep explanation visible */
+    var keep=out.innerHTML;
+    renderAsk();
+    document.getElementById('ask-out').innerHTML=keep;
+    bindLinks(document.getElementById('ask-out'));
+    document.getElementById('ask-q').value=q;
+  };
+  app.querySelectorAll('[data-ask-del]').forEach(function(b){
+    b.onclick=function(){ var list=askLoad(); list.splice(+b.getAttribute('data-ask-del'),1); askSave(list); renderAsk(); };
+  });
+  var clear=document.getElementById('ask-clear');
+  if(clear) clear.onclick=function(){ askSave([]); renderAsk(); };
+  window.scrollTo(0,0);
+}
 function renderGrammar(){
   var doneCount=GRAMMAR_TOPICS.filter(function(t){ return grammarIsDone(t.num); }).length;
   var pct=Math.round(doneCount/GRAMMAR_TOPICS.length*100);
