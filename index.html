@@ -5220,14 +5220,18 @@ function bindDayNotes(){
   });
 }
 var PDFS=[
- {file:"French_Wall_Charts_A4_English_Pronunciation_Clean.pdf",title:"French Wall Charts — A4",meta:"45 pages · English pronunciation added",desc:"Your full wall-chart set: grammar tables, verb patterns, vocabulary themes and the sound key at the foot of every page. Print A4 and pin up the page you are studying this week."},
- {file:"French_Flashcards_4_per_A4_English_Pronunciation.pdf",title:"French Flashcards — 4 per A4",meta:"8 pages · 32 cards · cut along the dashed lines",desc:"Pocket cards with French, English meaning and English pronunciation. Print, cut, and carry a set — café phrases one week, weather the next."}
+ {file:"French_A1_A2_Complete_Grammar_Notes.pdf",pages:"73 pp",title:"French A1–A2 Complete Grammar Notes",meta:"73 pages · 58 topics + Sentence Patterns · English pronunciation",desc:"All A1 to A2 grammar in simple words: FORMAT, tables, examples with pronunciation and meaning, common mistakes, plus a full Sentence Patterns chapter (37 patterns) and final checklist."},
+ {file:"French_A1_A2_Verbs_Complete_Notes.pdf",pages:"45 pp",title:"French A1–A2 Verbs — Complete Notes",meta:"45 pages · 33 chapters · Top 100 verbs",desc:"Regular -er/-ir/-re patterns, spelling-change verbs, 29 irregular verb tables, être-verbs, reflexive verbs, verb + à/de, and a Top 100 A1–A2 verbs table."},
+ {file:"French_A1_A2_Vocabulary_Complete_Notes.pdf",pages:"59 pp",title:"French A1–A2 Vocabulary — Complete Notes",meta:"59 pages · 1,058 words · 20 themes",desc:"Theme-wise vocabulary with English pronunciation, meaning and example sentences: family, food, home, school/work, travel, weather, feelings, connectors and TEF/TCF speaking phrases."},
+ {file:"French_12_Tenses_Complete_Notes.pdf",pages:"20 pp",title:"French 12 Tenses — Complete Notes",meta:"20 pages · all 12 tenses · signal words",desc:"Every French tense with FORMAT, tables, pronunciation, signal words, common mistakes and Si patterns."},
+ {file:"French_Wall_Charts_A4_English_Pronunciation_Clean.pdf",pages:"45 pp",title:"French Wall Charts — A4",meta:"45 pages · English pronunciation added",desc:"Your full wall-chart set: grammar tables, verb patterns, vocabulary themes and the sound key at the foot of every page. Print A4 and pin up the page you are studying this week."},
+ {file:"French_Flashcards_4_per_A4_English_Pronunciation.pdf",pages:"8 pp",title:"French Flashcards — 4 per A4",meta:"8 pages · 32 cards · cut along the dashed lines",desc:"Pocket cards with French, English meaning and English pronunciation. Print, cut, and carry a set — café phrases one week, weather the next."}
 ];
 function renderPdfs(){
   app.innerHTML='<section class="block"><h2>PDFs &amp; Printables</h2>'
   +'<p class="lede">Jayaraj’s own charts and flashcards, regenerated with English pronunciation throughout. Open to read, or download to print.</p>'
   +PDFS.map(function(p,i){
-    return '<div class="panel pdfcard" style="margin-bottom:16px"><div class="pdficon">PDF<br>'+(i===0?"45 pp":"8 pp")+'</div><div>'
+    return '<div class="panel pdfcard" style="margin-bottom:16px"><div class="pdficon">PDF<br>'+esc(p.pages||"")+'</div><div>'
     +'<h3 style="margin:0 0 2px">'+esc(p.title)+'</h3><p class="lede" style="margin:0 0 8px">'+esc(p.meta)+'</p><p>'+esc(p.desc)+'</p>'
     +'<div class="row"><a class="btn" data-pdf="'+esc(p.file)+'" href="assets/'+esc(p.file)+'" target="_blank" rel="noopener">📖 Open PDF</a>'
     +'<a class="btn ghost" data-pdf="'+esc(p.file)+'" href="assets/'+esc(p.file)+'" download>⬇️ Download</a></div></div></div>';
@@ -5239,6 +5243,10 @@ function renderPdfs(){
   +'<div class="callout"><h3 style="margin-top:0">🌐 Hosting this on GitHub Pages</h3>'
   +'<p>This page is one self-contained <code>index.html</code> — no server, progress saves in the browser. For <strong>jayaraj-devendran.github.io/jayaraj-french/</strong>, commit to the <code>jayaraj-french</code> repo:</p>'
   +'<ul class="tight"><li><code>index.html</code> — this file</li>'
+  +'<li><code>pdfs/French_A1_A2_Complete_Grammar_Notes.pdf</code></li>'
+  +'<li><code>pdfs/French_A1_A2_Verbs_Complete_Notes.pdf</code></li>'
+  +'<li><code>pdfs/French_A1_A2_Vocabulary_Complete_Notes.pdf</code></li>'
+  +'<li><code>pdfs/French_12_Tenses_Complete_Notes.pdf</code></li>'
   +'<li><code>pdfs/French_Wall_Charts_A4_English_Pronunciation_Clean.pdf</code></li>'
   +'<li><code>pdfs/French_Flashcards_4_per_A4_English_Pronunciation.pdf</code></li>'
   +'<li><code>pdfs/day-notes/</code> — Playlist Day Notes: 27 Day PDFs + <code>00-Index-Playlist-Day-Notes.pdf</code></li></ul>'
